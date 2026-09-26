@@ -26,6 +26,11 @@ public class TouchInput : State
     {
         if (controlState == _state)
         {
+            if (inputManager != null)
+            {
+                return;
+            }
+
             _points = GetComponent<DrawShape>().points;
             inputManager = pInputManager;
             inputManager.onToucheStart += TouchStarted;
@@ -38,6 +43,7 @@ public class TouchInput : State
             inputManager.onTouchingPos -= GetFirstPos;
             inputManager.onToucheEnd -= TouchEnded;
             _points = null;
+            inputManager = null;
         }
     }
 
@@ -54,7 +60,7 @@ public class TouchInput : State
     
     private void GetFirstPos(Vector2 pPosition)
     {
-        if(!_touchStarted || _firtPos || float.IsInfinity(pPosition.x) || float.IsInfinity(pPosition.y))
+        if(!_touchStarted || _firtPos || float.IsInfinity(pPosition.x) || float.IsInfinity(pPosition.y) || _points.Count < 1)
             return;
         
         float distance = -Camera.main.transform.position.z;
