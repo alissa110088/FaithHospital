@@ -838,7 +838,7 @@ GameObject:
   - component: {fileID: 510159133}
   m_Layer: 0
   m_Name: Trace
-  m_TagString: Layer2
+  m_TagString: Layer1
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -915,6 +915,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _stateControl: 1
+  _groupped: 1
+  _state: {fileID: 0}
   visualFeedBack:
   - {fileID: 510159133}
   points:
@@ -923,7 +925,6 @@ MonoBehaviour:
   - {x: -0.98170036, y: 2.9987967}
   - {x: 0.42158127, y: 2.5130458}
   - {x: -0.90074176, y: 1.6225016}
-  _state: {fileID: 0}
   _nextLayer: 3
 --- !u!4 &510159136
 Transform:
@@ -2519,6 +2520,7 @@ MonoBehaviour:
   _currentLayer: 1
   _organsToPut: {fileID: 11400000, guid: 0292d70331099234db5864e782eb7352, type: 2}
   _organCollector: {fileID: 2080173407}
+  _layerCount: 7
 --- !u!4 &1288811060
 Transform:
   m_ObjectHideFlags: 0
@@ -2916,14 +2918,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _stateControl: 0
+  _groupped: 1
+  _state: {fileID: 0}
   visualFeedBack:
   - {fileID: 789862795}
   - {fileID: 73574252}
   points:
   - {x: -0.17, y: 5.74}
   - {x: -0.12, y: -1.13}
-  _state: {fileID: 0}
-  _nextLayer: 2
+  _nextLayer: 3
 --- !u!114 &1489426570
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3455,6 +3458,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _stateControl: 2
+  _groupped: 0
+  _state: {fileID: 0}
   visualFeedBack: []
   points:
   - {x: 1.6576158, y: 4.5847645}
@@ -3465,7 +3470,6 @@ MonoBehaviour:
   - {x: -0.9921209, y: 1.9710362}
   - {x: -0.85140324, y: 3.3416352}
   - {x: -1.007858, y: 4.7011385}
-  _state: {fileID: 0}
   _nextLayer: 4
 --- !u!114 &1984483335
 MonoBehaviour:
