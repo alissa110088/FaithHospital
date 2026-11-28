@@ -87,19 +87,8 @@ public class MetaManager : MonoBehaviour
         }
         
         yield return StartCoroutine(daySystem.ShowCurrentDay(currentDay));
-        
-        OperationsSO patient = gameManager.operationDay.operationsSettings[currentDay - 1]
-            .poolOperation[
-                Random.Range(0, gameManager.operationDay.operationsSettings[currentDay - 1].poolOperation.Count - 1)];
 
-        gameManager.operationDay.operationsSettings[currentDay - 1]
-            .poolOperation.Remove(patient);
-        remainingSurgery.Add(patient);
-        
-        PatientBloodLevel patientBloodLevel = new PatientBloodLevel();
-        patientBloodLevels.Add(patientBloodLevel);
-
-        GameManager.Instance.ChooseTime();
+        GameManager.Instance.LoadFirstPatient();
         choicePatient.ResetPanel();
         choicePatient.UpdatePanel(remainingSurgery);
         quotaManager.SetQuota( gameManager.operationDay.operationsSettings[currentDay - 1].quota);
