@@ -12,7 +12,7 @@ public class Tool : MonoBehaviour, IPointerDownHandler
     public ToolsEnum _toolsEnum;
 
     public static Tool activeTool;
-    private RawImage _icon;
+    private Image _icon;
     private Vector3 _originScale;
     private Vector3 _upScale;
     private float blinkSpeed = 1f;
@@ -44,7 +44,7 @@ public class Tool : MonoBehaviour, IPointerDownHandler
     {
         _upScale = transform.localScale * 1.45f;
         _originScale = transform.localScale;
-        _icon = GetComponent<RawImage>();
+        _icon = GetComponent<Image>();
         
         PatientManager.Instance.AddTool(this, _toolsEnum);
     }       
