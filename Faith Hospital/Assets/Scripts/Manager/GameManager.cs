@@ -43,7 +43,7 @@ public class GameManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        
+
         OnTimerEnded += OnTimerDone;
     }
 
@@ -62,7 +62,7 @@ public class GameManager : MonoBehaviour
         StartCoroutine(metaManager.ChangeDay(remainingSurgery, patientsBloodLevelList));
         timer.StartTimer();
     }
-    
+
     public void OpEnded()
     {
         StartCoroutine(OperationEnded());
@@ -99,7 +99,7 @@ public class GameManager : MonoBehaviour
             metaManager = MetaManager.Instance;
             metaManager.quotaManager.UpdateMoney(-debt);
             debt = 0;
-            
+
             if (operationDay.operationsSettings[MetaManager.currentDay - 1].poolOperation.Count == 0 &&
                 remainingSurgery.Count == 0)
             {
@@ -126,7 +126,6 @@ public class GameManager : MonoBehaviour
 
         if (timeBeforeNext <= 0)
         {
-         
             OperationsSO patient = operationDay.operationsSettings[MetaManager.currentDay - 1]
                 .poolOperation[
                     Random.Range(0,
@@ -144,9 +143,10 @@ public class GameManager : MonoBehaviour
             {
                 metaManager.choicePatient.UpdatePanel(remainingSurgery);
             }
-                
+
             else
                 PatientManager.Instance.choicePatient.UpdatePanel(remainingSurgery);
+
             ChooseTime();
         }
 
@@ -161,12 +161,12 @@ public class GameManager : MonoBehaviour
         int index = patientsBloodLevelList.IndexOf(patientBloodLevel);
         patientsBloodLevelList.Remove(patientBloodLevel);
         OperationsSO tem = remainingSurgery[index];
-        remainingSurgery.RemoveAt(index);   
-        int moneyLoss = currentOperation.moneyWon/3;
+        remainingSurgery.RemoveAt(index);
+        int moneyLoss = currentOperation.moneyWon / 3;
         if (SceneManager.GetActiveScene().name == "MetaGame")
         {
-            metaManager.quotaManager.UpdateMoney(- moneyLoss);
-            
+            metaManager.quotaManager.UpdateMoney(-moneyLoss);
+
             if (operationDay.operationsSettings[MetaManager.currentDay - 1].poolOperation.Count == 0 &&
                 remainingSurgery.Count == 0)
             {
@@ -182,13 +182,12 @@ public class GameManager : MonoBehaviour
         else
         {
             debt = moneyLoss;
-            if(tem == currentOperation)
+            if (tem == currentOperation)
                 StartCoroutine(OnDieInOp());
             else
             {
                 PatientManager.Instance.choicePatient.UpdatePanel(remainingSurgery);
             }
-            
         }
     }
 
@@ -217,6 +216,22 @@ public class GameManager : MonoBehaviour
         timer.StartTimer();
     }
 
+    public void LoadFirstPatient()
+    {
+        OperationsSO patient = operationDay.operationsSettings[MetaManager.currentDay - 1]
+            .poolOperation[0];
+        operationDay.operationsSettings[MetaManager.currentDay - 1]
+            .poolOperation.RemoveAt(0);
+        remainingSurgery.Add(patient);
+
+        PatientBloodLevel patientBloodLevel = new PatientBloodLevel();
+        patientsBloodLevelList.Add(patientBloodLevel);
+
+        metaManager.choicePatient.UpdatePanel(remainingSurgery);
+        
+        ChooseTime();
+    }
+
     public void ChooseTime()
     {
         if (operationDay.operationsSettings[MetaManager.currentDay - 1].poolOperation.Count > 0)
@@ -225,7 +240,6 @@ public class GameManager : MonoBehaviour
         {
             timeBeforeNext = Mathf.Infinity;
         }
-            
     }
 
     private void OnDestroy()
