@@ -139,6 +139,11 @@ public class PatientManager : MonoBehaviour
             }
         }
 
+        _organCollector.isNew = false;
+        
+        if(_organsToPut.organLayerPairings.Length == 0)
+            return;
+        
         foreach (OrganLayerPairing organs in _organsToPut.organLayerPairings)
         {
             if (organs.layer == _currentLayer)
@@ -149,8 +154,7 @@ public class PatientManager : MonoBehaviour
                 return;
             }
         }
-
-        _organCollector.isNew = false;
+        
     }
 
     public void AfflictionInterruption(DrawShape drawShape)
