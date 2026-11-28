@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class ToolsOpening : MonoBehaviour
 {
+    [SerializeField] private GameObject marker;
     private bool isOpen;
     private Vector3 originalPos;
     private Vector3 targetPos;
@@ -18,12 +19,12 @@ public class ToolsOpening : MonoBehaviour
         if (isOpen)
         {
             isOpen = false;
-            transform.DOMoveX(originalPos.x, 0.4f);
+            transform.DOMove(originalPos, 0.4f);
         }
         else
         {
             isOpen = true;
-            transform.DOMoveX(targetPos.x, 0.4f);
+            transform.DOMove(marker.transform.position, 0.4f);
         }
     }
 }
