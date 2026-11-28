@@ -44,7 +44,7 @@ public class Controller : MonoBehaviour
         State.unlockState.Invoke(inputManager, pTool);
         
     }
-    
+
     public void Refresh()
     {
         State.unlockState.Invoke(inputManager, _currentTool);
