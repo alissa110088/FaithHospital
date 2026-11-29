@@ -6,8 +6,9 @@ using UnityEngine.UI;
 public class Trace : State
 {
     private const float ReachThreshold = 0.1f;
+    private float _currentDistance;
 
-    private Vector2 _currentPos = Vector2.zero; 
+    private Vector2 _currentPos = Vector2.zero;
     private bool _start;
     private int _currentIndex = 1;
 
@@ -39,7 +40,7 @@ public class Trace : State
 
     private void OnDisable()
     {
-        DisableImage( false ,this);
+        DisableImage(false, this);
         unlockState -= OnStart;
         _canStart = false;
         _start = false;
@@ -55,7 +56,7 @@ public class Trace : State
             return;
 
         Controller.OnInputValidate += DisableImage;
-        _points = _drawShape.points; 
+        _points = _drawShape.points;
         SetPosition(_points[0]);
         _traceSettings = _inputSettings as TraceSettings;
     }
@@ -77,8 +78,11 @@ public class Trace : State
             inputManager.onToucheEnd += OnEndTouch;
 
             if (!_drawShape.isActiveAndEnabled)
+            {
                 return;
+            }
 
+            CalculateTotalDistance();
             ResetToStart();
         }
         else if (inputManager != null)
@@ -112,6 +116,14 @@ public class Trace : State
         base.Update();
         if (_start)
             FollowPattern(_currentPos);
+    }
+
+    private void CalculateTotalDistance()
+    {
+        _totalDistance = 0f;
+        _currentDistance = 0f;
+        for (int i = 1; i < _points.Count; i++)
+            _totalDistance += Vector3.Distance(Flat(_points[i - 1]), Flat(_points[i]));
     }
 
     private void OnTouchedScreen() => _start = true;
@@ -166,7 +178,7 @@ public class Trace : State
             _canStart = true;
             inUse = true;
         }
-            
+
 
         if (!_canStart)
             return;
@@ -196,12 +208,17 @@ public class Trace : State
             }
 
             _currentIndex++;
-            _currentPoint = _points[_currentIndex];
+            _currentPoint = _points[_currentIndex - 1];
+            _nextPoint = _points[_currentIndex];
+            _currentDistance += FlatDistance(_points[_currentIndex - 1], _points[_currentIndex]);
         }
 
         Vector3 target = new Vector3(_points[_currentIndex].x, transform.position.y, _points[_currentIndex].z);
-        transform.position = Vector3.MoveTowards(
-            transform.position, target, _traceSettings.speedMoving * Time.deltaTime);
+        transform.position =
+            Vector3.MoveTowards(transform.position, target, _traceSettings.speedMoving * Time.deltaTime);
+
+        float progress = CalculateDistance(pos, _currentDistance);
+        Controller.OnInputStepFinished?.Invoke(this, Vector3.zero, progress);
     }
 
     private void EndPattern()
@@ -225,13 +242,19 @@ public class Trace : State
 
         Controller.OnInputValidate.Invoke(false, this);
     }
-
+    
     private void ResetToStart()
     {
-        _currentIndex = _points.Count > 1 ? 1 : 0;
-        _currentPoint = _points[_currentIndex];
+        if (_points == null || _points.Count < 2)
+            return;
+
+        _currentIndex = 1;
+        _currentPoint = _points[0];
+        _nextPoint = _points[1];
+        _currentDistance = 0f;
         SetPosition(_points[0]);
     }
+
 
     private void SetPosition(Vector3 p)
     {
