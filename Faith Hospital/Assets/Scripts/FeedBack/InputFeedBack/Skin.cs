@@ -5,8 +5,7 @@ using DG.Tweening;
 
 public class Skin : Organs
 {
-    [SerializeField] private GameObject _closed;
-    [SerializeField] private GameObject _opened;
+    [SerializeField] private SkinnedMeshRenderer blendShape;
     
     [SerializeField] private DrawShape _swipeFollow;
     [SerializeField] private DrawShape _Close;
@@ -16,40 +15,61 @@ public class Skin : Organs
     protected override void Start()
     {
         base.Start();
-        _anims[_swipeFollow._state] = () => CutSkin(_swipeFollow._state);
-        _anims[_trace._state] = () => OpenSkin(_trace._state);
-        _anims[_Close._state] = () => CloseSkin(_Close._state);
-        _anims[_Stitch._state] = () => StitchSkin(_Stitch._state);
+        _animsStep[_swipeFollow._state] = CutSkin;
+        _anims[_swipeFollow._state] = () => EndCutSkin(_swipeFollow._state);
+        
+        _animsStep[_trace._state] = OpenSkin;
+        _anims[_trace._state] = () => EndOpenSkin(_trace._state);
+        
+        _animsStep[_Close._state] = CloseSkin;
+        _anims[_Close._state] = () => EndCloseSkin(_Close._state);
+        
+        _animsStep[_Stitch._state] = StitchSkin;
+        _anims[_Stitch._state] = () => EndStitchSkin(_Stitch._state);
     }
     
-    private void CutSkin(State _state)
+    private void CutSkin(State pState, Vector2 pVector, float pPourcentage)
     {
-        // _closed.SetActive(false);
-        //
-        // _opened.SetActive(true);
-
-        _state.enabled = false;
+        blendShape.SetBlendShapeWeight(0, pPourcentage * 10);
     }
     
-    private void StitchSkin(State _state)
+    private void EndCutSkin(State _state)
     {
-        _state.enabled = false;
-    }
-
-    private void OpenSkin(State _state)
-    {
-        _closed.SetActive(false);
-
-        _opened.SetActive(true);
+        blendShape.SetBlendShapeWeight(0, 10);
         _state.enabled = false;
     }
     
-    private void CloseSkin(State _state)
+    private void StitchSkin(State pState, Vector2 pVector, float pPourcentage)
     {
-        _closed.SetActive(true);
+        blendShape.SetBlendShapeWeight(0, 10f - pPourcentage * 10f);
+    }
+    
+    private void EndStitchSkin(State pState)
+    {
+        blendShape.SetBlendShapeWeight(0, 0);
+        pState.enabled = false;
+    }
 
-        _opened.SetActive(false);
+    private void OpenSkin(State pState, Vector2 pVector, float pPourcentage)
+    {
+        blendShape.SetBlendShapeWeight(0, 10 + pPourcentage*90);
+    }
+    
+    private void EndOpenSkin(State pState)
+    {
+        blendShape.SetBlendShapeWeight(0,100);
+        pState.enabled = false;
+    }
+    
+    private void CloseSkin(State pState, Vector2 pVector, float pPourcentage)
+    {
+        blendShape.SetBlendShapeWeight(0, 100 - pPourcentage*90);
+    }
+    
+    private void EndCloseSkin(State pState)
+    {
+        blendShape.SetBlendShapeWeight(0, 10);
 
-        _state.enabled = false;
+        pState.enabled = false;
     }
 }

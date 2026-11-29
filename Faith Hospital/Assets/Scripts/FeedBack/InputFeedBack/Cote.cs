@@ -12,7 +12,7 @@ public class Cote : Organs
     {
         base.Start();
         if(_touch != null)
-            _animsStep[_touch._state] = (Vector2 pPos, float _hitIndex) => BreakCotes(_touch._state, pPos, _hitIndex);
+            _animsStep[_touch._state] = (State state, Vector2 pPos, float _hitIndex) => BreakCotes(_touch._state, pPos, _hitIndex);
         _meshRenderer = GetComponent<MeshRenderer>();
         _rb =  GetComponent<Rigidbody>();
     }

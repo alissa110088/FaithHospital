@@ -23,7 +23,9 @@ public abstract class State : MonoBehaviour
     protected int _currentErrorMargin = 0;
 
     protected Vector3 _currentPoint;
-
+    protected Vector3 _nextPoint;
+    protected float _totalDistance;
+    
     protected List<Vector3> _points;
 
     protected float _range = 1f;
@@ -81,6 +83,15 @@ public abstract class State : MonoBehaviour
         }
 
         return false;
+    }
+
+    protected float CalculateDistance(Vector3 worldPos3, float _currentDistance)
+    {
+        float segLen = Vector3.Distance(Flat(_currentPoint),  Flat(_nextPoint));
+        float remainingOnSeg = Vector3.Distance( Flat(worldPos3), Flat(_nextPoint));
+        float doneOnSeg = Mathf.Clamp(segLen - remainingOnSeg, 0f, segLen);
+        float progress = (_currentDistance + doneOnSeg) / _totalDistance;
+        return progress;
     }
     
     protected Vector3 Flat(Vector3 v)
