@@ -12,7 +12,6 @@ public class SwipeFollow : State
 
     private Vector3 _lastPos;
     private Vector3 _pos;
-    private float _totalDistance;
     private float _currentDistance;
     
     private SwipeSettings _swipeSettings;
@@ -97,12 +96,11 @@ public class SwipeFollow : State
 
     private void CalculateTotalDistance()
     {
+        _totalDistance = 0f;
+        _currentDistance = 0f;
         for (int i = 1; i < _points.Count; i++)
-        {
-            _totalDistance +=  Vector3.Distance(_points[i-1], _points[i]);
-        }
+            _totalDistance +=  Vector3.Distance( Flat(_points[i - 1]),  Flat(_points[i]));
     }
-
 
     public void TouchStarted()
     {
@@ -110,6 +108,7 @@ public class SwipeFollow : State
             return;
 
         _currentPoint = _points[0];
+        _nextPoint = _points[_points.IndexOf(_currentPoint) + 1];
         _touching = true;
     }
 
@@ -120,6 +119,7 @@ public class SwipeFollow : State
         _touching = false;
         _canStart = false;
         _currentPoint = _points[0];
+        _nextPoint = _points[_points.IndexOf(_currentPoint) + 1];
     }
 
     private static float DistancePointToSegment(Vector3 a, Vector3 b, Vector3 p)
@@ -208,19 +208,21 @@ public class SwipeFollow : State
                 _drawShape.OnFinishPlayParticle();
                 _drawShape.OnFinishStopParticle();
                 Controller.OnInputValidate.Invoke(false, this);
+                Debug.Log("FINIT");
                 _patternValidated = true;
             }
             else
             {
                 _currentDistance += Vector3.Distance(_currentPoint, _points[_points.IndexOf(_currentPoint) + 1]);
                 _currentPoint = _points[_points.IndexOf(_currentPoint) + 1];
+                _nextPoint = _points[_points.IndexOf(_currentPoint) + 1];
             }
         }
         else if (sameDirection && distancePointToSegment < _swipeSettings.howFarFromSegmentMax)
         {
-            float distance = _currentDistance + Vector3.Distance(_currentPoint, _points[_points.IndexOf(_currentPoint) + 1]);
-            float pourcentage = (distance / _totalDistance);
-            Controller.OnInputStepFinished?.Invoke(this, Vector3.zero, 1- pourcentage);
+
+            float progress = CalculateDistance(worldPos3, _currentDistance);
+            Controller.OnInputStepFinished?.Invoke(this, Vector3.zero, progress);
             return;
         }
         //Checks if goes to the wrong direction 
@@ -228,6 +230,7 @@ public class SwipeFollow : State
         {
             Controller.OnInputNotValidate.Invoke();
             _currentPoint = _points[0];
+            _nextPoint = _points[_points.IndexOf(_currentPoint) + 1];
             _currentErrorMargin = 0;
         }
         else

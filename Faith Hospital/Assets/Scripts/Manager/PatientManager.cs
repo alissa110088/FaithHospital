@@ -105,10 +105,8 @@ public class PatientManager : MonoBehaviour
     {
         for (int i = 0; i < _layers.Count; i++)
         {
-            if (i != _currentLayer - 1)
-                continue;
 
-            if (_layers[i].Count == 0)
+            if (_layers[i].Count == 0 && i == _currentLayer - 1)
             {
                 toolInUsed = ToolsEnum.touch;
             }
@@ -119,8 +117,16 @@ public class PatientManager : MonoBehaviour
                     if (lObject == null)
                         continue;
 
-                    lObject.enabled = true;
-                    toolInUsed = lObject._tool;
+                    if (i != _currentLayer - 1)
+                    {
+                        lObject.enabled = false;
+                    }
+                    else
+                    {
+                        lObject.enabled = true;
+                        toolInUsed = lObject._tool;
+
+                    }
                 }
             }
 

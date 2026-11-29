@@ -5,7 +5,7 @@ using UnityEngine;
 public class Organs : MonoBehaviour
 {
     protected Dictionary<State, Action> _anims = new Dictionary<State, Action>();
-    protected Dictionary<State, Action<Vector2, float>> _animsStep = new Dictionary<State, Action<Vector2, float>>();
+    protected Dictionary<State, Action<State, Vector2, float>> _animsStep = new Dictionary<State, Action<State, Vector2, float>>();
 
     public ParticleSystem[] particleToPlayWhenEnd;
     public ParticleSystem[] particleToStopWhenEnd;
@@ -53,7 +53,7 @@ public class Organs : MonoBehaviour
     protected void OnInputStepFinished(State _state, Vector2 _position, float _hitIndex)
     {
         if (_animsStep.TryGetValue(_state, out var effect))
-            effect.Invoke(_position, _hitIndex);
+            effect.Invoke(_state, _position, _hitIndex);
     }
     
     public void OnFinishPlayParticle()
