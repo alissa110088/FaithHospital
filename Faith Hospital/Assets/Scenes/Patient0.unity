@@ -192,6 +192,10 @@ PrefabInstance:
       value: "Table d'op\xE9ration"
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3934eca3faf9f534197e00279351c67b, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3934eca3faf9f534197e00279351c67b, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -494,7 +498,7 @@ Transform:
   m_GameObject: {fileID: 916399283}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -1.1, y: 17.5, z: -13.95}
+  m_LocalPosition: {x: -2.11, y: 17.5, z: -13.95}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -580,10 +584,10 @@ Camera:
   field of view: 60.000004
   orthographic: 0
   orthographic size: 5
-  m_Depth: -1
+  m_Depth: 100
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4
+    m_Bits: 1
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 8400000, guid: 13f78cc811b221846abbb6fa2fc16933, type: 2}
   m_TargetDisplay: 0
@@ -950,6 +954,10 @@ PrefabInstance:
     - target: {fileID: 6419655670238206267, guid: 0825284ee2a0ba149ae18ad7bbec8b6c, type: 3}
       propertyPath: m_Name
       value: SM_Sol_operation
+      objectReference: {fileID: 0}
+    - target: {fileID: 6419655670238206267, guid: 0825284ee2a0ba149ae18ad7bbec8b6c, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6419655670238206267, guid: 0825284ee2a0ba149ae18ad7bbec8b6c, type: 3}
       propertyPath: m_IsActive
