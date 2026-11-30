@@ -1101,6 +1101,7 @@ Transform:
   - {fileID: 1368150687}
   - {fileID: 1169242164}
   - {fileID: 574460530}
+  - {fileID: 1455632168417900834}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1250592069
@@ -1228,7 +1229,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 2805208913554634363, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
@@ -1440,7 +1442,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7207207985442605872, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8020618288685519242, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
       propertyPath: m_LocalScale.x
@@ -2593,12 +2595,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3896257098786705222}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -0.015333507, y: -0.02417466, z: 0.007935935}
-  m_LocalScale: {x: 0.028571421, y: 0.02857143, z: 0.028571421}
+  m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0.3049679, y: 2.4845436, z: 0.48159528}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2891781333322705967}
+  m_Father: {fileID: 1236020074}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1567577295175271240
 Transform:
@@ -3058,7 +3060,6 @@ Transform:
   - {fileID: 8307731392739344247}
   - {fileID: 2723535154067824003}
   - {fileID: 7218060857935728725}
-  - {fileID: 1455632168417900834}
   m_Father: {fileID: 8748382052933625362}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2940033267847226609
@@ -3459,9 +3460,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1455632168417900834}
   - component: {fileID: 8902448338339836634}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: RibDrawShape
-  m_TagString: Layer4
+  m_TagString: Layer3
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
