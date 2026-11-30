@@ -21,7 +21,9 @@ public class Organs : MonoBehaviour
     private void OnEnable()
     {
         if (groupped)
+        {
             _countGrouped++;
+        }
     }
 
     protected virtual void OnInputFinished(bool pBool = false, State _state = null)

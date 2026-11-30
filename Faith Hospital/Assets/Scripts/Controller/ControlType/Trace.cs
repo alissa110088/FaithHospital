@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -30,13 +31,8 @@ public class Trace : State
     {
         base.OnEnable();
         unlockState += OnStart;
-
-        if (_drawShape == null)
-            return;
-
-        if (_drawShape._groupped)
-            _countGrouped++;
     }
+
 
     private void OnDisable()
     {
@@ -65,12 +61,16 @@ public class Trace : State
     {
         base.OnStart(pInputManager, pTool);
 
-        if (pTool == _tool)
+        if (pTool == _tool && !_patternValidated)
         {
             if (inputManager != null)
                 return;
 
-            _patternValidated = false;
+
+            if (_drawShape._groupped)
+            {
+                _countGrouped++;
+            }
 
             inputManager = pInputManager;
             inputManager.onTouchingPos += OnTouchingScreen;
@@ -240,7 +240,7 @@ public class Trace : State
 
         Controller.OnInputValidate.Invoke(false, this);
     }
-    
+
     private void ResetToStart()
     {
         if (_points == null || _points.Count < 2)

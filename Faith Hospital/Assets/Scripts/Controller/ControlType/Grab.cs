@@ -39,6 +39,7 @@ public class Grab : State
     {
         if (pTool == _tool)
         {
+            Debug.Log("OnStart");
             if (inputManager != null)
             {
                 return;
@@ -50,6 +51,7 @@ public class Grab : State
             inputManager.onToucheEnd += TouchEnded;
             
             Debug.Log("connected");
+            
         }
         else if (inputManager != null)
         {
@@ -80,14 +82,18 @@ public class Grab : State
 
     private void GetFirstPos(Vector2 pPosition)
     {
+        Debug.Log("GetFirstPos");
         if (!_touchStarted || float.IsInfinity(pPosition.x) || float.IsInfinity(pPosition.y))
             return;
         
         if (!_firtPos)
         {
             Ray ray = Camera.main.ScreenPointToRay(pPosition);
+            Debug.DrawRay(ray.origin, ray.direction * 10f,Color.red, 2f);
+            Debug.Log("Clicked");
             if (Physics.Raycast(ray, out RaycastHit hit))
             {
+                Debug.Log("hit something");
                 GameObject clicked = hit.collider.gameObject;
                 
                 Debug.Log(clicked.name);
@@ -95,8 +101,6 @@ public class Grab : State
                 //hardcoder c moche
                 if (clicked.layer != LayerMask.NameToLayer("Attrapable") || clicked.tag != "Layer" + PatientManager.Instance._currentLayer)
                     return;
-
-                Debug.Log("here");
 
                 if (_organCollector.isNew)
                 {
