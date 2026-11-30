@@ -11,12 +11,17 @@ public class SwipeAffliction : MonoBehaviour
         Controller.OnInputValidate += Disable;
     }
 
+    private void OnDestroy()
+    {
+        Controller.OnInputStepFinished -= Erase;
+        Controller.OnInputValidate -= Disable;
+    }
     private void Erase(State pState, Vector2 pVector, float pPourcentage)
     {
         if (pPourcentage > _canvasGroup.alpha)
             return;
         
-        _canvasGroup.alpha = pPourcentage;
+        _canvasGroup.alpha = 1 -pPourcentage;
         if (_canvasGroup.alpha == 0f)
         {
             Controller.OnInputValidate(false, pState);

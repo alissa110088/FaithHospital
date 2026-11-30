@@ -51,7 +51,7 @@ public class SwipeFollow : State
     protected override void OnStart(InputManager pInputManager, ToolsEnum pTool)
     {
         base.OnStart(pInputManager, pTool);
-        if (pTool == _tool || pTool == ToolsEnum.all || !_patternValidated)
+        if (pTool == _tool || pTool == ToolsEnum.all && !_patternValidated)
         {
             
             if (inputManager != null)
