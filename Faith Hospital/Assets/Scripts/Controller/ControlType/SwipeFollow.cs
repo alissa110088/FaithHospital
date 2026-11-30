@@ -22,15 +22,6 @@ public class SwipeFollow : State
     {
         base.OnEnable();
         unlockState += OnStart;
-        if (_drawShape == null)
-            return;
-
-        if (_drawShape.visualFeedBack.Length < 1)
-            return;
-        
-
-        if (_drawShape._groupped)
-            _countGrouped++;
     }
 
     private void OnDisable()
@@ -60,14 +51,20 @@ public class SwipeFollow : State
     protected override void OnStart(InputManager pInputManager, ToolsEnum pTool)
     {
         base.OnStart(pInputManager, pTool);
-        if (pTool == _tool || pTool == ToolsEnum.all)
+        if (pTool == _tool || pTool == ToolsEnum.all || !_patternValidated)
         {
+            
             if (inputManager != null)
             {
                 return;
             }
-            _patternValidated = false;
-
+            
+            
+            if (_drawShape._groupped)
+            {
+                _countGrouped++;
+            }
+            
             inputManager = pInputManager;
             inputManager.onToucheStart += TouchStarted;
             inputManager.onToucheEnd += TouchEnded;

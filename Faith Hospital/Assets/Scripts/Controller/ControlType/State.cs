@@ -9,8 +9,8 @@ public abstract class State : MonoBehaviour
     public static Action<InputManager, ToolsEnum> unlockState;
 
     public ToolsEnum _tool = ToolsEnum.all;
-    
-    protected static int _countGrouped = 0;
+
+    public static int _countGrouped = 0;
 
     public InputManager inputManager;
     public DrawShape _drawShape;
@@ -31,7 +31,7 @@ public abstract class State : MonoBehaviour
     protected float _range = 1f;
     
     protected InputSettings _inputSettings;
-
+    
     protected virtual void Start()
     {
         if (_drawShape != null)

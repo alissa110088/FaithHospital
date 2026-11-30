@@ -17,12 +17,6 @@ public class TouchInput : State
     {
         base.OnEnable();
         unlockState += OnStart;
-
-        if (_drawShape == null)
-            return;
-        
-        if (_drawShape._groupped)
-            _countGrouped++;
     }
 
     private void OnDisable()
@@ -50,13 +44,18 @@ public class TouchInput : State
     protected override void OnStart(InputManager pInputManager, ToolsEnum pTool)
     {
         base.OnStart(pInputManager, pTool);
-        if (pTool == _tool)
+        if (pTool == _tool && !_patternValidated)
         {
             if (inputManager != null)
             {
                 return;
             }
 
+            if (_drawShape._groupped)
+            {
+                _countGrouped++;
+            }
+            
             inputManager = pInputManager;
             inputManager.onToucheStart += TouchStarted;
             inputManager.onTouchingPos += GetFirstPos;

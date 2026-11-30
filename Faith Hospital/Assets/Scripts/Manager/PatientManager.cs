@@ -29,7 +29,14 @@ public class PatientManager : MonoBehaviour
 
     public static PatientManager Instance { get; private set; }
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 
+    private static void ResetStatics()
+    {
+        State._countGrouped = 0;
+    }
+    
+    
     void Awake()
     {
         if (Instance != null && Instance != this)
