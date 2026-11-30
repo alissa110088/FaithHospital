@@ -145,7 +145,7 @@ Transform:
   m_GameObject: {fileID: 23522960}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.40238, y: -0.4, z: -1.4354696}
+  m_LocalPosition: {x: -2.40238, y: -0.93, z: -1.4354696}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -411,6 +411,8 @@ MonoBehaviour:
   _controlState: 0
   inputSettings: {fileID: 11400000, guid: 3e5856bb71c6c1142875e9725103b7d6, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack:
   - {fileID: 1951887178}
   points:
@@ -418,7 +420,7 @@ MonoBehaviour:
   - {x: 0.5217639, y: 2.981, z: 5.0339503}
   isAffliction: 0
   _groupped: 0
-  _nextLayer: 5
+  _nextLayer: 6
   isLast: 0
 --- !u!1 &574460529
 GameObject:
@@ -528,6 +530,8 @@ MonoBehaviour:
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack:
   - {fileID: 574460531}
   points:
@@ -894,6 +898,8 @@ MonoBehaviour:
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack:
   - {fileID: 1088809370}
   points:
@@ -1047,6 +1053,8 @@ MonoBehaviour:
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack:
   - {fileID: 1169242165}
   points:
@@ -1415,6 +1423,8 @@ MonoBehaviour:
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack:
   - {fileID: 1368150688}
   points:
@@ -1526,6 +1536,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skin
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   groupped: 0
   nextLayer: 0
   newOrgan: 0
@@ -1836,6 +1848,8 @@ MonoBehaviour:
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack:
   - {fileID: 1827881761}
   points:
@@ -2044,6 +2058,8 @@ MonoBehaviour:
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack:
   - {fileID: 2102721825}
   points:
@@ -2440,6 +2456,8 @@ MonoBehaviour:
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack:
   - {fileID: 8639282257875807361}
   points:
@@ -3822,6 +3840,8 @@ MonoBehaviour:
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack:
   - {fileID: 8374411084673117015}
   points:
@@ -4238,6 +4258,8 @@ MonoBehaviour:
   _controlState: 0
   inputSettings: {fileID: 11400000, guid: 0c77dbabb5afe6a4e95a3be7a81da396, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack:
   - {fileID: 6439910033039647936}
   - {fileID: 6584902141977105712}
@@ -4654,6 +4676,8 @@ MonoBehaviour:
   _controlState: 0
   inputSettings: {fileID: 11400000, guid: 0c77dbabb5afe6a4e95a3be7a81da396, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack:
   - {fileID: 1896137035147972064}
   - {fileID: 7855685777892144647}
@@ -5268,6 +5292,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 484f1ea47200d734e84f5d5fec431a3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cote
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   groupped: 0
   nextLayer: 5
   newOrgan: 0
@@ -5708,6 +5734,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 484f1ea47200d734e84f5d5fec431a3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cote
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   groupped: 0
   nextLayer: 7
   newOrgan: 0
@@ -5729,6 +5757,8 @@ MonoBehaviour:
   _controlState: 2
   inputSettings: {fileID: 11400000, guid: 382263ad72b44174aae6791558bb6477, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack: []
   points:
   - {x: -0.030739041, y: -0.00000016742217, z: 5.3991003}
