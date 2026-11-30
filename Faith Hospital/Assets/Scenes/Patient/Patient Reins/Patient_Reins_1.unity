@@ -495,13 +495,21 @@ PrefabInstance:
       value: Canvas
       objectReference: {fileID: 0}
     - target: {fileID: 1043564196858557407, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: numEventDuringGame
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1043564196858557407, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: afflictions.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1043564196858557407, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: 'afflictions.Array.data[0]'
       value: 
       objectReference: {fileID: 2015161061}
+    - target: {fileID: 1043564196858557407, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: visualAffliction.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4129279694293142448, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -597,12 +605,39 @@ PrefabInstance:
     - target: {fileID: 7418578833543702992, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: _affliction
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 573454716}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+--- !u!114 &573454714 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 820440670015742179, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+  m_PrefabInstance: {fileID: 573454713}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a08f9c304d428194fb55c2e05579b255, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChoicePatient
+--- !u!114 &573454715 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2877327981087112888, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+  m_PrefabInstance: {fileID: 573454713}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c305d0d222943c4b80ec1002a121da8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EndScreen
+--- !u!1 &573454716 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 742507983262080197, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+  m_PrefabInstance: {fileID: 573454713}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &916399283
 GameObject:
   m_ObjectHideFlags: 0
@@ -1677,6 +1712,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6698222738409605568, guid: b356f4de3e6ed224cbf3c8cd315a6b3c, type: 3}
+      propertyPath: inputSettings
+      value: 
+      objectReference: {fileID: 11400000, guid: 6c505aacbe9f553468c3cc33687c7453, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3984,8 +4023,8 @@ MonoBehaviour:
   _organsToPut: {fileID: 11400000, guid: b1e5c8088afc27d4985861f77b7e596d, type: 2}
   _organCollector: {fileID: 33473354369882938}
   _layerCount: 15
-  endScreen: {fileID: 0}
-  choicePatient: {fileID: 0}
+  endScreen: {fileID: 573454715}
+  choicePatient: {fileID: 573454714}
 --- !u!114 &6756702910139173761
 MonoBehaviour:
   m_ObjectHideFlags: 0
