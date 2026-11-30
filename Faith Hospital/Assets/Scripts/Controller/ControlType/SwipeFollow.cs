@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using Unity.VisualScripting;
 using UnityEditor;
+using UnityEditor.Rendering;
 using Debug = UnityEngine.Debug;
 
 public class SwipeFollow : State
@@ -51,6 +52,11 @@ public class SwipeFollow : State
     protected override void OnStart(InputManager pInputManager, ToolsEnum pTool)
     {
         base.OnStart(pInputManager, pTool);
+        
+        if (_patternValidated)
+        {
+            DisableImage(false, this);
+        }
         if (pTool == _tool || pTool == ToolsEnum.all && !_patternValidated)
         {
             
@@ -104,6 +110,7 @@ public class SwipeFollow : State
         if (!_drawShape.isActiveAndEnabled)
             return;
 
+        Debug.Log("started");
         _currentPoint = _points[0];
         _nextPoint = _points[_points.IndexOf(_currentPoint) + 1];
         _touching = true;
@@ -113,6 +120,8 @@ public class SwipeFollow : State
     {
         if (!_drawShape.isActiveAndEnabled)
             return;
+        
+        Debug.Log("ended");
         _touching = false;
         _canStart = false;
         _currentPoint = _points[0];
@@ -158,10 +167,12 @@ public class SwipeFollow : State
 
         Vector3 worldPos3 = ray.GetPoint(enter);
 
+        Debug.Log("can start " + _canStart);
         if (!_canStart && CheckIfInRange(worldPos3, _points[0]))
         {
             _canStart = true;
         }
+        
         else if (!_canStart)
             return;
 
@@ -186,6 +197,7 @@ public class SwipeFollow : State
                 
                 if (CheckOperationEnded())
                 {
+                    Debug.Log("finished");
                     _patternValidated = true;
                     return;
                 }
@@ -209,6 +221,7 @@ public class SwipeFollow : State
             }
             else
             {
+                Debug.Log("POINT ATTEINT");
                 _currentDistance += Vector3.Distance(_currentPoint, _points[_points.IndexOf(_currentPoint) + 1]);
                 _currentPoint = _points[_points.IndexOf(_currentPoint) + 1];
                 _nextPoint = _points[_points.IndexOf(_currentPoint) + 1];
@@ -217,6 +230,7 @@ public class SwipeFollow : State
         else if (sameDirection && distancePointToSegment < _swipeSettings.howFarFromSegmentMax)
         {
 
+            Debug.Log("CONTINUE");
             float progress = CalculateDistance(worldPos3, _currentDistance);
             Controller.OnInputStepFinished?.Invoke(this, Vector3.zero, progress);
             return;
@@ -224,6 +238,7 @@ public class SwipeFollow : State
         //Checks if goes to the wrong direction 
         else if (_currentErrorMargin == _errorMargin)
         {
+            Debug.Log("ERREUR RESET");
             Controller.OnInputNotValidate.Invoke();
             _currentPoint = _points[0];
             _nextPoint = _points[_points.IndexOf(_currentPoint) + 1];
@@ -231,6 +246,7 @@ public class SwipeFollow : State
         }
         else
         {
+            Debug.Log("ERREUR");
             Controller.OnInputNotValidate.Invoke();
             _currentErrorMargin++;
         }

@@ -16,7 +16,7 @@ public class FailedInputFeedback
     private List<float> afflictionStage = new List<float>();
     private int afflictionIndex = 0;
     private CameraShake cam;
-    private bool isInAfflictionStage = false;
+    public bool isInAfflictionStage = false;
     private int energyLostFromStart = 0;
     private PatientBloodLevel currentPatientBlood;
 
@@ -80,8 +80,8 @@ public class FailedInputFeedback
                             visual.SetActive(true);
                         }
                     }
-                        
-                    
+
+                    State._countGrouped = 0;
                     afflictionStage.RemoveAt(i);
                     PatientManager.Instance.AfflictionInterruption(affliction);
                     isInAfflictionStage = true;
@@ -96,6 +96,7 @@ public class FailedInputFeedback
         if (_state._drawShape._nextLayer == -1)
         {
             isInAfflictionStage = false;
+            PatientManager.Instance.RefreshCurrentTool();
             
             if (visualAffliction[afflictionIndex].afflictionsVisual[0] != null)
             {
