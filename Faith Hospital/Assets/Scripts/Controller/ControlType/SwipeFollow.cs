@@ -51,6 +51,11 @@ public class SwipeFollow : State
     protected override void OnStart(InputManager pInputManager, ToolsEnum pTool)
     {
         base.OnStart(pInputManager, pTool);
+        
+        if (_patternValidated)
+        {
+            DisableImage(false, this);
+        }
         if (pTool == _tool || pTool == ToolsEnum.all && !_patternValidated)
         {
             
