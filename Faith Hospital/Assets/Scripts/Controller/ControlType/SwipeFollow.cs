@@ -204,7 +204,6 @@ public class SwipeFollow : State
                 }
 
                 Controller.OnInputValidate.Invoke(false, this);
-                Debug.Log("FINIT");
                 _patternValidated = true;
             }
             else

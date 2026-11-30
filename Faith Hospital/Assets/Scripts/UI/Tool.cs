@@ -96,10 +96,10 @@ public class Tool : MonoBehaviour, IPointerDownHandler
     
     private void PlaceAtTouch(Vector2 pPos)
     {
-        Vector3 worldPos = Camera.main.ScreenToWorldPoint(new  Vector3(pPos.x, pPos.y, 5f));
-
-        if (float.IsInfinity(worldPos.x) || float.IsInfinity(worldPos.y) || trail == null)
+        if (float.IsInfinity(pPos.x) || float.IsInfinity(pPos.y) || trail == null)
             return;
+        
+        Vector3 worldPos = Camera.main.ScreenToWorldPoint(new  Vector3(pPos.x, pPos.y, 5f));
         
         trail.transform.position =  worldPos;
 
@@ -113,11 +113,13 @@ public class Tool : MonoBehaviour, IPointerDownHandler
 
     private void PlayFxAtTouch()
     {
-        
         Vector2 pos = Controller.Instance.inputManager.action.Touch.PrimaryPosition.ReadValue<Vector2>();
-        Vector3 worldPos = Camera.main.ScreenToWorldPoint(new  Vector3(pos.x, pos.y, 5f));
-        if (float.IsInfinity(worldPos.x) || float.IsInfinity(worldPos.y) || hitImpact == null)
+        
+        if (float.IsInfinity(pos.x) || float.IsInfinity(pos.y) || hitImpact == null)
             return;
+        
+        Vector3 worldPos = Camera.main.ScreenToWorldPoint(new  Vector3(pos.x, pos.y, 5f));
+        
         
         if(hitImpact.isPlaying)
             hitImpact.Stop();
