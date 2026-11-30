@@ -1438,6 +1438,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Jean_Vichier
       objectReference: {fileID: 0}
+    - target: {fileID: 7207207985442605872, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8020618288685519242, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
       propertyPath: m_LocalScale.x
       value: 5
@@ -2238,7 +2242,7 @@ GameObject:
   - component: {fileID: 7550951959323509997}
   m_Layer: 3
   m_Name: Rib_Mid_R_04
-  m_TagString: Untagged
+  m_TagString: Layer4
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2281,7 +2285,7 @@ GameObject:
   - component: {fileID: 8307731392739344247}
   m_Layer: 3
   m_Name: Rib_Mid_L
-  m_TagString: Untagged
+  m_TagString: Layer4
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2844,7 +2848,7 @@ GameObject:
   - component: {fileID: 1391905697021056524}
   m_Layer: 3
   m_Name: Rib_Mid_L_04
-  m_TagString: Untagged
+  m_TagString: Layer4
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3070,7 +3074,7 @@ GameObject:
   - component: {fileID: 6420414460221206428}
   m_Layer: 3
   m_Name: Rib_Mid_L_01
-  m_TagString: Untagged
+  m_TagString: Layer4
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3289,7 +3293,7 @@ GameObject:
   - component: {fileID: 7639985991930808239}
   m_Layer: 3
   m_Name: Sternum_Center
-  m_TagString: Untagged
+  m_TagString: Layer4
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3334,7 +3338,7 @@ GameObject:
   - component: {fileID: 6988010464840782468}
   m_Layer: 3
   m_Name: Rib_Mid_R_01
-  m_TagString: Untagged
+  m_TagString: Layer4
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3455,9 +3459,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1455632168417900834}
   - component: {fileID: 8902448338339836634}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: RibDrawShape
-  m_TagString: Layer3
+  m_TagString: Layer4
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3492,7 +3496,7 @@ GameObject:
   - component: {fileID: 8723884690962625493}
   m_Layer: 3
   m_Name: Rib_Mid_R_03
-  m_TagString: Untagged
+  m_TagString: Layer4
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3941,7 +3945,7 @@ GameObject:
   - component: {fileID: 178976386473020435}
   m_Layer: 3
   m_Name: Rib_Mid_R_02
-  m_TagString: Untagged
+  m_TagString: Layer4
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4023,7 +4027,7 @@ GameObject:
   - component: {fileID: 2723535154067824003}
   m_Layer: 3
   m_Name: Rib_Mid_R
-  m_TagString: Untagged
+  m_TagString: Layer4
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4212,7 +4216,7 @@ GameObject:
   - component: {fileID: 8277320957484529347}
   m_Layer: 3
   m_Name: Rib_Mid_L_03
-  m_TagString: Untagged
+  m_TagString: Layer4
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4256,7 +4260,7 @@ GameObject:
   - component: {fileID: 7058794707529920023}
   m_Layer: 3
   m_Name: Rib_Mid_L_02
-  m_TagString: Untagged
+  m_TagString: Layer4
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5222,7 +5226,7 @@ GameObject:
   - component: {fileID: 2891781333322705967}
   m_Layer: 3
   m_Name: Ribs_Intact_Group
-  m_TagString: Untagged
+  m_TagString: Layer4
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
