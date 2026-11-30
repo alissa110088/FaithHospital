@@ -409,8 +409,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 1
   _controlState: 0
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
   inputSettings: {fileID: 11400000, guid: 3e5856bb71c6c1142875e9725103b7d6, type: 2}
   _state: {fileID: 0}
   visualFeedBack:
@@ -449,8 +447,8 @@ Transform:
   m_GameObject: {fileID: 574460529}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.577, y: 4, z: -2.05}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_LocalPosition: {x: -0.09, y: 4, z: -0.191}
+  m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1236020074}
@@ -528,15 +526,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 4
   _controlState: 1
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
   visualFeedBack:
   - {fileID: 574460531}
   points:
-  - {x: 0.6369686, y: 4, z: 1.1554912}
-  - {x: -0.58941877, y: 4, z: 1.1130826}
+  - {x: -0.6652929, y: 4.0000005, z: 2.9974072}
+  - {x: -0.015842322, y: 4.0000005, z: 3.009533}
   isAffliction: 0
   _groupped: 1
   _nextLayer: 11
@@ -818,7 +814,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0.76, y: 3.75, z: -0.39}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1236020074}
@@ -896,15 +892,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 4
   _controlState: 1
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
   visualFeedBack:
   - {fileID: 1088809370}
   points:
-  - {x: -0.6834126, y: 3.7499993, z: 2.7614422}
-  - {x: 0.8442249, y: 3.749999, z: 2.7881415}
+  - {x: -0.01536791, y: 3.75, z: 2.7966173}
+  - {x: 0.84055233, y: 3.7500002, z: 2.7971222}
   isAffliction: 0
   _groupped: 1
   _nextLayer: 3
@@ -972,8 +966,8 @@ Transform:
   m_GameObject: {fileID: 1169242163}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.78, y: 4, z: -0.79}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_LocalPosition: {x: 0.087, y: 4, z: -0.198}
+  m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1236020074}
@@ -1051,15 +1045,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 4
   _controlState: 1
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
   visualFeedBack:
   - {fileID: 1169242165}
   points:
-  - {x: -0.9386589, y: 4.0000005, z: 2.2729025}
-  - {x: 0.8772746, y: 4.0000005, z: 2.4394376}
+  - {x: 0.8420476, y: 4, z: 2.9731932}
+  - {x: 0.12237707, y: 4, z: 2.999565}
   isAffliction: 0
   _groupped: 1
   _nextLayer: 11
@@ -1340,8 +1332,8 @@ Transform:
   m_GameObject: {fileID: 1368150686}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -0.88, y: 4, z: 0.56}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_LocalPosition: {x: -0.164, y: 4, z: 1.932}
+  m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1236020074}
@@ -1419,15 +1411,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 4
   _controlState: 1
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
   visualFeedBack:
   - {fileID: 1368150688}
   points:
-  - {x: 0.8449153, y: 4.0000005, z: 3.7288144}
-  - {x: -0.7867381, y: 4.0000005, z: 3.7876167}
+  - {x: -1.1019197, y: 4.0000005, z: 5.113554}
+  - {x: -0.05814203, y: 4, z: 5.0991793}
   isAffliction: 0
   _groupped: 1
   _nextLayer: 11
@@ -1447,6 +1437,10 @@ PrefabInstance:
     - target: {fileID: 7207207985442605872, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
       propertyPath: m_Name
       value: PF_Jean_Vichier
+      objectReference: {fileID: 0}
+    - target: {fileID: 7207207985442605872, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8020618288685519242, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
       propertyPath: m_LocalScale.x
@@ -1530,8 +1524,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skin
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
   groupped: 0
   nextLayer: 0
   newOrgan: 0
@@ -1761,8 +1753,8 @@ Transform:
   m_GameObject: {fileID: 1827881759}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -1.04, y: 3.75, z: 0.86}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_LocalPosition: {x: -1.04, y: 3.75, z: 2.217}
+  m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1236020074}
@@ -1840,15 +1832,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 4
   _controlState: 1
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
   visualFeedBack:
   - {fileID: 1827881761}
   points:
-  - {x: 0.956908, y: 3.7499998, z: 4.078784}
-  - {x: -1.0256776, y: 3.75, z: 4.075148}
+  - {x: 0.11198003, y: 3.7500005, z: 5.4239016}
+  - {x: -0.990986, y: 3.7500007, z: 5.4082713}
   isAffliction: 0
   _groupped: 1
   _nextLayer: 3
@@ -1971,8 +1961,8 @@ Transform:
   m_GameObject: {fileID: 2102721823}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -0.72, y: 3.75, z: -1.39}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_LocalPosition: {x: -0.87, y: 3.75, z: -0.367}
+  m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1236020074}
@@ -2050,15 +2040,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 4
   _controlState: 1
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
   visualFeedBack:
   - {fileID: 2102721825}
   points:
-  - {x: 0.61067545, y: 3.7499995, z: 1.8467578}
-  - {x: -0.695291, y: 3.7499995, z: 1.7963926}
+  - {x: 0.024442306, y: 3.7499998, z: 2.8025334}
+  - {x: -0.81345993, y: 3.75, z: 2.8243165}
   isAffliction: 0
   _groupped: 1
   _nextLayer: 3
@@ -2235,8 +2223,8 @@ Transform:
   m_GameObject: {fileID: 6239115426637671377}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 1.02, y: 3.75, z: 2.19}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_LocalPosition: {x: 1.271, y: 3.75, z: 2.271}
+  m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1236020074}
@@ -2345,7 +2333,7 @@ Transform:
   m_GameObject: {fileID: 659930732250908362}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.666, y: -0.959, z: -4.006}
+  m_LocalPosition: {x: -2.648, y: -0.753, z: -4.018}
   m_LocalScale: {x: 0.5, y: 0.7, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2448,15 +2436,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 4
   _controlState: 1
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
   visualFeedBack:
   - {fileID: 8639282257875807361}
   points:
-  - {x: -1.0096749, y: 4, z: 5.130344}
-  - {x: 0.83994603, y: 4, z: 5.126714}
+  - {x: 1.6312772, y: 4, z: 5.128865}
+  - {x: 0.35072815, y: 4, z: 5.0890064}
   isAffliction: 0
   _groupped: 1
   _nextLayer: 11
@@ -2808,8 +2794,8 @@ Transform:
   m_GameObject: {fileID: 970374204943771932}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.8, y: 4, z: 1.95}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_LocalPosition: {x: 0.31, y: 4, z: 1.903}
+  m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1236020074}
@@ -3601,7 +3587,7 @@ Transform:
   m_GameObject: {fileID: 1366503815711061679}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.333, y: -0.39, z: -2.8119998}
+  m_LocalPosition: {x: -2.43, y: 0.23, z: -3.01}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3833,15 +3819,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 4
   _controlState: 1
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
   visualFeedBack:
   - {fileID: 8374411084673117015}
   points:
-  - {x: -1.0953968, y: 3.7473783, z: 5.3570657}
-  - {x: 0.96286154, y: 3.7473786, z: 5.4543943}
+  - {x: 0.05016178, y: 3.7500005, z: 5.398858}
+  - {x: 1.3429581, y: 3.7500007, z: 5.4527435}
   isAffliction: 0
   _groupped: 1
   _nextLayer: 3
@@ -4123,7 +4107,7 @@ Transform:
   m_GameObject: {fileID: 5089517832579454689}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -0.522, y: -0.605, z: -1.39}
+  m_LocalPosition: {x: -0.467, y: -0.43, z: -1.39}
   m_LocalScale: {x: 23, y: 23, z: 23}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4251,8 +4235,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 3
   _controlState: 0
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
   inputSettings: {fileID: 11400000, guid: 0c77dbabb5afe6a4e95a3be7a81da396, type: 2}
   _state: {fileID: 0}
   visualFeedBack:
@@ -4669,8 +4651,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 1
   _controlState: 0
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
   inputSettings: {fileID: 11400000, guid: 0c77dbabb5afe6a4e95a3be7a81da396, type: 2}
   _state: {fileID: 0}
   visualFeedBack:
@@ -5287,8 +5267,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 484f1ea47200d734e84f5d5fec431a3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cote
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
   groupped: 0
   nextLayer: 5
   newOrgan: 0
@@ -5654,7 +5632,7 @@ Transform:
   m_GameObject: {fileID: 191873371213889890}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.0079, y: 0.0076, z: 0.0011}
+  m_LocalPosition: {x: 0.0091, y: 0.0071, z: 0.0011}
   m_LocalScale: {x: 0.028571421, y: 0.02857143, z: 0.028571421}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5729,8 +5707,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 484f1ea47200d734e84f5d5fec431a3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cote
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
   groupped: 0
   nextLayer: 7
   newOrgan: 0
@@ -5750,8 +5726,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 0
   _controlState: 2
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
   inputSettings: {fileID: 11400000, guid: 382263ad72b44174aae6791558bb6477, type: 2}
   _state: {fileID: 0}
   visualFeedBack: []
