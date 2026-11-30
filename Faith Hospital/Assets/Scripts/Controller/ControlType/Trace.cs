@@ -225,6 +225,9 @@ public class Trace : State
     {
         _patternValidated = true;
 
+        _drawShape.OnFinishPlayParticle();
+        _drawShape.OnFinishStopParticle();
+        
         if (CheckOperationEnded())
             return;
 

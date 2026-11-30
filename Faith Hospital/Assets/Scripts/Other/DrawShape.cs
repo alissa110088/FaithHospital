@@ -9,6 +9,8 @@ public class DrawShape : MonoBehaviour
     public InputSettings inputSettings;
     
     [HideInInspector] public State _state;
+    [SerializeField] private ParticleSystem[] particleToPlayWhenEnd;
+    [SerializeField] private ParticleSystem[] particleToStopWhenEnd;
     
     public SpriteRenderer[] visualFeedBack;
     public List<Vector3> points = new List<Vector3>();
@@ -61,6 +63,29 @@ public class DrawShape : MonoBehaviour
         {
             Gizmos.DrawLine(points[i - 1], points[i]);
 
+        }
+    }
+    
+    public void OnFinishPlayParticle()
+    {
+        if (particleToPlayWhenEnd.Length > 0)
+        {
+            foreach (ParticleSystem particle in particleToPlayWhenEnd)
+            {
+                particle.Play();
+            }
+        }
+    }
+
+    public void OnFinishStopParticle()
+    {
+        if (particleToStopWhenEnd.Length > 0)
+        {
+            foreach (ParticleSystem particle in particleToStopWhenEnd)
+            {
+                if(particle.isPlaying)
+                    particle.Stop();
+            }
         }
     }
 }
