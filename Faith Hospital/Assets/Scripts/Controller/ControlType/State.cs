@@ -36,9 +36,14 @@ public abstract class State : MonoBehaviour
     {
         if (_drawShape != null)
         {
+            Debug.Log("Here " + gameObject.name);
             _tool = _drawShape._toolUsed;
             _inputSettings = _drawShape.inputSettings;
             _range = _inputSettings.MaxDistanceFromPoint;
+        }
+        else
+        {
+            Debug.Log("Wesh " + gameObject.name);
         }
     }
 
