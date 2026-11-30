@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 
 [DefaultExecutionOrder(-100)]
@@ -46,7 +47,7 @@ public class PatientManager : MonoBehaviour
         }
 
         Instance = this;
-
+        DebugManager.instance.enableRuntimeUI = false;
         for (int i = 0; i < _layerCount; i++)
             _layers.Add(new List<State>());
     }

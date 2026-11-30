@@ -16,7 +16,7 @@ public class FailedInputFeedback
     private List<float> afflictionStage = new List<float>();
     private int afflictionIndex = 0;
     private CameraShake cam;
-    private bool isInAfflictionStage = false;
+    public bool isInAfflictionStage = false;
     private int energyLostFromStart = 0;
     private PatientBloodLevel currentPatientBlood;
 
