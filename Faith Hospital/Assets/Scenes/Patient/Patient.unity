@@ -223,6 +223,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Skin
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   groupped: 0
   nextLayer: 0
   newOrgan: 0
@@ -1018,6 +1020,8 @@ MonoBehaviour:
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack:
   - {fileID: 8639282257875807361}
   points:
@@ -1641,6 +1645,8 @@ MonoBehaviour:
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack:
   - {fileID: 8374411084673117015}
   points:
@@ -1743,6 +1749,8 @@ MonoBehaviour:
   _controlState: 0
   inputSettings: {fileID: 11400000, guid: 0c77dbabb5afe6a4e95a3be7a81da396, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack:
   - {fileID: 6439910033039647936}
   - {fileID: 6584902141977105712}
@@ -1972,6 +1980,8 @@ MonoBehaviour:
   _controlState: 0
   inputSettings: {fileID: 11400000, guid: 0c77dbabb5afe6a4e95a3be7a81da396, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack:
   - {fileID: 1896137035147972064}
   - {fileID: 7855685777892144647}
@@ -2196,9 +2206,21 @@ PrefabInstance:
       value: Canvas
       objectReference: {fileID: 0}
     - target: {fileID: 1043564196858557407, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: numEventDuringGame
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1043564196858557407, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: 'afflictions.Array.data[0]'
       value: 
       objectReference: {fileID: 1552260881}
+    - target: {fileID: 2285022141165452480, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_Alpha
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3665245225416631038, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4129279694293142448, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -2511,6 +2533,8 @@ MonoBehaviour:
   _controlState: 2
   inputSettings: {fileID: 11400000, guid: 382263ad72b44174aae6791558bb6477, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
   visualFeedBack:
   - {fileID: 1957799583}
   points:
