@@ -20,6 +20,11 @@ public class OrganMagnet: MonoBehaviour
         _collider = GetComponent<Collider>();
         ReleaseOrgan += OnAskedReleased;
     }
+
+    private void OnDisable()
+    {
+        ReleaseOrgan -= OnAskedReleased;
+    }
     
     private void OnTriggerEnter(Collider other)
     {
