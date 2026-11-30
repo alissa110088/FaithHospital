@@ -108,7 +108,12 @@ public class PatientManager : MonoBehaviour
         }
     }
 
-    private void UpdateLayers()
+    public void RefreshCurrentTool()
+    {
+        Controller.Instance.SwitchState(toolInUsed);
+    }
+
+    private void UpdateLayers(bool isAfterAffliction = false)
     {
         for (int i = 0; i < _layers.Count; i++)
         {
@@ -156,6 +161,11 @@ public class PatientManager : MonoBehaviour
         
         if(_organsToPut.organLayerPairings.Length == 0)
             return;
+        if (isAfterAffliction)
+        {
+            _organCollector.isNew = true;
+            return;
+        }
         
         foreach (OrganLayerPairing organs in _organsToPut.organLayerPairings)
         {
@@ -193,7 +203,7 @@ public class PatientManager : MonoBehaviour
         if (_state._drawShape._nextLayer == -1)
         {
             _state.enabled = false;
-            UpdateLayers();
+            UpdateLayers(true);
             return;
         }
 

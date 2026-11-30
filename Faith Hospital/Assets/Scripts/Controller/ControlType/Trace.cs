@@ -36,6 +36,7 @@ public class Trace : State
 
     private void OnDisable()
     {
+        OnEndTouch();
         DisableImage(false, this);
         unlockState -= OnStart;
         _canStart = false;
@@ -61,6 +62,11 @@ public class Trace : State
     {
         base.OnStart(pInputManager, pTool);
 
+        if (_patternValidated)
+        {
+            DisableImage(false, this);
+        }
+        
         if (pTool == _tool && !_patternValidated)
         {
             if (inputManager != null)

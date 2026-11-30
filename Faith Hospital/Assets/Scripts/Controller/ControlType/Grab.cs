@@ -54,6 +54,7 @@ public class Grab : State
             inputManager.onToucheStart -= TouchStarted;
             inputManager.onTouchingPos -= GetFirstPos;
             inputManager.onToucheEnd -= TouchEnded;
+            TouchEnded();
             inputManager = null;
         }
     }
