@@ -50,8 +50,15 @@ public class OrganMagnet: MonoBehaviour
     }
     private IEnumerator LerpOrgan()
     {
-        var obj = _gameObjectToMove;
-        if (obj == null) { taken = false; yield break; }
+        if (_gameObjectToMove == null)
+            yield break;
+        
+        GameObject obj = _gameObjectToMove;
+        if (obj == null)
+        {
+            taken = false; 
+            yield break;
+        }
 
         Transform t = obj.transform;
         Vector3 target = _collider.bounds.center;
