@@ -13,7 +13,6 @@ public class Grab : State
     private void OnEnable()
     {
         unlockState += OnStart;
-        Debug.Log(_tool);
     }
 
     private void OnDisable()

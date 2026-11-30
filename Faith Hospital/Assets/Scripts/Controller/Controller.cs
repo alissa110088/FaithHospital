@@ -44,7 +44,6 @@ public class Controller : MonoBehaviour
     public void SwitchState(ToolsEnum pTool)
     {
         _currentTool = pTool;
-        Debug.Log(_currentTool);
         State.unlockState.Invoke(inputManager, pTool);
         
     }
