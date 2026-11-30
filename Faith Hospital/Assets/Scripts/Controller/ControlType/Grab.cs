@@ -13,6 +13,7 @@ public class Grab : State
     private void OnEnable()
     {
         unlockState += OnStart;
+        Debug.Log(_tool);
     }
 
     private void OnDisable()
@@ -37,7 +38,6 @@ public class Grab : State
 
     private void OnStart(InputManager pInputManager, ToolsEnum pTool)
     {
-        Debug.Log(pTool + " " + _tool);
         if (pTool == _tool)
         {
             Debug.Log("OnStart");

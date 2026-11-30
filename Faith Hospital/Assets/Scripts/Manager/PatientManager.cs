@@ -180,7 +180,6 @@ public class PatientManager : MonoBehaviour
 
     private void UnlockNextLayer(bool pIsGrouped, State _state = null)
     {
-        Debug.Log(pIsGrouped);
         if (pIsGrouped)
             return;
         
