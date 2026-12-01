@@ -8,6 +8,7 @@ public class Tool : MonoBehaviour, IPointerDownHandler
 {
 
     [SerializeField] private TrailRenderer trail;
+    [SerializeField] private GameObject trailVfxPrefab;
     [SerializeField] private ParticleSystem hitImpact;
     public ToolsEnum _toolsEnum;
 
@@ -101,8 +102,8 @@ public class Tool : MonoBehaviour, IPointerDownHandler
         
         Vector3 worldPos = Camera.main.ScreenToWorldPoint(new  Vector3(pPos.x, pPos.y, 5f));
         
-        trail.transform.position =  worldPos;
-
+        trail.transform.position = trailVfxPrefab.transform.position =  worldPos;
+        
         if (!trail.emitting)
         {
             trail.Clear();
