@@ -1,9 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
-using System.Diagnostics;
-using Unity.VisualScripting;
-using UnityEditor;
-using UnityEditor.Rendering;
 using Debug = UnityEngine.Debug;
 
 public class SwipeFollow : State
