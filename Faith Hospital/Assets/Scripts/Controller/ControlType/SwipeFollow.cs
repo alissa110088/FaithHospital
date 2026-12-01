@@ -106,7 +106,6 @@ public class SwipeFollow : State
         if (!_drawShape.isActiveAndEnabled)
             return;
 
-        Debug.Log("started");
         _currentPoint = _points[0];
         _nextPoint = _points[_points.IndexOf(_currentPoint) + 1];
         _touching = true;
@@ -117,7 +116,6 @@ public class SwipeFollow : State
         if (!_drawShape.isActiveAndEnabled)
             return;
         
-        Debug.Log("ended");
         _touching = false;
         _canStart = false;
         _currentPoint = _points[0];
@@ -220,7 +218,6 @@ public class SwipeFollow : State
             }
             else
             {
-                Debug.Log("POINT ATTEINT");
                 _currentDistance += Vector3.Distance(_currentPoint, _points[_points.IndexOf(_currentPoint) + 1]);
                 _currentPoint = _points[_points.IndexOf(_currentPoint) + 1];
                 _nextPoint = _points[_points.IndexOf(_currentPoint) + 1];
@@ -236,7 +233,6 @@ public class SwipeFollow : State
         //Checks if goes to the wrong direction 
         else if (_currentErrorMargin == _errorMargin)
         {
-            Debug.Log("ERREUR RESET");
             Controller.OnInputNotValidate.Invoke();
             _currentPoint = _points[0];
             _nextPoint = _points[_points.IndexOf(_currentPoint) + 1];

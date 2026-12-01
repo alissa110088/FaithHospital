@@ -1,23 +1,23 @@
 using UnityEngine;
 
-public class BoneFractureExplosion : MonoBehaviour
+public class BoneFractureExplosion : Organs
 {
-    [Header("Résistance")]
-    public int coupsPourCasser = 2;
+    [SerializeField] private DrawShape _touch;
 
-    [Header("Physique de l'explosion")]
-    public float forceExplosion = 320f;
-    public float rayonExplosion = 1.2f;
-    public float projectionVersHaut = 2.2f; // Projette les morceaux vers la caméra
-    public float forceRotation = 25f;
+    [Header("Physique de l'explosion")] [SerializeField]
+    private float forceExplosion = 320f;
 
-    [Header("Effets Optionnels")]
-    public ParticleSystem fxEclatsEtSang;
-    public AudioSource audioImpact;
-    public AudioClip sonFissure;
-    public AudioClip sonExplosion;
+    [SerializeField] private float rayonExplosion = 1.2f;
+    [SerializeField] private float projectionVersHaut = 2.2f; // Projette les morceaux vers la caméra
+    [SerializeField] private float forceRotation = 25f;
 
-    private int coupsActuels = 0;
+    [Header("Effets Optionnels")] [SerializeField]
+    private ParticleSystem fxEclatsEtSang;
+
+    [SerializeField] private AudioSource audioImpact;
+    [SerializeField] private AudioClip sonFissure;
+    [SerializeField] private AudioClip sonExplosion;
+
     private bool estCasse = false;
     private Rigidbody[] morceaux;
     private Collider hitbox;
@@ -35,16 +35,25 @@ public class BoneFractureExplosion : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter(Collider other)
+    protected override void Start()
     {
-        if (estCasse || !other.CompareTag("Marteau")) return;
-        RecevoirCoup(other.ClosestPoint(transform.position));
+        base.Start();
+        if (_touch != null)
+        {
+            _animsStep[_touch._state] = (State state, Vector2 pPos, float _hitIndex) => RecevoirCoup(pPos);
+            _anims[_touch._state] =  Exploser;
+        }
     }
+
+    // private void OnTriggerEnter(Collider other)
+    // {
+    //     if (estCasse || !other.CompareTag("Marteau")) return;
+    //     RecevoirCoup(other.ClosestPoint(transform.position));
+    // }
 
     public void RecevoirCoup(Vector3 pointImpact)
     {
         if (estCasse) return;
-        coupsActuels++;
 
         if (fxEclatsEtSang != null)
         {
@@ -52,26 +61,26 @@ public class BoneFractureExplosion : MonoBehaviour
             fxEclatsEtSang.Play();
         }
 
-        if (coupsActuels < coupsPourCasser)
+
+        // Coup intermédiaire : petit enfoncement avant que ça pète
+        if (audioImpact && sonFissure) audioImpact.PlayOneShot(sonFissure);
+        // transform.localPosition += Vector3.down * 0.012f;
+        foreach (Rigidbody rb in morceaux)
         {
-            // Coup intermédiaire : petit enfoncement avant que ça pète
-            if (audioImpact && sonFissure) audioImpact.PlayOneShot(sonFissure);
-            transform.localPosition += Vector3.down * 0.012f;
+            rb.gameObject.transform.localPosition += Vector3.down * Random.Range(0.002f, 0.00005f);
         }
-        else
-        {
-            Exploser(pointImpact);
-        }
+        
     }
 
-    private void Exploser(Vector3 pointImpact)
+    private void Exploser()
     {
+        Debug.Log("explosion");
         estCasse = true;
         if (hitbox != null) hitbox.enabled = false;
         if (audioImpact && sonExplosion) audioImpact.PlayOneShot(sonExplosion);
 
         // Centre décalé légèrement en dessous pour expulser tous les éclats vers l'extérieur
-        Vector3 origineExplosion = pointImpact + Vector3.down * 0.2f;
+        Vector3 origineExplosion = transform.position + Vector3.down * 0.2f;
 
         foreach (Rigidbody rb in morceaux)
         {
