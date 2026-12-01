@@ -69,6 +69,7 @@ public class FailedInputFeedback
                 {
                     afflictionIndex = Random.Range(0, afflictions.Length);
                     
+                    afflictionStage.RemoveAt(i);
                     DrawShape affliction = afflictions[afflictionIndex];
                     affliction.enabled = true;
                     affliction.gameObject.SetActive(true);
@@ -80,9 +81,9 @@ public class FailedInputFeedback
                             visual.SetActive(true);
                         }
                     }
-
+                    
+                    affliction._state._errorMargin = 100;
                     State._countGrouped = 0;
-                    afflictionStage.RemoveAt(i);
                     PatientManager.Instance.AfflictionInterruption(affliction);
                     isInAfflictionStage = true;
                     Controller.Instance.SwitchState(ToolsEnum.all);
@@ -98,6 +99,7 @@ public class FailedInputFeedback
             isInAfflictionStage = false;
             PatientManager.Instance.RefreshCurrentTool();
             
+            Debug.Log(visualAffliction[afflictionIndex].afflictionsVisual[0]);
             if (visualAffliction[afflictionIndex].afflictionsVisual[0] != null)
             {
                 foreach (GameObject visual in visualAffliction[afflictionIndex].afflictionsVisual)

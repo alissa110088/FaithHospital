@@ -23,13 +23,13 @@ public class SwipeFollow : State
     private void OnDisable()
     {
         unlockState -= OnStart;
+        Controller.OnInputValidate -= DisableImage;
         _canStart = false;
         if (inputManager != null)
         {
             inputManager.onToucheStart -= TouchStarted;
             inputManager.onToucheEnd -= TouchEnded;
             inputManager.onTouchingPos -= OnSwipeStarted;
-
             inputManager = null;
         }
 
@@ -83,6 +83,7 @@ public class SwipeFollow : State
         }
         else if (inputManager != null)
         {
+            Debug.Log("Here");
             _canStart = false;
             inputManager.onToucheStart -= TouchStarted;
             inputManager.onToucheEnd -= TouchEnded;
@@ -151,8 +152,7 @@ public class SwipeFollow : State
 
     private void OnSwipeStarted(Vector2 pPos)
     {
-        
-        if (!_touching || float.IsInfinity(pPos.x) || float.IsInfinity(pPos.y) || _patternValidated)
+        if (!_touching || float.IsInfinity(pPos.x) || float.IsInfinity(pPos.y))
             return;
 
         Ray ray = Camera.main.ScreenPointToRay(pPos);
@@ -162,15 +162,19 @@ public class SwipeFollow : State
 
         Vector3 worldPos3 = ray.GetPoint(enter);
 
-        Debug.Log("can start " + _canStart);
         if (!_canStart && CheckIfInRange(worldPos3, _points[0]))
         {
             _canStart = true;
+            _pos = _lastPos = worldPos3;
+            _currentErrorMargin = 0;
         }
         
         else if (!_canStart)
             return;
 
+        if(Flat(worldPos3 - _pos).sqrMagnitude < 0.001f)
+            return;
+        
         pos = worldPos3;
         Vector3 dir = Flat(_lastPos - pos).normalized;
         Vector3 dirPoints = Flat(_points[_points.IndexOf(_currentPoint) + 1] - _currentPoint).normalized;
@@ -184,7 +188,7 @@ public class SwipeFollow : State
             DistancePointToSegment(Flat(_points[_points.IndexOf(_currentPoint) + 1]), Flat(_currentPoint), Flat(pos));
 
         //Checks if went to first point
-        if (sameDirection && (Flat(worldPos3) - Flat(_points[_points.IndexOf(_currentPoint) + 1])).magnitude < 0.3f &&
+        if (sameDirection && (Flat(worldPos3) - Flat(_points[_points.IndexOf(_currentPoint) + 1])).magnitude < _swipeSettings.MaxDistanceFromPoint &&
             distancePointToSegment < _swipeSettings.howFarFromSegmentMax)
         {
             if (_currentPoint == _points[^2])
@@ -225,7 +229,6 @@ public class SwipeFollow : State
         else if (sameDirection && distancePointToSegment < _swipeSettings.howFarFromSegmentMax)
         {
 
-            Debug.Log("CONTINUE");
             float progress = CalculateDistance(worldPos3, _currentDistance);
             Controller.OnInputStepFinished?.Invoke(this, Vector3.zero, progress);
             return;
@@ -238,10 +241,10 @@ public class SwipeFollow : State
             _currentPoint = _points[0];
             _nextPoint = _points[_points.IndexOf(_currentPoint) + 1];
             _currentErrorMargin = 0;
+            TouchEnded();
         }
         else
         {
-            Debug.Log("ERREUR");
             Controller.OnInputNotValidate.Invoke();
             _currentErrorMargin++;
         }
