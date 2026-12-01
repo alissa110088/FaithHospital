@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09a8773e93c068f40ac9d9436ecf22c3, type: 3}
+  m_Name: SO_Patient_Poumons_Reins_1
+  m_EditorClassIdentifier: Assembly-CSharp::OrgansSO
+  organLayerPairings:
+  - layer: 7
+    Nextlayer: 8
+    organ: {fileID: -3914918796306688612, guid: 61edd0e18bd935e4bba2eb29e4c33102, type: 3}
+    nameOrgan: Poumons
+    num: 0
+  - layer: 9
+    Nextlayer: 10
+    organ: {fileID: 3054707494854548363, guid: 8da7521966a7b1a4aa65c4fbe0dd1ee7, type: 3}
+    nameOrgan: Cotes
+    num: 0
+  - layer: 12
+    Nextlayer: 13
+    organ: {fileID: -3725159227385605236, guid: 61f52d14a98a8694a9c56c6775d13e0d, type: 3}
+    nameOrgan: Reins
+    num: 0
