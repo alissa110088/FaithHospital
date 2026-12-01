@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 7919379902814286315}
   - component: {fileID: 969464621986714522}
   m_Layer: 0
-  m_Name: PoumonDecoupe
-  m_TagString: Layer5
+  m_Name: PoumonRecoudre
+  m_TagString: Layer8
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 1544876672944721318}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 0.2161906, y: 0.06545133, z: -0.012820509}
+  m_LocalPosition: {x: 0.2708, y: 0.06545133, z: -0.012820509}
   m_LocalScale: {x: 0.037037037, y: 0.037037037, z: 0.037037037}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c09c0c6f448b01e4da2e7cbe2896a6a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
-  _toolUsed: 1
+  _toolUsed: 3
   _controlState: 0
   inputSettings: {fileID: 11400000, guid: 3e5856bb71c6c1142875e9725103b7d6, type: 2}
   _state: {fileID: 0}
@@ -53,11 +53,11 @@ MonoBehaviour:
   visualFeedBack:
   - {fileID: 4278903496118676915}
   points:
-  - {x: 5.2210407, y: 1.0880438, z: 6.867886}
-  - {x: 5.938362, y: 1.0880437, z: 6.857182}
+  - {x: -0.56946, y: 0.50021803, z: -0.7456619}
+  - {x: -0.40940878, y: 0.50021803, z: -0.7460482}
   isAffliction: 0
   _groupped: 0
-  _nextLayer: 5
+  _nextLayer: 9
   isLast: 0
 --- !u!1 &2344421762234952923
 GameObject:
@@ -89,7 +89,7 @@ Transform:
   m_GameObject: {fileID: 2344421762234952923}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -1, z: 0, w: 0}
-  m_LocalPosition: {x: 5.5409064, y: 0.043143462, z: 5.9497476}
+  m_LocalPosition: {x: -0.540223, y: -0.309782, z: -1.42843}
   m_LocalScale: {x: 27, y: 27, z: 27}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -248,8 +248,8 @@ Transform:
   m_GameObject: {fileID: 4085877270422179566}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0.7071068, w: 0}
-  m_LocalPosition: {x: -0.00164, y: 0.0387, z: -0.03361}
-  m_LocalScale: {x: 0.0022222216, y: 0.005555555, z: 0.005555555}
+  m_LocalPosition: {x: -0.00189, y: 0.03, z: -0.0253}
+  m_LocalScale: {x: 0.0005, y: 0.0005, z: 0.0005}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3789791055925243104}
