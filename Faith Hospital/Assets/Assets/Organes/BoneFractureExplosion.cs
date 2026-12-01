@@ -91,6 +91,6 @@ public class BoneFractureExplosion : Organs
             rb.AddTorque(Random.insideUnitSphere * forceRotation, ForceMode.Impulse);
         }
 
-        Destroy(gameObject, 2.5f); // Supprime les débris après 2.5s
+        Destroy(gameObject, 1.5f); // Supprime les débris après 2.5s
     }
 }
