@@ -171,7 +171,7 @@ public class Trace : State
     private void FollowPattern(Vector2 pPosition)
     {
         if (_patternValidated || float.IsInfinity(pPosition.x) || float.IsInfinity(pPosition.y) ||
-            !_drawShape.isActiveAndEnabled)
+            !_drawShape.isActiveAndEnabled )
             return;
 
         if (!ScreenToCursorPlane(pPosition, out Vector3 worldPos))

@@ -64,6 +64,7 @@ public class GameManager : MonoBehaviour
         timer.StartTimer();
     }
 
+    
     public void OpEnded()
     {
         StartCoroutine(OperationEnded());
@@ -71,12 +72,12 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator OperationEnded()
     {
+        debt -= currentOperation.moneyWon;
         remainingSurgery.Remove(currentOperation);
         patientsBloodLevelList.Remove(currentPatientBlood);
+        Debug.Log("here");
         yield return StartCoroutine(LoadScene("MetaGame"));
         yield return new WaitForSeconds(0.3f);
-        metaManager.quotaManager.UpdateMoney(currentOperation.moneyWon);
-        metaManager.choicePatient.UpdatePanel(remainingSurgery);
     }
 
     public void StartLevel(OperationsSO operationDay)
@@ -85,6 +86,7 @@ public class GameManager : MonoBehaviour
         currentPatientBlood = patientsBloodLevelList[index];
         currentOperation = operationDay;
         StartCoroutine(LoadScene(operationDay.operationsSceneName));
+        Debug.Log("here");
     }
 
     private IEnumerator LoadScene(string pSceneName)
@@ -98,6 +100,7 @@ public class GameManager : MonoBehaviour
         if (pSceneName == "MetaGame")
         {
             metaManager = MetaManager.Instance;
+            
             metaManager.quotaManager.UpdateMoney(-debt);
             debt = 0;
 
@@ -163,7 +166,12 @@ public class GameManager : MonoBehaviour
         patientsBloodLevelList.Remove(patientBloodLevel);
         OperationsSO tem = remainingSurgery[index];
         remainingSurgery.RemoveAt(index);
-        int moneyLoss = currentOperation.moneyWon / 3;
+        int moneyLoss = 0;
+        if (tem != null)
+        {
+            moneyLoss = tem.moneyWon / 3;
+        }
+
         if (SceneManager.GetActiveScene().name == "MetaGame")
         {
             metaManager.quotaManager.UpdateMoney(-moneyLoss);
@@ -195,6 +203,7 @@ public class GameManager : MonoBehaviour
     private IEnumerator OnDieInOp()
     {
         yield return new WaitForSeconds(3f);
+        Debug.Log("here");
         yield return StartCoroutine(LoadScene("MetaGame"));
     }
 
@@ -211,6 +220,7 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator WaitForEndLoad()
     {
+        Debug.Log("here");
         yield return LoadScene("MetaGame");
         metaManager = MetaManager.Instance;
         StartCoroutine(metaManager.ChangeDay(remainingSurgery, patientsBloodLevelList));
@@ -229,7 +239,7 @@ public class GameManager : MonoBehaviour
         patientsBloodLevelList.Add(patientBloodLevel);
 
         metaManager.choicePatient.UpdatePanel(remainingSurgery);
-        
+
         ChooseTime();
     }
 
