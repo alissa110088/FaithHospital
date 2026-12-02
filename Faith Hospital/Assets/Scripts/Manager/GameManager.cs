@@ -64,6 +64,7 @@ public class GameManager : MonoBehaviour
         timer.StartTimer();
     }
 
+    
     public void OpEnded()
     {
         StartCoroutine(OperationEnded());
@@ -71,6 +72,7 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator OperationEnded()
     {
+        debt -= currentOperation.moneyWon;
         remainingSurgery.Remove(currentOperation);
         patientsBloodLevelList.Remove(currentPatientBlood);
         Debug.Log("here");
