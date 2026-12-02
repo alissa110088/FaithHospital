@@ -1,9 +1,15 @@
+using System;
 using UnityEngine;
 
 public class SwipeAffliction : MonoBehaviour
 {
     [SerializeField] private CanvasGroup _canvasGroup;
     [SerializeField] private GameObject _affliction;
+
+    private void OnEnable()
+    {
+        _canvasGroup.alpha = 1;
+    }
 
     private void Start()
     {
@@ -18,19 +24,22 @@ public class SwipeAffliction : MonoBehaviour
     }
     private void Erase(State pState, Vector2 pVector, float pPourcentage)
     {
-        if (pPourcentage > _canvasGroup.alpha)
+        
+        
+        if (1 -pPourcentage > _canvasGroup.alpha)
             return;
         
         _canvasGroup.alpha = 1 -pPourcentage;
-        if (_canvasGroup.alpha == 0f)
-        {
-            Controller.OnInputValidate(false, pState);
-        }
     }
 
     private void Disable(bool pBool, State pState)
     {
         _affliction.SetActive(false);
+        _canvasGroup.alpha = 1f;
+    }
+
+    private void OnDisable()
+    {
         _canvasGroup.alpha = 1f;
     }
 }

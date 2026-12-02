@@ -9,7 +9,7 @@ public class OrganCollector : MonoBehaviour
 {
     [SerializeField] private Transform[] anchors;
     
-    [HideInInspector] public bool isNew = false;
+    public bool isNew = false;
     [HideInInspector] public bool isOpen;
 
     public void Appear()

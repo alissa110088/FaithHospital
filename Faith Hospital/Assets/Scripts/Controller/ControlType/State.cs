@@ -19,7 +19,7 @@ public abstract class State : MonoBehaviour
     protected bool _canStart;
     private bool _registered;
 
-    protected int _errorMargin = 25;
+    public int _errorMargin = 25;
     protected int _currentErrorMargin = 0;
 
     protected Vector3 _currentPoint;
@@ -47,7 +47,9 @@ public abstract class State : MonoBehaviour
     {
         if (_drawShape == null)
             return;
-        
+
+        _currentErrorMargin = 0;
+        _canStart = false;
         foreach (SpriteRenderer i in _drawShape.visualFeedBack)
         {
             i.enabled = true;

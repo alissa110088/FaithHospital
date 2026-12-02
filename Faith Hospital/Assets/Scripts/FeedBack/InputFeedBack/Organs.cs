@@ -6,7 +6,8 @@ public class Organs : MonoBehaviour
 {
     protected Dictionary<State, Action> _anims = new Dictionary<State, Action>();
     protected Dictionary<State, Action<State, Vector2, float>> _animsStep = new Dictionary<State, Action<State, Vector2, float>>();
-
+    
+    [Header("Organ settings")]
     public ParticleSystem[] particleToPlayWhenEnd;
     public ParticleSystem[] particleToStopWhenEnd;
     
