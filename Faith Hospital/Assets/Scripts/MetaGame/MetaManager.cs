@@ -68,6 +68,8 @@ public class MetaManager : MonoBehaviour
         if(maxDay == 0)
             maxDay = gameManager.operationDay.operationsSettings.Length;
         
+        Debug.Log("heree");
+        
         currentDay++;
         
         //TODO fin du jeu 
