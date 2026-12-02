@@ -150,7 +150,7 @@ public class SwipeFollow : State
 
     private void OnSwipeStarted(Vector2 pPos)
     {
-        if (!_touching || float.IsInfinity(pPos.x) || float.IsInfinity(pPos.y))
+        if (!_touching || float.IsInfinity(pPos.x) || float.IsInfinity(pPos.y) || _patternValidated)
             return;
 
         Ray ray = Camera.main.ScreenPointToRay(pPos);
@@ -191,7 +191,6 @@ public class SwipeFollow : State
         {
             if (_currentPoint == _points[^2])
             {
-                
                 if (CheckOperationEnded())
                 {
                     Debug.Log("finished");

@@ -91,7 +91,7 @@ public class TouchInput : State
 
     private void DrawTouchRay(Vector2 screenPos)
     {
-        if (!_drawTouchRay || float.IsInfinity(screenPos.x) || float.IsInfinity(screenPos.y))
+        if (!_drawTouchRay || float.IsInfinity(screenPos.x) || float.IsInfinity(screenPos.y)|| _patternValidated)
             return;
 
         Ray ray = Camera.main.ScreenPointToRay(screenPos);
