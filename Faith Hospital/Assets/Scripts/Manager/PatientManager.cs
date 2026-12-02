@@ -162,16 +162,16 @@ public class PatientManager : MonoBehaviour
         
         if(_organsToPut.organLayerPairings.Length == 0)
             return;
-        if (isAfterAffliction)
-        {
-            _organCollector.isNew = true;
-            return;
-        }
         
         foreach (OrganLayerPairing organs in _organsToPut.organLayerPairings)
         {
             if (organs.layer == _currentLayer)
             {
+                if (isAfterAffliction)
+                {
+                    _organCollector.isNew = true;
+                    return;
+                }
                 currentLayerPairing = organs;
                 _numToInstantiate = organs.num;
                 _organCollector.InstantiateOrgan(organs.organ, organs.nameOrgan, organs.Nextlayer);
