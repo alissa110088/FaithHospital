@@ -2360,7 +2360,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1177fec0938d2b488d789dec7c46aab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timer
-  _timerDuration: 500
+  _timerDuration: 250
 --- !u!114 &496967010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3242,9 +3242,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   energyToLoose: 0
-  minSecBetweenPatients: 5
-  maxSecBetweenPatients: 10
-  howLongPerPatient: 120
+  minSecBetweenPatients: 10
+  maxSecBetweenPatients: 20
+  howLongPerPatient: 60
   operationDaySource: {fileID: 11400000, guid: 7602e603076ccbf4db66051d607fc014, type: 2}
   timer: {fileID: 496967009}
   operationDay: {fileID: 0}
