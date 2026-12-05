@@ -731,6 +731,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 820440670015742179, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: patientContainer
+      value: 
+      objectReference: {fileID: 5355320092796266649, guid: 593194fad89d97946b39c5d50790e3d1, type: 3}
     - target: {fileID: 1043564196858557407, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: numEventDuringGame
       value: 1
@@ -771,6 +775,14 @@ PrefabInstance:
       propertyPath: 'visualAffliction.Array.data[0].afflictionsVisual.Array.data[4]'
       value: 
       objectReference: {fileID: 339435419}
+    - target: {fileID: 2169370042291639105, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 358
+      objectReference: {fileID: 0}
+    - target: {fileID: 3587228954536115075, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4129279694293142448, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -861,6 +873,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4129279694293142448, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4670745858421909025, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7418578833543702992, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
@@ -1740,6 +1756,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0825284ee2a0ba149ae18ad7bbec8b6c, type: 3}
+--- !u!95 &1599554869 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 4156498109484485616, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
+  m_PrefabInstance: {fileID: 1619838613}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1619838613
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4517,7 +4538,7 @@ MonoBehaviour:
   _organCollector: {fileID: 33473354369882938}
   _layerCount: 15
   endScreen: {fileID: 573454715}
-  playerAnimator: {fileID: 0}
+  playerAnimator: {fileID: 1599554869}
   choicePatient: {fileID: 573454714}
 --- !u!114 &6756702910139173761
 MonoBehaviour:

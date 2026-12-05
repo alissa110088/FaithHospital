@@ -8,11 +8,12 @@ public class PatientContainer : MonoBehaviour
 {
     private TextMeshProUGUI textContainer;
     public PatientBloodLevel bloodLevel;
-    
+
     [SerializeField] private RawImage imagePatients;
     [SerializeField] private Button buttonChoiceOperation;
     [SerializeField] private Image bloodBar;
     [SerializeField] private TextMeshProUGUI textCoin;
+
     private void OnEnable()
     {
         textContainer = GetComponentInChildren<TextMeshProUGUI>();
@@ -24,14 +25,17 @@ public class PatientContainer : MonoBehaviour
             return;
         buttonChoiceOperation.onClick.AddListener(() => pMyFunc(this));
     }
+
     public void SetText(string text)
     {
-        textContainer.text = text;
+        if (textContainer != null)
+            textContainer.text = text;
     }
 
     public void SetTextCoin(int coin)
     {
-        textCoin.text = coin.ToString() ;
+        if (textCoin != null)
+            textCoin.text = coin.ToString();
     }
 
     private void Update()
