@@ -12,7 +12,7 @@ public class FailedInputFeedback
     [SerializeField] private int numEventDuringGame;
     [SerializeField] private DrawShape[] afflictions;
     [SerializeField] private List<ListObject> visualAffliction;
-    
+
     private List<float> afflictionStage = new List<float>();
     private int afflictionIndex = 0;
     private CameraShake cam;
@@ -31,9 +31,12 @@ public class FailedInputFeedback
             afflictionStage.Add(num);
         }
 
-        foreach (DrawShape affliction in afflictions)
+        if (afflictions.Length > 0)
         {
-            affliction.enabled = false;
+            foreach (DrawShape affliction in afflictions)
+            {
+                affliction.enabled = false;
+            }
         }
 
         Controller.OnInputNotValidate += OnFailed;
@@ -61,14 +64,14 @@ public class FailedInputFeedback
 
             if (isInAfflictionStage)
                 return;
-            
+
             for (int i = 0; i < afflictionStage.Count; i++)
             {
                 if (afflictionStage[i] >= failedSlider.value - 0.05f &&
                     afflictionStage[i] <= failedSlider.value + 0.05f)
                 {
                     afflictionIndex = Random.Range(0, afflictions.Length);
-                    
+
                     afflictionStage.RemoveAt(i);
                     DrawShape affliction = afflictions[afflictionIndex];
                     affliction.enabled = true;
@@ -81,7 +84,7 @@ public class FailedInputFeedback
                             visual.SetActive(true);
                         }
                     }
-                    
+
                     affliction._state._errorMargin = 100;
                     State._countGrouped = 0;
                     PatientManager.Instance.AfflictionInterruption(affliction);
@@ -98,7 +101,7 @@ public class FailedInputFeedback
         {
             isInAfflictionStage = false;
             PatientManager.Instance.RefreshCurrentTool();
-            
+
             Debug.Log(visualAffliction[afflictionIndex].afflictionsVisual[0]);
             if (visualAffliction[afflictionIndex].afflictionsVisual[0] != null)
             {
