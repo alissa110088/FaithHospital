@@ -170,6 +170,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 542086227}
   points:
@@ -599,6 +600,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 380517376}
   points:
@@ -685,6 +687,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
+--- !u!95 &785513622 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 4156498109484485616, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
+  m_PrefabInstance: {fileID: 785513621}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &826142912
 GameObject:
   m_ObjectHideFlags: 0
@@ -1233,6 +1240,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 1012859789}
   points:
@@ -1657,6 +1665,10 @@ PrefabInstance:
       propertyPath: choicePatient
       value: 
       objectReference: {fileID: 245907976}
+    - target: {fileID: 5105226439878335259, guid: 38629ae3d2fc2b140b0ac7b895ba6e4b, type: 3}
+      propertyPath: playerAnimator
+      value: 
+      objectReference: {fileID: 785513622}
     - target: {fileID: 5105226439878335259, guid: 38629ae3d2fc2b140b0ac7b895ba6e4b, type: 3}
       propertyPath: _organCollector
       value: 
@@ -2163,6 +2175,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 277748284}
   points:

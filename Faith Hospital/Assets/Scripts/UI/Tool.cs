@@ -10,13 +10,13 @@ public class Tool : MonoBehaviour, IPointerDownHandler
     [SerializeField] private TrailRenderer trail;
     [SerializeField] private GameObject trailVfxPrefab;
     [SerializeField] private ParticleSystem hitImpact;
+    [SerializeField] private Sprite selectedSprite;
     public ToolsEnum _toolsEnum;
 
     public static Tool activeTool;
     private Image _icon;
-    private Vector3 _originScale;
-    private Vector3 _upScale;
-    private float blinkSpeed = 1f;
+    private Sprite normalSprite;
+    private float blinkSpeed = 0.3f;
     private Coroutine blinkCor;
 
 
@@ -43,9 +43,8 @@ public class Tool : MonoBehaviour, IPointerDownHandler
     
     private void Start()
     {
-        _upScale = transform.localScale * 1.45f;
-        _originScale = transform.localScale;
         _icon = GetComponent<Image>();
+        normalSprite = _icon.sprite;
         
         PatientManager.Instance.AddTool(this, _toolsEnum);
     }       
@@ -55,8 +54,8 @@ public class Tool : MonoBehaviour, IPointerDownHandler
         if (activeTool != null)
         {
             activeTool._icon.raycastTarget = true;
+            activeTool._icon.sprite = activeTool.normalSprite;
             Controller.Instance.inputManager.onTouchingPos -= activeTool.PlaceAtTouch;
-            activeTool.transform.DOScale(activeTool._originScale, 0.5f);
             Controller.Instance.inputManager.onToucheStart -= activeTool.PlayFxAtTouch;
             if(activeTool.isTurn)
                 activeTool.StartBlinking();
@@ -77,9 +76,8 @@ public class Tool : MonoBehaviour, IPointerDownHandler
         
         Controller.Instance.SwitchState(_toolsEnum);
         _icon.raycastTarget = false;
-        
-        _icon.color = Color.white;
-        transform.DOScale(_upScale, 0.5f);
+        _icon.sprite = selectedSprite;
+
         Controller.Instance.inputManager.onTouchingPos += PlaceAtTouch;
         Controller.Instance.inputManager.onToucheStart += PlayFxAtTouch;
         Controller.Instance.inputManager.onToucheEnd += OnFingerUp;
@@ -139,8 +137,10 @@ public class Tool : MonoBehaviour, IPointerDownHandler
     {
         while (true)
         {
-            yield return _icon.DOColor(Color.white, blinkSpeed).WaitForCompletion();
-            yield return _icon.DOColor(Color.red, blinkSpeed).WaitForCompletion();
+            _icon.sprite = selectedSprite;
+            yield return new WaitForSeconds(blinkSpeed);
+            _icon.sprite = normalSprite;
+            yield return new WaitForSeconds(blinkSpeed);
         }
     }
 

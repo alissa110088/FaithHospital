@@ -14,6 +14,7 @@ public class DrawShape : MonoBehaviour
     [SerializeField] private int errorMargin = 25;
     
     public SpriteRenderer[] visualFeedBack;
+    
     public List<Vector3> points = new List<Vector3>();
     public bool isAffliction;
     [Header("ne remplir que si ce n'est pas une affliction")]
