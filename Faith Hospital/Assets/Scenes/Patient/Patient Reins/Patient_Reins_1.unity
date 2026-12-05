@@ -1168,6 +1168,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 1412186278}
   points:
@@ -1356,6 +1357,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 348796272}
   points:
@@ -1842,6 +1844,7 @@ MonoBehaviour:
   nextLayer: 0
   newOrgan: 0
   blendShape: {fileID: 1619838615}
+  _stitchGroupped: []
   _swipeFollow: {fileID: 6756702910139173761}
   _Close:
   - {fileID: 994300293933691263}
@@ -1851,6 +1854,7 @@ MonoBehaviour:
   _Stitch: {fileID: 6164065889798857444}
   _numOuverture: 2
   _numFermeture: 1
+  _numFermetureStitch: 0
 --- !u!1 &1638864806
 GameObject:
   m_ObjectHideFlags: 0
@@ -1961,6 +1965,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 1638864808}
   points:
@@ -2614,6 +2619,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 8639282257875807361}
   points:
@@ -3814,6 +3820,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 8374411084673117015}
   points:
@@ -4177,6 +4184,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 6439910033039647936}
   - {fileID: 6584902141977105712}
@@ -4509,6 +4517,7 @@ MonoBehaviour:
   _organCollector: {fileID: 33473354369882938}
   _layerCount: 15
   endScreen: {fileID: 573454715}
+  playerAnimator: {fileID: 0}
   choicePatient: {fileID: 573454714}
 --- !u!114 &6756702910139173761
 MonoBehaviour:
@@ -4528,6 +4537,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 1896137035147972064}
   - {fileID: 7855685777892144647}
