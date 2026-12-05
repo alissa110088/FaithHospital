@@ -11,6 +11,7 @@ public class DrawShape : MonoBehaviour
     [HideInInspector] public State _state;
     [SerializeField] private ParticleSystem[] particleToPlayWhenEnd;
     [SerializeField] private ParticleSystem[] particleToStopWhenEnd;
+    [SerializeField] private int errorMargin = 25;
     
     public SpriteRenderer[] visualFeedBack;
     public List<Vector3> points = new List<Vector3>();
@@ -38,6 +39,7 @@ public class DrawShape : MonoBehaviour
                 _state._drawShape = this;
                 break;
         }
+        _state._errorMargin = errorMargin;
         _state._tool = _toolUsed;
         if(isAffliction)
             _nextLayer = -1;
