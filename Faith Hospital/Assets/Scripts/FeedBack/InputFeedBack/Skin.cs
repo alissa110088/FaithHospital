@@ -6,17 +6,18 @@ using DG.Tweening;
 public class Skin : Organs
 {
     [SerializeField] private SkinnedMeshRenderer blendShape;
-
+    [SerializeField] private DrawShape[] _stitchGroupped;
     [SerializeField] private DrawShape _swipeFollow;
     [SerializeField] private DrawShape[] _Close;
     [SerializeField] private DrawShape[] _trace;
     [SerializeField] private DrawShape _Stitch;
     [SerializeField] private int _numOuverture;
     [SerializeField] private int _numFermeture;
-
+    [SerializeField] private int _numFermetureStitch;
+    
     private bool first = true;
     private float toStartValue;
-    private int numToAdd;
+    private float numToAdd;
     
     protected override void Start()
     {
@@ -28,7 +29,7 @@ public class Skin : Organs
             _anims[_swipeFollow._state] = () => EndCutSkin(_swipeFollow._state);
         }
 
-        if (_trace != null)
+        if (_trace.Length >0)
         {
             foreach (DrawShape trace in _trace)
             {
@@ -37,12 +38,21 @@ public class Skin : Organs
             }
         }
 
-        if (_Close != null)
+        if (_Close.Length>0)
         {
             foreach (DrawShape close in _Close)
             {
                 _animsStep[close._state] = CloseSkin;
                 _anims[close._state] = () => EndCloseSkin(close._state);
+            }
+        }
+
+        if (_stitchGroupped.Length > 0)
+        {
+            foreach (DrawShape stitch in _stitchGroupped)
+            {
+                _animsStep[stitch._state] = StitchSkinPart;
+                _anims[stitch._state] = () => EndStitchSkinPart(stitch._state);
             }
         }
 
@@ -114,6 +124,31 @@ public class Skin : Organs
     private void EndCloseSkin(State pState)
     {
         blendShape.SetBlendShapeWeight(0, toStartValue - numToAdd);
+        pState.enabled = false;
+        first = true;
+    }
+    
+    private void StitchSkinPart(State pState, Vector2 pVector, float pPourcentage)
+    {
+        if (first)
+        {
+            toStartValue = GetStartValue();
+            numToAdd = toStartValue / _numFermetureStitch;
+            first = false;
+        }
+        
+        blendShape.SetBlendShapeWeight(0, toStartValue - pPourcentage * numToAdd);
+    }
+    
+    private void EndStitchSkinPart(State pState)
+    {
+        if (first)
+        {
+            toStartValue = GetStartValue();
+            numToAdd = toStartValue / _numFermetureStitch;
+        }
+
+        blendShape.SetBlendShapeWeight(0, Mathf.Max(0f, toStartValue - numToAdd));
         pState.enabled = false;
         first = true;
     }
