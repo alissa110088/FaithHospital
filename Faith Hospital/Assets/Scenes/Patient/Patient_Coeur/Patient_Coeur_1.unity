@@ -678,6 +678,7 @@ MonoBehaviour:
   nextLayer: 0
   newOrgan: 0
   blendShape: {fileID: 785513625}
+  _stitchGroupped: []
   _swipeFollow: {fileID: 6756702910139173761}
   _Close:
   - {fileID: 994300293933691263}
@@ -688,6 +689,7 @@ MonoBehaviour:
   _Stitch: {fileID: 6164065889798857444}
   _numOuverture: 2
   _numFermeture: 2
+  _numFermetureStitch: 0
 --- !u!137 &785513625 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 678585299285379425, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
@@ -947,6 +949,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 869218893}
   points:
@@ -1690,6 +1693,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 1689913125}
   points:
@@ -2085,6 +2089,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 8639282257875807361}
   points:
@@ -2731,6 +2736,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 8374411084673117015}
   points:
@@ -2816,6 +2822,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 277748284}
   - {fileID: 796925713}
@@ -2935,6 +2942,7 @@ MonoBehaviour:
   particleToPlayWhenEnd:
   - {fileID: 2716857788208270192}
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 423512574}
   points:
@@ -3181,6 +3189,18 @@ PrefabInstance:
       propertyPath: 'visualAffliction.Array.data[0].afflictionsVisual.Array.data[4]'
       value: 
       objectReference: {fileID: 8011182381790298699}
+    - target: {fileID: 1811442035339686680, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_Spacing
+      value: -591.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811442035339686680, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_Padding.m_Top
+      value: -135
+      objectReference: {fileID: 0}
+    - target: {fileID: 1811442035339686680, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_Padding.m_Left
+      value: -209
+      objectReference: {fileID: 0}
     - target: {fileID: 1824333961828549565, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -267
@@ -3544,6 +3564,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 1957799583}
   points:
