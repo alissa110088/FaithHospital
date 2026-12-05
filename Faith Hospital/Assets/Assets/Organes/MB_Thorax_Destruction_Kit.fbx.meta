@@ -3,7 +3,12 @@ guid: 582e3350c8268964ca9139068128d58a
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Broken_Ribs
+    second: {fileID: 2100000, guid: 0c0280d3a819cfa488f6e8aa312e4591, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
