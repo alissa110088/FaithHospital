@@ -173,6 +173,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 542086227}
   - {fileID: 1817352008}
@@ -976,6 +977,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 380517376}
   - {fileID: 1067279831}
@@ -1096,10 +1098,16 @@ MonoBehaviour:
   nextLayer: 0
   newOrgan: 0
   blendShape: {fileID: 785513625}
+  _stitchGroupped: []
   _swipeFollow: {fileID: 0}
-  _Close: {fileID: 0}
-  _trace: {fileID: 0}
+  _Close:
+  - {fileID: 0}
+  _trace:
+  - {fileID: 0}
   _Stitch: {fileID: 6164065889798857444}
+  _numOuverture: 0
+  _numFermeture: 0
+  _numFermetureStitch: 0
 --- !u!137 &785513625 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 678585299285379425, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
@@ -1166,6 +1174,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4201322466935681355, guid: 47f1a60a4a050b849ba5cf16ffbe7e23, type: 3}
+      propertyPath: 'm_BlendShapeWeights.Array.data[0]'
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 8631518395144359602, guid: 47f1a60a4a050b849ba5cf16ffbe7e23, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.12
@@ -3105,6 +3117,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 277748284}
   - {fileID: 443080116}

@@ -194,6 +194,7 @@ public class SwipeFollow : State
                 if (CheckOperationEnded())
                 {
                     Debug.Log("finished");
+                    Controller.OnInputValidate?.Invoke(true, this);
                     _patternValidated = true;
                     return;
                 }
@@ -232,7 +233,7 @@ public class SwipeFollow : State
         //Checks if goes to the wrong direction 
         else if (_currentErrorMargin == _errorMargin)
         {
-            Controller.OnInputNotValidate.Invoke();
+            Controller.OnInputNotValidate?.Invoke();
             _currentPoint = _points[0];
             _nextPoint = _points[_points.IndexOf(_currentPoint) + 1];
             _currentErrorMargin = 0;
@@ -240,7 +241,7 @@ public class SwipeFollow : State
         }
         else
         {
-            Controller.OnInputNotValidate.Invoke();
+            Controller.OnInputNotValidate?.Invoke();
             _currentErrorMargin++;
         }
     }

@@ -373,7 +373,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1732425826025723251, guid: 99fb38e14a2a51c47a89c7073207c09e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1269168019}
   m_SourcePrefab: {fileID: 100100000, guid: 99fb38e14a2a51c47a89c7073207c09e, type: 3}
 --- !u!1 &277748283
 GameObject:
@@ -632,43 +635,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 9162226187514248509, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 785513623}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
---- !u!1 &785513622 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 9162226187514248509, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
-  m_PrefabInstance: {fileID: 785513621}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &785513623
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 785513622}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Skin
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
-  groupped: 0
-  nextLayer: 0
-  newOrgan: 0
-  blendShape: {fileID: 785513625}
-  _swipeFollow: {fileID: 0}
-  _Close: {fileID: 0}
-  _trace: {fileID: 0}
-  _Stitch: {fileID: 6164065889798857444}
---- !u!137 &785513625 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 678585299285379425, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
-  m_PrefabInstance: {fileID: 785513621}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &826142912
 GameObject:
   m_ObjectHideFlags: 0
@@ -1163,6 +1131,43 @@ Transform:
   - {fileID: 1567577295175271240}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1269168018 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1732425826025723251, guid: 99fb38e14a2a51c47a89c7073207c09e, type: 3}
+  m_PrefabInstance: {fileID: 271938098}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1269168019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1269168018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skin
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
+  groupped: 0
+  nextLayer: 0
+  newOrgan: 0
+  blendShape: {fileID: 1269168020}
+  _stitchGroupped:
+  - {fileID: 6164065889798857444}
+  _swipeFollow: {fileID: 0}
+  _Close: []
+  _trace: []
+  _Stitch: {fileID: 0}
+  _numOuverture: 0
+  _numFermeture: 0
+  _numFermetureStitch: 1
+--- !u!137 &1269168020 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6829225089369403440, guid: 99fb38e14a2a51c47a89c7073207c09e, type: 3}
+  m_PrefabInstance: {fileID: 271938098}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1459000444
 GameObject:
   m_ObjectHideFlags: 0
@@ -2243,10 +2248,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 3
   _controlState: 0
-  inputSettings: {fileID: 11400000, guid: 0c77dbabb5afe6a4e95a3be7a81da396, type: 2}
+  inputSettings: {fileID: 11400000, guid: 11157856343b66447864b7972b40ae09, type: 2}
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 500
   visualFeedBack:
   - {fileID: 277748284}
   - {fileID: 1022774562}
@@ -2493,6 +2499,10 @@ PrefabInstance:
     - target: {fileID: 533689862685486147, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_Name
       value: Canvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 1043564196858557407, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: afflictions.Array.size
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1043564196858557407, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: 'afflictions.Array.data[0]'
