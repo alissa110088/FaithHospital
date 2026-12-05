@@ -9,9 +9,14 @@ public class Skin : Organs
 
     [SerializeField] private DrawShape _swipeFollow;
     [SerializeField] private DrawShape _Close;
-    [SerializeField] private DrawShape _trace;
+    [SerializeField] private DrawShape[] _trace;
     [SerializeField] private DrawShape _Stitch;
+    [SerializeField] private int _numOuverture;
 
+    private bool first;
+    private float toStartValue;
+    private int numToAdd;
+    
     protected override void Start()
     {
         base.Start();
@@ -24,8 +29,11 @@ public class Skin : Organs
 
         if (_trace != null)
         {
-            _animsStep[_trace._state] = OpenSkin;
-            _anims[_trace._state] = () => EndOpenSkin(_trace._state);
+            foreach (DrawShape trace in _trace)
+            {
+                _animsStep[trace._state] = OpenSkin;
+                _anims[trace._state] = () => EndOpenSkin(trace._state);
+            }
         }
 
         if (_Close != null)
@@ -63,15 +71,28 @@ public class Skin : Organs
         pState.enabled = false;
     }
 
+    private float GetStartValue()
+    {
+        return blendShape.GetBlendShapeWeight(0);
+    }
+
     private void OpenSkin(State pState, Vector2 pVector, float pPourcentage)
     {
-        blendShape.SetBlendShapeWeight(0, 10 + pPourcentage * 90);
+        numToAdd = 90 / _numOuverture;
+        if (first)
+        {
+            toStartValue = GetStartValue();
+            first = false;
+        }
+
+        blendShape.SetBlendShapeWeight(0, toStartValue + pPourcentage * numToAdd);
     }
 
     private void EndOpenSkin(State pState)
     {
-        blendShape.SetBlendShapeWeight(0, 100);
+        blendShape.SetBlendShapeWeight(0, toStartValue + numToAdd);
         pState.enabled = false;
+        first = true;
     }
 
     private void CloseSkin(State pState, Vector2 pVector, float pPourcentage)
