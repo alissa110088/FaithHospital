@@ -1843,12 +1843,14 @@ MonoBehaviour:
   newOrgan: 0
   blendShape: {fileID: 1619838615}
   _swipeFollow: {fileID: 6756702910139173761}
-  _Close: {fileID: 994300293933691263}
+  _Close:
+  - {fileID: 994300293933691263}
   _trace:
   - {fileID: 4871093608565321439}
   - {fileID: 1638864809}
   _Stitch: {fileID: 6164065889798857444}
   _numOuverture: 2
+  _numFermeture: 1
 --- !u!1 &1638864806
 GameObject:
   m_ObjectHideFlags: 0
