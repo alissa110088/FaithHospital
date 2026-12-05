@@ -1108,6 +1108,11 @@ MonoBehaviour:
   _numOuverture: 0
   _numFermeture: 0
   _numFermetureStitch: 0
+--- !u!95 &785513624 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 4156498109484485616, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
+  m_PrefabInstance: {fileID: 785513621}
+  m_PrefabAsset: {fileID: 0}
 --- !u!137 &785513625 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 678585299285379425, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
@@ -2606,6 +2611,10 @@ PrefabInstance:
       propertyPath: choicePatient
       value: 
       objectReference: {fileID: 245907976}
+    - target: {fileID: 5105226439878335259, guid: 38629ae3d2fc2b140b0ac7b895ba6e4b, type: 3}
+      propertyPath: playerAnimator
+      value: 
+      objectReference: {fileID: 785513624}
     - target: {fileID: 5105226439878335259, guid: 38629ae3d2fc2b140b0ac7b895ba6e4b, type: 3}
       propertyPath: _organCollector
       value: 

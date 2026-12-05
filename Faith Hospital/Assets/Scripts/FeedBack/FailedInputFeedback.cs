@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 public class FailedInputFeedback
     : MonoBehaviour
@@ -19,6 +21,9 @@ public class FailedInputFeedback
     public bool isInAfflictionStage = false;
     private int energyLostFromStart = 0;
     private PatientBloodLevel currentPatientBlood;
+    private Animator playerAnimator;
+    private String[] failTrigger = new[] { "TriggerTwitch", "TriggerSpasm", "triggerFail", "TriggerEasterEgg" };
+    private string deathTrigger = "TriggerDeath";
 
     private void Start()
     {
@@ -41,9 +46,14 @@ public class FailedInputFeedback
 
         Controller.OnInputNotValidate += OnFailed;
         cam = Camera.main.GetComponent<CameraShake>();
+        playerAnimator = PatientManager.Instance.playerAnimator;
 
         if (GameManager.Instance != null)
+        {
             currentPatientBlood = GameManager.Instance.currentPatientBlood;
+        }
+        
+        PatientBloodLevel.onBloodDead += OnDead;
 
         if (cam == null)
             Debug.Log("NO CAMERE SHAKE FOUND");
@@ -54,6 +64,7 @@ public class FailedInputFeedback
         PatientManager.Instance.OnOperationFinished -= OnOperationEnded;
         Controller.OnInputValidate -= OnAfflictionFinished;
         Controller.OnInputNotValidate -= OnFailed;
+        PatientBloodLevel.onBloodDead -= OnDead;
     }
 
     private void Update()
@@ -120,7 +131,25 @@ public class FailedInputFeedback
 
         if (currentPatientBlood != null)
             currentPatientBlood.OnFail();
+        
+        int numRandom =  Random.Range(0, 100);
+        if(numRandom == 99)
+            playerAnimator.SetTrigger(failTrigger[3]);
+        else
+        {
+            numRandom = Random.Range(0, 3);
+            playerAnimator.SetTrigger(failTrigger[numRandom]);
+        }
+        
         cam.StartShake();
+    }
+
+    private void OnDead(PatientBloodLevel bloodLevel)
+    {
+        if (bloodLevel == currentPatientBlood)
+        {
+            playerAnimator.SetTrigger(deathTrigger);
+        }
     }
 
     private int OnOperationEnded()
