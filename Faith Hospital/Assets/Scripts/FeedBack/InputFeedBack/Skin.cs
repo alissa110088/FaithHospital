@@ -8,10 +8,11 @@ public class Skin : Organs
     [SerializeField] private SkinnedMeshRenderer blendShape;
 
     [SerializeField] private DrawShape _swipeFollow;
-    [SerializeField] private DrawShape _Close;
+    [SerializeField] private DrawShape[] _Close;
     [SerializeField] private DrawShape[] _trace;
     [SerializeField] private DrawShape _Stitch;
     [SerializeField] private int _numOuverture;
+    [SerializeField] private int _numFermeture;
 
     private bool first;
     private float toStartValue;
@@ -38,8 +39,11 @@ public class Skin : Organs
 
         if (_Close != null)
         {
-            _animsStep[_Close._state] = CloseSkin;
-            _anims[_Close._state] = () => EndCloseSkin(_Close._state);
+            foreach (DrawShape close in _Close)
+            {
+                _animsStep[close._state] = CloseSkin;
+                _anims[close._state] = () => EndCloseSkin(close._state);
+            }
         }
 
         if (_Stitch != null)
@@ -97,13 +101,20 @@ public class Skin : Organs
 
     private void CloseSkin(State pState, Vector2 pVector, float pPourcentage)
     {
-        blendShape.SetBlendShapeWeight(0, 100 - pPourcentage * 90);
+        numToAdd = 90 / _numFermeture;
+        if (first)
+        {
+            toStartValue = GetStartValue();
+            first = false;
+        }
+        
+        blendShape.SetBlendShapeWeight(0, toStartValue - pPourcentage * numToAdd);
     }
 
     private void EndCloseSkin(State pState)
     {
-        blendShape.SetBlendShapeWeight(0, 10);
-
+        blendShape.SetBlendShapeWeight(0, toStartValue - numToAdd);
         pState.enabled = false;
+        first = true;
     }
 }
