@@ -1107,9 +1107,15 @@ MonoBehaviour:
   newOrgan: 0
   blendShape: {fileID: 785513625}
   _swipeFollow: {fileID: 6756702910139173761}
-  _Close: {fileID: 994300293933691263}
-  _trace: {fileID: 4871093608565321439}
+  _Close:
+  - {fileID: 994300293933691263}
+  - {fileID: 1689913126}
+  _trace:
+  - {fileID: 4871093608565321439}
+  - {fileID: 869218894}
   _Stitch: {fileID: 6164065889798857444}
+  _numOuverture: 2
+  _numFermeture: 2
 --- !u!137 &785513625 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 678585299285379425, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
