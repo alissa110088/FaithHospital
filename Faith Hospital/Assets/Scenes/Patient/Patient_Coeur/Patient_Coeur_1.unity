@@ -575,6 +575,11 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &760481787 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 4156498109484485616, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
+  m_PrefabInstance: {fileID: 785513621}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &785513621
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1858,9 +1863,29 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cotes
       objectReference: {fileID: 0}
+    - target: {fileID: 4362724305209339201, guid: 4d92c3bb1540e7444a282fb36dc85e73, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496895913857891235, guid: 4d92c3bb1540e7444a282fb36dc85e73, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.07996
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496895913857891235, guid: 4d92c3bb1540e7444a282fb36dc85e73, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0065
+      objectReference: {fileID: 0}
+    - target: {fileID: 5496895913857891235, guid: 4d92c3bb1540e7444a282fb36dc85e73, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.0002
+      objectReference: {fileID: 0}
     - target: {fileID: 8147725322228390758, guid: 4d92c3bb1540e7444a282fb36dc85e73, type: 3}
       propertyPath: m_Name
       value: PF_Thorax_Destruction_Kit
+      objectReference: {fileID: 0}
+    - target: {fileID: 8147725322228390758, guid: 4d92c3bb1540e7444a282fb36dc85e73, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9026528240957411467, guid: 4d92c3bb1540e7444a282fb36dc85e73, type: 3}
       propertyPath: _touch
@@ -1883,7 +1908,8 @@ PrefabInstance:
       value: 1.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4362724305209339201, guid: 4d92c3bb1540e7444a282fb36dc85e73, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 536086722778862941, guid: 4d92c3bb1540e7444a282fb36dc85e73, type: 3}
       insertIndex: -1
@@ -2155,6 +2181,10 @@ PrefabInstance:
       propertyPath: choicePatient
       value: 
       objectReference: {fileID: 245907976}
+    - target: {fileID: 5105226439878335259, guid: 38629ae3d2fc2b140b0ac7b895ba6e4b, type: 3}
+      propertyPath: playerAnimator
+      value: 
+      objectReference: {fileID: 760481787}
     - target: {fileID: 5105226439878335259, guid: 38629ae3d2fc2b140b0ac7b895ba6e4b, type: 3}
       propertyPath: _organCollector
       value: 

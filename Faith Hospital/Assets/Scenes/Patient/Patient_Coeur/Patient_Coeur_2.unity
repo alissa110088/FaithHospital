@@ -1106,6 +1106,7 @@ MonoBehaviour:
   nextLayer: 0
   newOrgan: 0
   blendShape: {fileID: 785513625}
+  _stitchGroupped: []
   _swipeFollow: {fileID: 6756702910139173761}
   _Close:
   - {fileID: 994300293933691263}
@@ -1116,6 +1117,12 @@ MonoBehaviour:
   _Stitch: {fileID: 6164065889798857444}
   _numOuverture: 2
   _numFermeture: 2
+  _numFermetureStitch: 0
+--- !u!95 &785513624 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 4156498109484485616, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
+  m_PrefabInstance: {fileID: 785513621}
+  m_PrefabAsset: {fileID: 0}
 --- !u!137 &785513625 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 678585299285379425, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
@@ -1375,6 +1382,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 869218893}
   points:
@@ -1601,7 +1609,8 @@ PrefabInstance:
       value: 1.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4362724305209339201, guid: 4d92c3bb1540e7444a282fb36dc85e73, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 536086722778862941, guid: 4d92c3bb1540e7444a282fb36dc85e73, type: 3}
       insertIndex: -1
@@ -2304,6 +2313,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 1689913125}
   points:
@@ -2593,6 +2603,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 8639282257875807361}
   points:
@@ -2662,6 +2673,10 @@ PrefabInstance:
       propertyPath: choicePatient
       value: 
       objectReference: {fileID: 245907976}
+    - target: {fileID: 5105226439878335259, guid: 38629ae3d2fc2b140b0ac7b895ba6e4b, type: 3}
+      propertyPath: playerAnimator
+      value: 
+      objectReference: {fileID: 785513624}
     - target: {fileID: 5105226439878335259, guid: 38629ae3d2fc2b140b0ac7b895ba6e4b, type: 3}
       propertyPath: _organCollector
       value: 
@@ -3269,6 +3284,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 1397857242593631165, guid: 4cc9b85ac3856264687ee75201398a5f, type: 3}
+    - {fileID: 938413766728710197, guid: 4cc9b85ac3856264687ee75201398a5f, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1542993322580105416, guid: 4cc9b85ac3856264687ee75201398a5f, type: 3}
       insertIndex: 1
@@ -3512,6 +3528,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 8374411084673117015}
   points:
@@ -3598,6 +3615,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 277748284}
   - {fileID: 796925713}
@@ -3717,6 +3735,7 @@ MonoBehaviour:
   particleToPlayWhenEnd:
   - {fileID: 2716857788208270192}
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 423512574}
   points:
@@ -4293,6 +4312,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 1957799583}
   points:
