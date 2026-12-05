@@ -14,7 +14,7 @@ public class Skin : Organs
     [SerializeField] private int _numOuverture;
     [SerializeField] private int _numFermeture;
 
-    private bool first;
+    private bool first = true;
     private float toStartValue;
     private int numToAdd;
     
