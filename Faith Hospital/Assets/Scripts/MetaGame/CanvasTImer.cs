@@ -1,8 +1,9 @@
+using System;
 using UnityEngine;
 
 public class CanvasTImer : MonoBehaviour
 {
-    private static CanvasTImer instance;
+    public static CanvasTImer instance;
 
     private void Awake()
     {
@@ -15,5 +16,10 @@ public class CanvasTImer : MonoBehaviour
         {
             Destroy(gameObject); 
         }
+    }
+
+   public void DestroyTimer()
+    {
+        Destroy(gameObject);
     }
 }
