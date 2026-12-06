@@ -14,7 +14,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int maxSecBetweenPatients;
     public float howLongPerPatient;
     [SerializeField] private OperationDay operationDaySource;
-    [SerializeField] private Timer timer;
+    
+    private Timer timer;
 
 
     [HideInInspector] public OperationDay operationDay;
@@ -48,20 +49,21 @@ public class GameManager : MonoBehaviour
         OnTimerEnded += OnTimerDone;
     }
 
-    private void Start()
+    public void OnClickGameManager()
     {
-        StartGame();
-        PatientBloodLevel.onBloodDead += OnPatientDie;
+        StartCoroutine(LoadScene("MetaGame", true));
     }
 
     public void StartGame()
     {
+        PatientBloodLevel.onBloodDead += OnPatientDie;
         operationDay = Instantiate(operationDaySource);
         metaManager = MetaManager.Instance;
         metaManager.quotaManager.SetQuota(0);
         MetaManager.currentDay = 0;
-        StartCoroutine(metaManager.ChangeDay(remainingSurgery, patientsBloodLevelList));
+        timer = metaManager.timer;
         timer.StartTimer();
+        StartCoroutine(metaManager.ChangeDay(remainingSurgery, patientsBloodLevelList));
     }
 
     
@@ -75,7 +77,6 @@ public class GameManager : MonoBehaviour
         debt -= currentOperation.moneyWon;
         remainingSurgery.Remove(currentOperation);
         patientsBloodLevelList.Remove(currentPatientBlood);
-        Debug.Log("here");
         yield return StartCoroutine(LoadScene("MetaGame"));
         yield return new WaitForSeconds(0.3f);
     }
@@ -86,10 +87,9 @@ public class GameManager : MonoBehaviour
         currentPatientBlood = patientsBloodLevelList[index];
         currentOperation = operationDay;
         StartCoroutine(LoadScene(operationDay.operationsSceneName));
-        Debug.Log("here");
     }
 
-    private IEnumerator LoadScene(string pSceneName)
+    private IEnumerator LoadScene(string pSceneName, bool pFirstLaunch = false)
     {
         AsyncOperation metaLoader = SceneManager.LoadSceneAsync(pSceneName);
         while (!metaLoader.isDone)
@@ -97,7 +97,11 @@ public class GameManager : MonoBehaviour
             yield return null;
         }
 
-        if (pSceneName == "MetaGame")
+        if (pSceneName == "MetaGame" && pFirstLaunch)
+        {
+            StartGame();
+        }
+        else if (pSceneName == "MetaGame")
         {
             metaManager = MetaManager.Instance;
             

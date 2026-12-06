@@ -9,6 +9,7 @@ public class MetaManager : MonoBehaviour
 {
     [SerializeField] private Animation cameraAnim;
     [SerializeField] private GameObject LooseScreen;
+    public Timer timer;
     public QuotaManager quotaManager;
     
     public DaySystem daySystem;
