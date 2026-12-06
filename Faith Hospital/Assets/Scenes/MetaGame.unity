@@ -793,8 +793,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1177fec0938d2b488d789dec7c46aab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timer
-  _timerDuration: 500
-  startRotation: 0
+  _timerDuration: 30
+  startRotation: 30
   endRotation: -45
   imageAiguille: {fileID: 280512234}
 --- !u!1001 &176851974
@@ -3299,7 +3299,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 769757117}
-  - component: {fileID: 769757116}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -3307,25 +3306,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &769757116
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 769757115}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a537e181f255e34fa5716adabe314bb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  energyToLoose: 0
-  minSecBetweenPatients: 5
-  maxSecBetweenPatients: 10
-  howLongPerPatient: 120
-  operationDaySource: {fileID: 11400000, guid: 7602e603076ccbf4db66051d607fc014, type: 2}
-  timer: {fileID: 0}
-  operationDay: {fileID: 0}
 --- !u!4 &769757117
 Transform:
   m_ObjectHideFlags: 0
@@ -12648,6 +12628,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MetaManager
   cameraAnim: {fileID: 959158642}
   LooseScreen: {fileID: 1482510401}
+  timer: {fileID: 151240127}
   quotaManager: {fileID: 97617782}
   daySystem: {fileID: 1486237048}
   choicePatient: {fileID: 76715673}
