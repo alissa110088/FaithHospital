@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_Transition_Iris
-  m_Shader: {fileID: -6465566751694194690, guid: d720569c13ade95499549012e4a4cab0, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: b3c78ce64188e1a498064df8d2ed4cb6, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -55,12 +55,19 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _ColorMask: 15
     - _EdgeWidth: 0.05
     - _NoiseScale: 18
-    - _NoiseStrength: 0.15
-    - _QueueControl: 0
-    - _QueueOffset: 0
+    - _NoiseStrength: 0
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UIMaskSoftnessX: 1
+    - _UIMaskSoftnessY: 1
     m_Colors:
-    - _EdgeColor: {r: 0.2, g: 0, b: 0.02606678, a: 1}
+    - _ClipRect: {r: 0, g: 0, b: 0, a: 0}
+    - _EdgeColor: {r: 0.15723258, g: 0.025216522, b: 0.025216522, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
