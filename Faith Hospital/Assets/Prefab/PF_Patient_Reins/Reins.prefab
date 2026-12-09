@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 5182772764447000890}
   - component: {fileID: 29382756037723044}
   m_Layer: 0
-  m_Name: ReinDecoupe
+  m_Name: ReinRecoudre
   m_TagString: Layer6
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -142,11 +142,12 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 7496431634725572868}
   points:
-  - {x: -0.38764757, y: 3.1790006, z: 2.8366058}
-  - {x: 0.5805246, y: 3.1790004, z: 2.8288777}
+  - {x: -0.39722726, y: 0.9300007, z: 0.4402241}
+  - {x: 0.5781017, y: 0.93000066, z: 0.43464622}
   isAffliction: 0
   _groupped: 1
   _nextLayer: 7
@@ -162,7 +163,7 @@ GameObject:
   - component: {fileID: 8910418084819623369}
   - component: {fileID: 7930929904250979768}
   m_Layer: 0
-  m_Name: ReinDecoupe (1)
+  m_Name: ReinRecoudre (1)
   m_TagString: Layer6
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -202,11 +203,12 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 7955687559682927501}
   points:
-  - {x: -0.38514248, y: 3.179001, z: 1.6412935}
-  - {x: 0.55323684, y: 3.1790006, z: 1.6484308}
+  - {x: -0.3952443, y: 0.930001, z: -0.7628861}
+  - {x: 0.573682, y: 0.9300009, z: -0.7514908}
   isAffliction: 0
   _groupped: 1
   _nextLayer: 7
