@@ -21,10 +21,8 @@ public class PatientContainer : MonoBehaviour
 
     public void LinkButtonOperation(UnityAction<PatientContainer> pMyFunc)
     {
-        Debug.Log("Link button operation");
         if (buttonChoiceOperation == null)
             return;
-        Debug.Log("HJKHSKDJ");
         buttonChoiceOperation.onClick.AddListener(() => pMyFunc(this));
     }
 
