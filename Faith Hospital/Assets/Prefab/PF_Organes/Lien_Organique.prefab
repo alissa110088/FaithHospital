@@ -10,43 +10,43 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
       propertyPath: m_LocalScale.x
-      value: 5
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
       propertyPath: m_LocalScale.y
-      value: 5
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
       propertyPath: m_LocalScale.z
-      value: 5
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -19.302696
+      value: 0.174
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.00000020273808
+      value: 2.871
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.7247792
+      value: 2.228
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.70914835
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: 0.18130286
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0.19713084
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0.6522096
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -54,11 +54,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -31.07
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: -85.21
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
       propertyPath: m_ConstrainProportionsScale
@@ -72,8 +72,38 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lien_Organique
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: c38711fbc108fd643946ce1a5cdefd1b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1125286784728049313}
   m_SourcePrefab: {fileID: 100100000, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
+--- !u!1 &4004462497708887840 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a02d8383c36f30d46847438d1e2b0fcd, type: 3}
+  m_PrefabInstance: {fileID: 4275003176421356145}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1125286784728049313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4004462497708887840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 143cf5f22907aa440a5cfde9c0798121, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Liens
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
+  groupped: 0
+  nextLayer: 0
+  newOrgan: 0
+  _drawShapeLiens: {fileID: 0}
