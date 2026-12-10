@@ -14,11 +14,15 @@ public class Skin : Organs
     [SerializeField] private int _numOuverture;
     [SerializeField] private int _numFermeture;
     [SerializeField] private int _numFermetureStitch;
-    
+    [SerializeField] private GameObject _handPrefab;
+    [SerializeField] private Transform _handPlacement;
+
+    private GameObject hand;
     private bool first = true;
     private float toStartValue;
     private float numToAdd;
-    
+    private int numOpening;
+
     protected override void Start()
     {
         base.Start();
@@ -29,7 +33,7 @@ public class Skin : Organs
             _anims[_swipeFollow._state] = () => EndCutSkin(_swipeFollow._state);
         }
 
-        if (_trace.Length >0)
+        if (_trace.Length > 0)
         {
             foreach (DrawShape trace in _trace)
             {
@@ -38,7 +42,7 @@ public class Skin : Organs
             }
         }
 
-        if (_Close.Length>0)
+        if (_Close.Length > 0)
         {
             foreach (DrawShape close in _Close)
             {
@@ -92,18 +96,30 @@ public class Skin : Organs
 
     private void OpenSkin(State pState, Vector2 pVector, float pPourcentage)
     {
-        numToAdd = 90 / _numOuverture;
+        numToAdd = 90;
         if (first)
         {
             toStartValue = GetStartValue();
             first = false;
         }
 
-        blendShape.SetBlendShapeWeight(0, toStartValue + pPourcentage * numToAdd);
+        if (numOpening != 1)
+            blendShape.SetBlendShapeWeight(0, toStartValue + pPourcentage * numToAdd);
     }
 
     private void EndOpenSkin(State pState)
     {
+        numOpening++;
+
+        if (numOpening == 1)
+        {
+            hand = Instantiate(_handPrefab, _handPlacement.transform.position, Quaternion.identity);
+        }
+        else
+        {
+            Destroy(hand);
+        }
+
         blendShape.SetBlendShapeWeight(0, toStartValue + numToAdd);
         pState.enabled = false;
         first = true;
@@ -117,7 +133,7 @@ public class Skin : Organs
             toStartValue = GetStartValue();
             first = false;
         }
-        
+
         blendShape.SetBlendShapeWeight(0, toStartValue - pPourcentage * numToAdd);
     }
 
@@ -127,7 +143,7 @@ public class Skin : Organs
         pState.enabled = false;
         first = true;
     }
-    
+
     private void StitchSkinPart(State pState, Vector2 pVector, float pPourcentage)
     {
         if (first)
@@ -136,10 +152,10 @@ public class Skin : Organs
             numToAdd = toStartValue / _numFermetureStitch;
             first = false;
         }
-        
+
         blendShape.SetBlendShapeWeight(0, toStartValue - pPourcentage * numToAdd);
     }
-    
+
     private void EndStitchSkinPart(State pState)
     {
         if (first)
