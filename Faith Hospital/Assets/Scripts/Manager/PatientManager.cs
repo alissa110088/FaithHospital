@@ -71,14 +71,13 @@ public class PatientManager : MonoBehaviour
     {
         if (!CameraWellPlaced && _currentCameraSettings != null)
         {
-            while (Vector3.Distance(Camera.main.transform.position, _currentCameraSettings.Position) > 0.1f)
-            {
+            
                 Camera.main.transform.position = Vector3.MoveTowards(Camera.main.transform.position,
                     _currentCameraSettings.Position, Time.deltaTime * 5);
                 Camera.main.DOFieldOfView(_currentCameraSettings.fieldOfView, 1f);
-            }
-
-            CameraWellPlaced = true;
+            
+            if(Vector3.Distance(Camera.main.transform.position, _currentCameraSettings.Position) > 0.1f)
+                CameraWellPlaced = true;
         }
     }
 
