@@ -5,7 +5,9 @@ using UnityEngine.UI;
 public class AnimShaderUI : MonoBehaviour
 {
     [Range(0f, 1f)]
-    public float dissolveAmount = 0f; // Animez cette variable dans la fenêtre Animation
+    public float dissolveAmount = 0f;
+    // Animez cette variable dans la fenêtre Animation
+    [SerializeField] private Material matDissolve;
 
     private RawImage rawImage;
     private Material matInstance;
@@ -13,10 +15,21 @@ public class AnimShaderUI : MonoBehaviour
     void OnEnable()
     {
         rawImage = GetComponent<RawImage>();
+
         if (rawImage != null && rawImage.material != null)
         {
-            matInstance = Instantiate(rawImage.material);
+            matInstance = Instantiate(matDissolve);
             rawImage.material = matInstance;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (matInstance)
+        {
+            DestroyImmediate(matInstance);
+            matInstance = null;
+            rawImage.material = null;
         }
     }
 
