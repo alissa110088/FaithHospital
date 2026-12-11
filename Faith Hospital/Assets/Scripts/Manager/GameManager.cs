@@ -50,6 +50,7 @@
 
         public void OnClickGameManager()
         {
+            Debug.Log("OnClickGameManager");
             StartCoroutine(LoadScene("MetaGame", true));
         }
 
