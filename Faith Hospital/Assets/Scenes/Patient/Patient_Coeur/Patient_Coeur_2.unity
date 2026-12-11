@@ -1098,7 +1098,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7207207985442605872, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8020618288685519242, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
       propertyPath: m_LocalScale.x
@@ -1195,6 +1195,9 @@ MonoBehaviour:
   _numOuverture: 2
   _numFermeture: 2
   _numFermetureStitch: 0
+  _handPrefab: {fileID: 0}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
 --- !u!95 &785513624 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 4156498109484485616, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
@@ -1667,7 +1670,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8147725322228390758, guid: 4d92c3bb1540e7444a282fb36dc85e73, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9026528240957411467, guid: 4d92c3bb1540e7444a282fb36dc85e73, type: 3}
       propertyPath: _touch
@@ -1999,7 +2002,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1236020074
 Transform:
   m_ObjectHideFlags: 0
