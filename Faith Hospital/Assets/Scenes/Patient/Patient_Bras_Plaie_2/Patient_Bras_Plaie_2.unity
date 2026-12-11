@@ -4903,7 +4903,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PatientManager
   _currentLayer: 1
   _cameraSettings:
-  - {fileID: 11400000, guid: abe79c483699e9c499ceb1c6af578c30, type: 2}
+  - {fileID: 11400000, guid: 960e0356ae8825b46b3522343c2b7b5a, type: 2}
   _organsToPut: {fileID: 11400000, guid: cae59575da9a65440b95f30bacdff867, type: 2}
   _organCollector: {fileID: 33473354369882938}
   _layerCount: 15
@@ -5035,6 +5035,7 @@ MonoBehaviour:
   _tool: 5
   _drawShape: {fileID: 0}
   _errorMargin: 25
+  _points: []
   _organCollector: {fileID: 33473354369882938}
 --- !u!114 &7332325484815506094
 MonoBehaviour:
