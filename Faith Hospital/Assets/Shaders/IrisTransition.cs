@@ -62,9 +62,9 @@ public class IrisTransition : MonoBehaviour
     {
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);
-            return;
+            Destroy(Instance.gameObject);
         }
+
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
@@ -87,14 +87,14 @@ public class IrisTransition : MonoBehaviour
         if (eyePivot != null) eyePivot.gameObject.SetActive(false);
     }
 
-    public void TransitionToOperation(string sceneName)
+    public IEnumerator TransitionToOperation()
     {
-        StartTransition(horizontalAngle, verticalAngle, () => SceneManager.LoadSceneAsync(sceneName));
+        yield return StartCoroutine(StartTransition(horizontalAngle, verticalAngle, null));
     }
 
-    public void TransitionToMetaGame(string sceneName)
+    public IEnumerator TransitionToMetaGame()
     {
-        StartTransition(verticalAngle, horizontalAngle, () => SceneManager.LoadSceneAsync(sceneName));
+        yield return StartCoroutine(StartTransition(verticalAngle, horizontalAngle, null));
     }
 
     public void TransitionWithAction(bool toOperation, Action onMidpointAction)
@@ -102,20 +102,20 @@ public class IrisTransition : MonoBehaviour
         float startAngle = toOperation ? horizontalAngle : verticalAngle;
         float endAngle = toOperation ? verticalAngle : horizontalAngle;
 
-        StartTransition(startAngle, endAngle, () =>
+        StartCoroutine(StartTransition(startAngle, endAngle, () =>
         {
             onMidpointAction?.Invoke();
             return null;
-        });
+        }));
     }
 
-    private void StartTransition(float startAngle, float endAngle, Func<AsyncOperation> midAction)
+    private IEnumerator StartTransition(float startAngle, float endAngle, Func<AsyncOperation> midAction)
     {
-        if (activeRoutine != null) return;
-        activeRoutine = StartCoroutine(TransitionRoutine(startAngle, endAngle, midAction));
+        if (activeRoutine != null) yield break;
+        yield return activeRoutine = StartCoroutine(TransitionRoutine(startAngle, endAngle, midAction));
     }
 
-    private IEnumerator TransitionRoutine(float startAngle, float endAngle, Func<AsyncOperation> midAction)
+    private IEnumerator TransitionRoutine(float startAngle, float endAngle, Func<AsyncOperation> midAction = null)
     {
         eyePivot.gameObject.SetActive(true);
 
@@ -132,29 +132,36 @@ public class IrisTransition : MonoBehaviour
             yield return new WaitForSecondsRealtime(pauseBeforeRotate);
 
         // 3. ROTATION DANS LE NOIR : Pivot 0° <-> 90° + changement de scène
-        AsyncOperation asyncLoad = midAction?.Invoke();
-        yield return AnimateRotation(startAngle, endAngle, rotateInBlackDuration);
-
-        if (asyncLoad != null)
+        if (midAction != null)
         {
-            while (!asyncLoad.isDone)
-                yield return null;
+            AsyncOperation asyncLoad = midAction?.Invoke();
+            yield return AnimateRotation(startAngle, endAngle, rotateInBlackDuration);
+
+            if (asyncLoad != null)
+            {
+                while (!asyncLoad.isDone)
+                    yield return null;
+            }
         }
 
         if (pauseAfterRotate > 0f)
             yield return new WaitForSecondsRealtime(pauseAfterRotate);
+    }
 
+    public IEnumerator OpenEyes(bool toOperation)
+    {
         // 4. OUVERTURE : Les paupières s'ouvrent sur le nouvel angle
-        yield return AnimateEyelids(hautClosedY, hautOpenY, basClosedY, basOpenY, eyelidOpenDuration);
+        yield return StartCoroutine(AnimateEyelids(hautClosedY, hautOpenY, basClosedY, basOpenY, eyelidOpenDuration));
 
         // 5. DÉPART : L'œil s'écarte et se dissout dans le bruit d'encre
-        yield return AnimateExit(irisExitDuration);
+        yield return StartCoroutine(AnimateExit(irisExitDuration));
 
+        float endAngle = toOperation ? verticalAngle : horizontalAngle;
         SetInstantState(irisOpenScale, endAngle, hautExitY, basExitY, noiseHiddenValue);
         eyePivot.gameObject.SetActive(false);
         activeRoutine = null;
     }
-
+    
     private IEnumerator AnimateArrive(float duration)
     {
         float lead = Mathf.Clamp(eyelidLeadTime, 0f, duration * 0.5f);

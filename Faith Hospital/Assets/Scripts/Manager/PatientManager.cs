@@ -33,13 +33,12 @@ public class PatientManager : MonoBehaviour
     public static PatientManager Instance { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-
     private static void ResetStatics()
     {
         State._countGrouped = 0;
     }
-    
-    
+
+
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -71,15 +70,14 @@ public class PatientManager : MonoBehaviour
     {
         if (!CameraWellPlaced && _currentCameraSettings != null)
         {
-            
-                Camera.main.transform.position = Vector3.MoveTowards(Camera.main.transform.position,
-                    _currentCameraSettings.Position, Time.deltaTime * 5);
-                Camera.main.DOFieldOfView(_currentCameraSettings.fieldOfView, 1f);
-                
-                if (Vector3.Distance(Camera.main.transform.position, _currentCameraSettings.Position) < 0.1f)
-                {
-                    CameraWellPlaced = true;
-                }
+            Transform cam = Camera.main.transform;
+            cam.localPosition = Vector3.MoveTowards(cam.localPosition, _currentCameraSettings.Position, Time.deltaTime * 5);
+
+            if (Vector3.Distance(cam.localPosition, _currentCameraSettings.Position) < 0.01f)
+            {
+                cam.localPosition = _currentCameraSettings.Position;
+                CameraWellPlaced = true;
+            }
         }
     }
 
@@ -121,7 +119,6 @@ public class PatientManager : MonoBehaviour
     {
         for (int i = 0; i < _layers.Count; i++)
         {
-
             if (_layers[i].Count == 0 && i == _currentLayer - 1)
             {
                 toolInUsed = ToolsEnum.touch;
@@ -141,7 +138,6 @@ public class PatientManager : MonoBehaviour
                     {
                         lObject.enabled = true;
                         toolInUsed = lObject._tool;
-
                     }
                 }
             }
@@ -156,16 +152,17 @@ public class PatientManager : MonoBehaviour
             if (camSettings.layer == _currentLayer)
             {
                 _currentCameraSettings = camSettings;
+                Camera.main.DOFieldOfView(_currentCameraSettings.fieldOfView, 1f);
                 CameraWellPlaced = false;
                 return;
             }
         }
 
         _organCollector.isNew = false;
-        
-        if(_organsToPut.organLayerPairings.Length == 0)
+
+        if (_organsToPut.organLayerPairings.Length == 0)
             return;
-        
+
         foreach (OrganLayerPairing organs in _organsToPut.organLayerPairings)
         {
             if (organs.layer == _currentLayer)
@@ -175,13 +172,13 @@ public class PatientManager : MonoBehaviour
                     _organCollector.isNew = true;
                     return;
                 }
+
                 currentLayerPairing = organs;
                 _numToInstantiate = organs.num;
                 _organCollector.InstantiateOrgan(organs.organ, organs.nameOrgan, organs.Nextlayer);
                 return;
             }
         }
-        
     }
 
     public void AfflictionInterruption(DrawShape drawShape)
@@ -203,7 +200,7 @@ public class PatientManager : MonoBehaviour
     {
         if (pIsGrouped)
             return;
-        
+
         if (_state._drawShape._nextLayer == -1)
         {
             _state.enabled = false;
