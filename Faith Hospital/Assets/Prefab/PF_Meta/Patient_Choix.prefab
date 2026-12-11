@@ -304,7 +304,7 @@ RectTransform:
   m_GameObject: {fileID: 861307998194679414}
   m_LocalRotation: {x: -0, y: -0, z: 0.70710707, w: 0.70710653}
   m_LocalPosition: {x: 0, y: 0, z: 1}
-  m_LocalScale: {x: 0.8594899, y: 2.7108893, z: 2.5955048}
+  m_LocalScale: {x: 0.8594899, y: 2.7108893, z: 2.595505}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5030771681579012833}
@@ -400,6 +400,7 @@ GameObject:
   - component: {fileID: 2639413710044306613}
   - component: {fileID: 7617643730573424313}
   - component: {fileID: 5108269915335531825}
+  - component: {fileID: 5138144973195571981}
   m_Layer: 5
   m_Name: Blood
   m_TagString: Untagged
@@ -417,7 +418,7 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.1149, y: 1.1149, z: 1.1149}
-  m_ConstrainProportionsScale: 1
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5030771681579012833}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -464,6 +465,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5138144973195571981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1131403458311468749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43cf01c6471a9154997af857cc7ec569, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimShaderUI
+  dissolveAmount: 0
+  matDissolve: {fileID: 0}
 --- !u!1 &1328829418191936763
 GameObject:
   m_ObjectHideFlags: 0
@@ -565,7 +580,7 @@ GameObject:
   - component: {fileID: 8513484496236796482}
   - component: {fileID: 7659379384474524950}
   m_Layer: 5
-  m_Name: Blood_Jauge (1)
+  m_Name: JAW
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -580,15 +595,15 @@ RectTransform:
   m_GameObject: {fileID: 1802905094838170894}
   m_LocalRotation: {x: -0, y: -0, z: 0.70710707, w: 0.70710653}
   m_LocalPosition: {x: 0, y: 0, z: 1}
-  m_LocalScale: {x: 0.8594899, y: 2.7108893, z: 2.5955048}
+  m_LocalScale: {x: 0.32011703, y: 0.36637923, z: 0.9666957}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5030771681579012833}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 738, y: -206}
-  m_SizeDelta: {x: 275.15, y: 234.7}
+  m_AnchoredPosition: {x: 962.2, y: -217.9}
+  m_SizeDelta: {x: 447, y: 489}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8069614651416737137
 CanvasRenderer:
@@ -618,7 +633,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 1df5a37f22eee5c43938ad88353ce060, type: 3}
+  m_Texture: {fileID: 2800000, guid: e1d626831ad735648afcf25ebf4580a2, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -1160,7 +1175,7 @@ GameObject:
   - component: {fileID: 546416445674082211}
   - component: {fileID: 5861660621396358585}
   m_Layer: 5
-  m_Name: Blood_Jauge (2)
+  m_Name: Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1175,15 +1190,15 @@ RectTransform:
   m_GameObject: {fileID: 4408340085055218806}
   m_LocalRotation: {x: -0, y: -0, z: 0.70710707, w: 0.70710653}
   m_LocalPosition: {x: 0, y: 0, z: 1}
-  m_LocalScale: {x: 0.8594899, y: 2.7108893, z: 2.5955048}
+  m_LocalScale: {x: 0.3595303, y: 0.3486123, z: 1.0857167}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5030771681579012833}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 738, y: -206}
-  m_SizeDelta: {x: 275.15, y: 234.7}
+  m_AnchoredPosition: {x: 494, y: -213}
+  m_SizeDelta: {x: 447, y: 489}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8102266295540753768
 CanvasRenderer:
@@ -1213,7 +1228,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 1df5a37f22eee5c43938ad88353ce060, type: 3}
+  m_Texture: {fileID: 2800000, guid: 22437a1b832830845baf5716523eb637, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
