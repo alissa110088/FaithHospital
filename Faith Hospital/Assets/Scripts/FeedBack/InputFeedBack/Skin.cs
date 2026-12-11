@@ -16,6 +16,7 @@ public class Skin : Organs
     [SerializeField] private int _numFermetureStitch;
     [SerializeField] private GameObject _handPrefab;
     [SerializeField] private Transform _handPlacement;
+    [SerializeField] private float _speedHand = 0.7f;
 
     private GameObject hand;
     private bool first = true;
@@ -103,8 +104,12 @@ public class Skin : Organs
             first = false;
         }
 
-        if (numOpening != 1)
+        if (numOpening >= 1)
+        {
+            if(hand != null)
+                hand.transform.position -= Vector3.right * Time.deltaTime * _speedHand;
             blendShape.SetBlendShapeWeight(0, toStartValue + pPourcentage * numToAdd);
+        }
     }
 
     private void EndOpenSkin(State pState)
@@ -113,12 +118,12 @@ public class Skin : Organs
 
         if (numOpening == 1)
         {
-            hand = Instantiate(_handPrefab, _handPlacement.transform.position, Quaternion.identity);
+            if(_handPrefab != null)
+            hand = Instantiate(_handPrefab, pState._points[0], Quaternion.identity);
+            return;
         }
-        else
-        {
-            Destroy(hand);
-        }
+
+        Destroy(hand);
 
         blendShape.SetBlendShapeWeight(0, toStartValue + numToAdd);
         pState.enabled = false;
