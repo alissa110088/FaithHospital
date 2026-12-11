@@ -26,7 +26,7 @@ public abstract class State : MonoBehaviour
     protected Vector3 _nextPoint;
     protected float _totalDistance;
     
-    protected List<Vector3> _points;
+    public List<Vector3> _points;
 
     protected float _range = 1f;
     
