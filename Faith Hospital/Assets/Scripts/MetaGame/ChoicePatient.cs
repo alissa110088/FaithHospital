@@ -84,7 +84,7 @@ public class ChoicePatient : MonoBehaviour
     public void PatientChosen(PatientContainer patient)
     {
         int indexOp = patientContainerInstance.IndexOf(patient);
-        GameManager.Instance.StartLevel(patientSo[indexOp]);
+        StartCoroutine(GameManager.Instance.StartLevel(patientSo[indexOp]));
     }
 
     public void Open()
