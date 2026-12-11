@@ -7,7 +7,20 @@ public class CameraShake : MonoBehaviour
     private Vector3 _posOrigin;
     private Coroutine _shakeCoroutine;
     [SerializeField] private float shakeIntensity = 1f;
+    
+    public static CameraShake Instance { get; private set; }
 
+    void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+    }
+    
     private void Start()
     {
         _posOrigin = Camera.main.transform.position;
@@ -22,6 +35,11 @@ public class CameraShake : MonoBehaviour
             _shakeCoroutine = null;
         }
         _shakeCoroutine= StartCoroutine(ScreenShake());
+    }
+
+    public void UpdatePos(Vector3 pos)
+    {
+        _posOrigin = pos;
     }
 
     private IEnumerator ScreenShake()

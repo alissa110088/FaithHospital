@@ -695,6 +695,9 @@ MonoBehaviour:
   _numOuverture: 2
   _numFermeture: 2
   _numFermetureStitch: 0
+  _handPrefab: {fileID: 0}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
 --- !u!137 &785513625 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 678585299285379425, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
@@ -2211,6 +2214,14 @@ PrefabInstance:
       propertyPath: _organCollector
       value: 
       objectReference: {fileID: 33473354369882938}
+    - target: {fileID: 5105226439878335259, guid: 38629ae3d2fc2b140b0ac7b895ba6e4b, type: 3}
+      propertyPath: _cameraSettings.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5105226439878335259, guid: 38629ae3d2fc2b140b0ac7b895ba6e4b, type: 3}
+      propertyPath: '_cameraSettings.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 6425dbaa914886143aa9b141ecdc90ef, type: 2}
     - target: {fileID: 5363111875047086990, guid: 38629ae3d2fc2b140b0ac7b895ba6e4b, type: 3}
       propertyPath: m_Name
       value: Manager
