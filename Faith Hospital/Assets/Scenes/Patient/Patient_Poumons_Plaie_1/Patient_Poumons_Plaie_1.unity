@@ -1621,7 +1621,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 3
   _controlState: 0
-  inputSettings: {fileID: 11400000, guid: 5af89877294a0a54299918a31a40f76f, type: 2}
+  inputSettings: {fileID: 11400000, guid: 3e5856bb71c6c1142875e9725103b7d6, type: 2}
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
@@ -2439,6 +2439,9 @@ MonoBehaviour:
   _numOuverture: 2
   _numFermeture: 2
   _numFermetureStitch: 0
+  _handPrefab: {fileID: 0}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
 --- !u!95 &1487636711 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 4156498109484485616, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
@@ -4730,7 +4733,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PatientManager
   _currentLayer: 1
   _cameraSettings:
-  - {fileID: 11400000, guid: ea4a2d114ab18dd43ae63b84e6c31531, type: 2}
+  - {fileID: 11400000, guid: a240bcf339a50494f8ccfcbf4ff6c753, type: 2}
   _organsToPut: {fileID: 11400000, guid: 77d0bcc4a774cc44ca5272d47a80fe0a, type: 2}
   _organCollector: {fileID: 33473354369882938}
   _layerCount: 15
@@ -4961,6 +4964,7 @@ MonoBehaviour:
   _tool: 2
   _drawShape: {fileID: 0}
   _errorMargin: 25
+  _points: []
   _organCollector: {fileID: 33473354369882938}
 --- !u!114 &7332325484815506094
 MonoBehaviour:
