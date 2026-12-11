@@ -76,6 +76,7 @@ public class PatientManager : MonoBehaviour
             if (Vector3.Distance(cam.localPosition, _currentCameraSettings.Position) < 0.01f)
             {
                 cam.localPosition = _currentCameraSettings.Position;
+                CameraShake.Instance.UpdatePos(cam.transform.position);
                 CameraWellPlaced = true;
             }
         }
