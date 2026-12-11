@@ -4358,7 +4358,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatientManager
   _currentLayer: 1
-  _cameraSettings: []
+  _cameraSettings:
+  - {fileID: 11400000, guid: 6425dbaa914886143aa9b141ecdc90ef, type: 2}
   _organsToPut: {fileID: 11400000, guid: b1e5c8088afc27d4985861f77b7e596d, type: 2}
   _organCollector: {fileID: 33473354369882938}
   _layerCount: 15

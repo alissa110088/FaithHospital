@@ -14,6 +14,7 @@
         [SerializeField] private int maxSecBetweenPatients;
         public float howLongPerPatient;
         [SerializeField] private OperationDay operationDaySource;
+        [SerializeField] private IrisTransition irisTransition;
         
         private Timer timer;
 
@@ -30,6 +31,7 @@
         private float timeBeforeNext = Mathf.Infinity;
         private OperationsSO currentOperation;
         private MetaManager metaManager;
+        private bool clicked;
 
         public static GameManager Instance { get; private set; }
 
@@ -48,10 +50,18 @@
             OnTimerEnded += OnTimerDone;
         }
 
-        public void OnClickGameManager()
+        public void OnClickStart()
         {
-            Debug.Log("OnClickGameManager");
-            StartCoroutine(LoadScene("MetaGame", true));
+            if(clicked) return;
+            clicked = true;
+            StartCoroutine(OnClickGameManager());
+        }
+
+        public IEnumerator OnClickGameManager()
+        {
+            yield return StartCoroutine(irisTransition.TransitionToMetaGame());
+            yield return StartCoroutine(LoadScene("MetaGame", true));
+            yield return StartCoroutine(irisTransition.OpenEyes(false));
         }
 
         public void StartGame()
@@ -76,7 +86,7 @@
             SceneManager.UnloadSceneAsync("PauseMenue");
         }
 
-        public void LoadMainMenuScene()
+        public IEnumerator LoadMainMenuScene()
         {
             enabled = false; 
             StopAllCoroutines();
@@ -86,9 +96,19 @@
             patientsBloodLevelList.Clear();
 
             if (CanvasTImer.instance != null) CanvasTImer.instance.DestroyTimer();
-
-            SceneManager.LoadScene("MainMenue");
+            
+            yield return StartCoroutine(irisTransition.TransitionToMetaGame());
+            yield return StartCoroutine(LoadMainMenu());
         }
+
+        private IEnumerator LoadMainMenu()
+        {
+            AsyncOperation metaLoader = SceneManager.LoadSceneAsync("MainMenue");
+            while (!metaLoader.isDone)
+            {
+                yield return null;
+            }
+        }        
         
         public void OpEnded()
         {
@@ -100,16 +120,21 @@
             debt -= currentOperation.moneyWon;
             remainingSurgery.Remove(currentOperation);
             patientsBloodLevelList.Remove(currentPatientBlood);
+            yield return StartCoroutine(irisTransition.TransitionToMetaGame());
             yield return StartCoroutine(LoadScene("MetaGame"));
+            yield return StartCoroutine(irisTransition.OpenEyes(false));
             yield return new WaitForSeconds(0.3f);
         }
 
-        public void StartLevel(OperationsSO operationDay)
+        public IEnumerator StartLevel(OperationsSO operationDay)
         {
+            if(clicked) yield break;
+            clicked = true;
             int index = remainingSurgery.IndexOf(operationDay);
             currentPatientBlood = patientsBloodLevelList[index];
             currentOperation = operationDay;
-            StartCoroutine(LoadScene(operationDay.operationsSceneName));
+            yield return StartCoroutine(irisTransition.TransitionToOperation());
+            yield return StartCoroutine(LoadScene(operationDay.operationsSceneName));
         }
 
         private IEnumerator LoadScene(string pSceneName, bool pFirstLaunch = false)
@@ -120,6 +145,7 @@
                 yield return null;
             }
 
+            clicked = false;
             if (pSceneName == "MetaGame" && pFirstLaunch)
             {
                 StartGame();
@@ -149,6 +175,7 @@
             }
             else
             {
+                yield return StartCoroutine(irisTransition.OpenEyes(true));
                 PatientManager.Instance.choicePatient.UpdatePanel(remainingSurgery);
             }
         }
@@ -235,8 +262,9 @@
         private IEnumerator OnDieInOp()
         {
             yield return new WaitForSeconds(3f);
-            Debug.Log("here");
+            yield return StartCoroutine(irisTransition.TransitionToMetaGame());
             yield return StartCoroutine(LoadScene("MetaGame"));
+            yield return StartCoroutine(irisTransition.OpenEyes(false));
         }
 
         private void OnTimerDone()
@@ -252,8 +280,9 @@
 
         private IEnumerator WaitForEndLoad()
         {
-            Debug.Log("here");
+            yield return StartCoroutine(irisTransition.TransitionToMetaGame());
             yield return LoadScene("MetaGame");
+            yield return StartCoroutine(irisTransition.OpenEyes(false));
             metaManager = MetaManager.Instance;
             StartCoroutine(metaManager.ChangeDay(remainingSurgery, patientsBloodLevelList));
             timer.StartTimer();

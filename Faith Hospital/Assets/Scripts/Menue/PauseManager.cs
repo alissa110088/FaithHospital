@@ -16,6 +16,6 @@ public class PauseManager : MonoBehaviour
     public void Menue()
     {
         Time.timeScale = 1f;
-        GameManager.Instance.LoadMainMenuScene();
+        StartCoroutine(GameManager.Instance.LoadMainMenuScene());
     }
 }
