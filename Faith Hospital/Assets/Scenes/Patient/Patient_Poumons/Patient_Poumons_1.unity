@@ -777,6 +777,434 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 6.703041, y: 5.956859, z: 3.6513948}
   m_Center: {x: -4.6389904, y: 2.4784296, z: 6.8820434}
+--- !u!1 &679142946 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 178976884814331965, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &679142948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 679142946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skin
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
+  groupped: 0
+  nextLayer: 0
+  newOrgan: 0
+  blendShape: {fileID: 679142949}
+  _stitchGroupped: []
+  _swipeFollow: {fileID: 6756702910139173761}
+  _Close:
+  - {fileID: 830333836}
+  - {fileID: 620754392}
+  _trace:
+  - {fileID: 275418293}
+  - {fileID: 1377282849}
+  _Stitch: {fileID: 6164065889798857444}
+  _numOuverture: 2
+  _numFermeture: 2
+  _numFermetureStitch: 0
+  _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
+--- !u!137 &679142949 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8374389733055870049, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &783290826
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 366579354081634575, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.0423
+      objectReference: {fileID: 0}
+    - target: {fileID: 366579354081634575, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.24037
+      objectReference: {fileID: 0}
+    - target: {fileID: 366579354081634575, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.07167
+      objectReference: {fileID: 0}
+    - target: {fileID: 366579354081634575, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 366579354081634575, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 366579354081634575, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 366579354081634575, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 366579354081634575, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 366579354081634575, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 366579354081634575, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 426699066144558590, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _Stitch
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 426699066144558590, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPrefab
+      value: 
+      objectReference: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+    - target: {fileID: 426699066144558590, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _swipeFollow
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 426699066144558590, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPlacement
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 426699066144558590, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 426699066144558590, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 426699066144558590, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 426699066144558590, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1144950368064780927, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _Stitch
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1144950368064780927, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPrefab
+      value: 
+      objectReference: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+    - target: {fileID: 1144950368064780927, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _swipeFollow
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1144950368064780927, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPlacement
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1144950368064780927, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1144950368064780927, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1144950368064780927, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1144950368064780927, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1880949181315853151, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: m_Name
+      value: PF_Corp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3109203753053970830, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _Stitch
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3109203753053970830, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPrefab
+      value: 
+      objectReference: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+    - target: {fileID: 3109203753053970830, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _swipeFollow
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3109203753053970830, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPlacement
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3109203753053970830, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3109203753053970830, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3109203753053970830, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3109203753053970830, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4535262738101628003, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _Stitch
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4535262738101628003, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPrefab
+      value: 
+      objectReference: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+    - target: {fileID: 4535262738101628003, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _swipeFollow
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4535262738101628003, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPlacement
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4535262738101628003, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4535262738101628003, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4535262738101628003, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4535262738101628003, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5542330227060090971, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415321838391778829, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _Stitch
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415321838391778829, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPrefab
+      value: 
+      objectReference: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+    - target: {fileID: 6415321838391778829, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _swipeFollow
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415321838391778829, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPlacement
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415321838391778829, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415321838391778829, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415321838391778829, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415321838391778829, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7212826999889328286, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _Stitch
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7212826999889328286, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPrefab
+      value: 
+      objectReference: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+    - target: {fileID: 7212826999889328286, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _swipeFollow
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7212826999889328286, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPlacement
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7212826999889328286, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7212826999889328286, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7212826999889328286, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7212826999889328286, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405676898914508440, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _Stitch
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405676898914508440, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPrefab
+      value: 
+      objectReference: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+    - target: {fileID: 7405676898914508440, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _swipeFollow
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405676898914508440, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPlacement
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405676898914508440, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405676898914508440, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405676898914508440, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405676898914508440, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7664753555293843971, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _Stitch
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7664753555293843971, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPrefab
+      value: 
+      objectReference: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+    - target: {fileID: 7664753555293843971, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _swipeFollow
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7664753555293843971, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPlacement
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7664753555293843971, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7664753555293843971, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7664753555293843971, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7664753555293843971, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8661757478910298708, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _Stitch
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8661757478910298708, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPrefab
+      value: 
+      objectReference: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+    - target: {fileID: 8661757478910298708, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _swipeFollow
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8661757478910298708, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: _handPlacement
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8661757478910298708, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8661757478910298708, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_Close.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8661757478910298708, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8661757478910298708, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      propertyPath: '_trace.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 8661757478910298708, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+    - {fileID: 3109203753053970830, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+    - {fileID: 7405676898914508440, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+    - {fileID: 7212826999889328286, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+    - {fileID: 6415321838391778829, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+    - {fileID: 7664753555293843971, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+    - {fileID: 1144950368064780927, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+    - {fileID: 426699066144558590, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+    - {fileID: 4535262738101628003, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6325779208126111318, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 851307759}
+    - targetCorrespondingSourceObject: {fileID: 695021567805002383, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 964644256}
+    - targetCorrespondingSourceObject: {fileID: 5733627179344339147, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1399703454}
+    - targetCorrespondingSourceObject: {fileID: 1040106712090189205, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1832339984}
+    - targetCorrespondingSourceObject: {fileID: 5190671744716586944, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1693003066}
+    - targetCorrespondingSourceObject: {fileID: 4687090489180891655, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1800587577}
+    - targetCorrespondingSourceObject: {fileID: 253454696930092921, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2051873628}
+    - targetCorrespondingSourceObject: {fileID: 8465319783892091838, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1949863042}
+    - targetCorrespondingSourceObject: {fileID: 178976884814331965, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 679142948}
+  m_SourcePrefab: {fileID: 100100000, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
 --- !u!1 &830333834
 GameObject:
   m_ObjectHideFlags: 0
@@ -897,6 +1325,49 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1236020074}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!1 &851307757 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6325779208126111318, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &851307759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 851307757}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skin
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
+  groupped: 0
+  nextLayer: 0
+  newOrgan: 0
+  blendShape: {fileID: 851307760}
+  _stitchGroupped: []
+  _swipeFollow: {fileID: 6756702910139173761}
+  _Close:
+  - {fileID: 830333836}
+  - {fileID: 620754392}
+  _trace:
+  - {fileID: 275418293}
+  - {fileID: 1377282849}
+  _Stitch: {fileID: 6164065889798857444}
+  _numOuverture: 2
+  _numFermeture: 2
+  _numFermetureStitch: 0
+  _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
+--- !u!137 &851307760 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 2415542642211088906, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &904963842
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1158,6 +1629,49 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c09c0c6f448b01e4da2e7cbe2896a6a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
+--- !u!1 &964644254 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 695021567805002383, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &964644256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964644254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skin
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
+  groupped: 0
+  nextLayer: 0
+  newOrgan: 0
+  blendShape: {fileID: 964644257}
+  _stitchGroupped: []
+  _swipeFollow: {fileID: 6756702910139173761}
+  _Close:
+  - {fileID: 830333836}
+  - {fileID: 620754392}
+  _trace:
+  - {fileID: 275418293}
+  - {fileID: 1377282849}
+  _Stitch: {fileID: 6164065889798857444}
+  _numOuverture: 2
+  _numFermeture: 2
+  _numFermetureStitch: 0
+  _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
+--- !u!137 &964644257 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 9216937688222197459, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1149532068
 GameObject:
   m_ObjectHideFlags: 0
@@ -1690,6 +2204,49 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1236020074}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!1 &1399703452 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5733627179344339147, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1399703454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1399703452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skin
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
+  groupped: 0
+  nextLayer: 0
+  newOrgan: 0
+  blendShape: {fileID: 1399703455}
+  _stitchGroupped: []
+  _swipeFollow: {fileID: 6756702910139173761}
+  _Close:
+  - {fileID: 830333836}
+  - {fileID: 620754392}
+  _trace:
+  - {fileID: 275418293}
+  - {fileID: 1377282849}
+  _Stitch: {fileID: 6164065889798857444}
+  _numOuverture: 2
+  _numFermeture: 2
+  _numFermetureStitch: 0
+  _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
+--- !u!137 &1399703455 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4169763820270277783, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1487636707
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1708,7 +2265,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7207207985442605872, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8020618288685519242, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
       propertyPath: m_LocalScale.x
@@ -1810,6 +2367,9 @@ MonoBehaviour:
   _numOuverture: 2
   _numFermeture: 2
   _numFermetureStitch: 0
+  _handPrefab: {fileID: 0}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
 --- !u!95 &1487636711 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 4156498109484485616, guid: f2dcb08b50c13b542be3f52b25535d3e, type: 3}
@@ -2038,10 +2598,96 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 33473354369882939}
   m_SourcePrefab: {fileID: 100100000, guid: ad6e580457af242448ca82cea93dc315, type: 3}
+--- !u!1 &1693003064 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5190671744716586944, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1693003066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1693003064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skin
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
+  groupped: 0
+  nextLayer: 0
+  newOrgan: 0
+  blendShape: {fileID: 1693003067}
+  _stitchGroupped: []
+  _swipeFollow: {fileID: 6756702910139173761}
+  _Close:
+  - {fileID: 830333836}
+  - {fileID: 620754392}
+  _trace:
+  - {fileID: 275418293}
+  - {fileID: 1377282849}
+  _Stitch: {fileID: 6164065889798857444}
+  _numOuverture: 2
+  _numFermeture: 2
+  _numFermetureStitch: 0
+  _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
+--- !u!137 &1693003067 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4486972691644500892, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1740104938 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9024709366107209131, guid: ad6e580457af242448ca82cea93dc315, type: 3}
   m_PrefabInstance: {fileID: 1670273380}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1800587575 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4687090489180891655, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1800587577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800587575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skin
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
+  groupped: 0
+  nextLayer: 0
+  newOrgan: 0
+  blendShape: {fileID: 1800587578}
+  _stitchGroupped: []
+  _swipeFollow: {fileID: 6756702910139173761}
+  _Close:
+  - {fileID: 830333836}
+  - {fileID: 620754392}
+  _trace:
+  - {fileID: 275418293}
+  - {fileID: 1377282849}
+  _Stitch: {fileID: 6164065889798857444}
+  _numOuverture: 2
+  _numFermeture: 2
+  _numFermetureStitch: 0
+  _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
+--- !u!137 &1800587578 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3983423321946021467, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1809347729
 GameObject:
@@ -2096,6 +2742,92 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.6101546, y: 5.956859, z: 19.160301}
   m_Center: {x: -2.092547, y: 2.4784296, z: -0.8724098}
+--- !u!1 &1832339982 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1040106712090189205, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1832339984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1832339982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skin
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
+  groupped: 0
+  nextLayer: 0
+  newOrgan: 0
+  blendShape: {fileID: 1832339985}
+  _stitchGroupped: []
+  _swipeFollow: {fileID: 6756702910139173761}
+  _Close:
+  - {fileID: 830333836}
+  - {fileID: 620754392}
+  _trace:
+  - {fileID: 275418293}
+  - {fileID: 1377282849}
+  _Stitch: {fileID: 6164065889798857444}
+  _numOuverture: 2
+  _numFermeture: 2
+  _numFermetureStitch: 0
+  _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
+--- !u!137 &1832339985 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8656804809187715529, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1949863040 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8465319783892091838, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1949863042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1949863040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skin
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
+  groupped: 0
+  nextLayer: 0
+  newOrgan: 0
+  blendShape: {fileID: 1949863043}
+  _stitchGroupped: []
+  _swipeFollow: {fileID: 6756702910139173761}
+  _Close:
+  - {fileID: 830333836}
+  - {fileID: 620754392}
+  _trace:
+  - {fileID: 275418293}
+  - {fileID: 1377282849}
+  _Stitch: {fileID: 6164065889798857444}
+  _numOuverture: 2
+  _numFermeture: 2
+  _numFermetureStitch: 0
+  _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
+--- !u!137 &1949863043 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 231599954867386338, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1951887177
 GameObject:
   m_ObjectHideFlags: 0
@@ -2187,6 +2919,49 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1236020074}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!1 &2051873626 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 253454696930092921, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2051873628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2051873626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skin
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
+  groupped: 0
+  nextLayer: 0
+  newOrgan: 0
+  blendShape: {fileID: 2051873629}
+  _stitchGroupped: []
+  _swipeFollow: {fileID: 6756702910139173761}
+  _Close:
+  - {fileID: 830333836}
+  - {fileID: 620754392}
+  _trace:
+  - {fileID: 275418293}
+  - {fileID: 1377282849}
+  _Stitch: {fileID: 6164065889798857444}
+  _numOuverture: 2
+  _numFermeture: 2
+  _numFermetureStitch: 0
+  _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
+--- !u!137 &2051873629 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8487145805571445541, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
+  m_PrefabInstance: {fileID: 783290826}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &33473354369882935 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8535981517321905937, guid: ad6e580457af242448ca82cea93dc315, type: 3}
@@ -4149,6 +4924,7 @@ MonoBehaviour:
   _tool: 2
   _drawShape: {fileID: 0}
   _errorMargin: 25
+  _points: []
   _organCollector: {fileID: 33473354369882938}
 --- !u!114 &7332325484815506094
 MonoBehaviour:
@@ -4546,3 +5322,4 @@ SceneRoots:
   - {fileID: 1236020074}
   - {fileID: 1149532069}
   - {fileID: 904963842}
+  - {fileID: 783290826}
