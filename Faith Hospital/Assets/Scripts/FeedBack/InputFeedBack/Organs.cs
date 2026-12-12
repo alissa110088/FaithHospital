@@ -22,7 +22,7 @@ public class Organs : MonoBehaviour
         Controller.OnInputStepFinished += OnInputStepFinished;
     }
 
-    private void OnEnable()
+    protected virtual void OnEnable()
     {
         if (groupped)
         {
@@ -84,13 +84,15 @@ public class Organs : MonoBehaviour
 
     private void OnDestroy()
     {
-        Controller.OnInputValidate -= OnInputFinished;
-        Controller.OnInputStepFinished -= OnInputStepFinished;
+        
     }
     
     private void OnDisable()
     {
         if(groupped)
             _countGrouped--;
+        
+        Controller.OnInputValidate -= OnInputFinished;
+        Controller.OnInputStepFinished -= OnInputStepFinished;
     }
 }

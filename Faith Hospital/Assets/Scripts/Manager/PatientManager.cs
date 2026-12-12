@@ -1,9 +1,10 @@
-using System;
+ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Rendering;
+using Random = UnityEngine.Random;
 
 
 [DefaultExecutionOrder(-100)]
@@ -18,7 +19,7 @@ public class PatientManager : MonoBehaviour
     [SerializeField] private int _layerCount = 7;
     [SerializeField] private EndScreen endScreen;
 
-    public Animator playerAnimator;
+    [HideInInspector] public Animator playerAnimator;
     public ChoicePatient choicePatient;
 
     private OrganLayerPairing currentLayerPairing;
@@ -55,6 +56,7 @@ public class PatientManager : MonoBehaviour
 
     void Start()
     {
+        ChooseBody();
         Controller.OnInputValidate += UnlockNextLayer;
         Controller.OnInputValidateOrgan += UnlockNextLayer;
         StartCoroutine(WaitBeforeStart());
@@ -88,6 +90,19 @@ public class PatientManager : MonoBehaviour
         Controller.OnInputValidateOrgan -= UnlockNextLayer;
     }
 
+    private void ChooseBody()
+    {
+        Bodies bodies = Bodies.Instance;
+        
+        if (bodies != null)
+        {
+            int ranIdx = Random.Range(0, bodies.bodies.Length - 1);
+            GameObject body = bodies.bodies[ranIdx];
+            body.SetActive(true);
+            playerAnimator = bodies.animatorsBodies[ranIdx];
+        }
+    }
+    
     public void AddTool(Tool tool, ToolsEnum type)
     {
         tools[type] = tool;
