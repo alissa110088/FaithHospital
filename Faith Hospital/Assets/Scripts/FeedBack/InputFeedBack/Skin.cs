@@ -24,10 +24,10 @@ public class Skin : Organs
     private float numToAdd;
     private int numOpening;
 
-    protected override void Start()
+    protected override void OnEnable()
     {
-        base.Start();
-
+        base.OnEnable();
+        
         if (_swipeFollow != null)
         {
             _animsStep[_swipeFollow._state] = CutSkin;
