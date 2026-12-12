@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 5182772764447000890}
   - component: {fileID: 29382756037723044}
   m_Layer: 0
-  m_Name: ReinDecoupe
+  m_Name: ReinRecoudre
   m_TagString: Layer6
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -138,15 +138,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 3
   _controlState: 0
-  inputSettings: {fileID: 11400000, guid: 0c77dbabb5afe6a4e95a3be7a81da396, type: 2}
+  inputSettings: {fileID: 11400000, guid: 3e5856bb71c6c1142875e9725103b7d6, type: 2}
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 7496431634725572868}
   points:
-  - {x: -0.38764757, y: 3.1790006, z: 2.8366058}
-  - {x: 0.5805246, y: 3.1790004, z: 2.8288777}
+  - {x: -0.39366075, y: 0.9300011, z: 0.4333339}
+  - {x: 0.573582, y: 0.9300009, z: 0.43341666}
   isAffliction: 0
   _groupped: 1
   _nextLayer: 7
@@ -162,7 +163,7 @@ GameObject:
   - component: {fileID: 8910418084819623369}
   - component: {fileID: 7930929904250979768}
   m_Layer: 0
-  m_Name: ReinDecoupe (1)
+  m_Name: ReinRecoudre (1)
   m_TagString: Layer6
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -198,15 +199,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 3
   _controlState: 0
-  inputSettings: {fileID: 11400000, guid: 0c77dbabb5afe6a4e95a3be7a81da396, type: 2}
+  inputSettings: {fileID: 11400000, guid: 3e5856bb71c6c1142875e9725103b7d6, type: 2}
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 7955687559682927501}
   points:
-  - {x: -0.38514248, y: 3.179001, z: 1.6412935}
-  - {x: 0.55323684, y: 3.1790006, z: 1.6484308}
+  - {x: -0.38528824, y: 0.93000084, z: -0.7713383}
+  - {x: 0.57224077, y: 0.9300008, z: -0.7525}
   isAffliction: 0
   _groupped: 1
   _nextLayer: 7

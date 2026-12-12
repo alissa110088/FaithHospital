@@ -1457,7 +1457,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 3
   _controlState: 0
-  inputSettings: {fileID: 11400000, guid: 5af89877294a0a54299918a31a40f76f, type: 2}
+  inputSettings: {fileID: 11400000, guid: 3e5856bb71c6c1142875e9725103b7d6, type: 2}
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
@@ -2540,6 +2540,9 @@ MonoBehaviour:
   _numOuverture: 2
   _numFermeture: 1
   _numFermetureStitch: 0
+  _handPrefab: {fileID: 0}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
 --- !u!1 &1638864806
 GameObject:
   m_ObjectHideFlags: 0
@@ -5030,7 +5033,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PatientManager
   _currentLayer: 1
   _cameraSettings:
-  - {fileID: 11400000, guid: 2c819ea3766ecaa4b9ce5f6daa66a85c, type: 2}
+  - {fileID: 11400000, guid: 6d499b95fe0c8b144a82b7e60ecd64cc, type: 2}
   _organsToPut: {fileID: 11400000, guid: b1e5c8088afc27d4985861f77b7e596d, type: 2}
   _organCollector: {fileID: 33473354369882938}
   _layerCount: 15
@@ -5196,6 +5199,7 @@ MonoBehaviour:
   _tool: 2
   _drawShape: {fileID: 0}
   _errorMargin: 25
+  _points: []
   _organCollector: {fileID: 33473354369882938}
 --- !u!114 &7332325484815506094
 MonoBehaviour:
