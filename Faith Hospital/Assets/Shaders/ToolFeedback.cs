@@ -26,7 +26,7 @@ public class ToolFeedback : MonoBehaviour
 
     [Header("État : À sélectionner (Suggested - Sang)")]
     [SerializeField] private Color suggestedSilhouetteColor = new Color(91f / 255f, 7f / 255f, 7f / 255f, 1f); // #5B0707
-    [SerializeField] private Vector2 suggestedShadowOffset = new Vector2(-0.31f, -0.52f);
+    [SerializeField] private Vector2 suggestedShadowOffset = new Vector2(-0.05f, -0.06f);
     [SerializeField] private float suggestedSilhouetteScale = 0.95f;
     [SerializeField] private float suggestedPulseSpeed = 5.5f;
     [SerializeField] private float suggestedPulseAmount = 0.05f;
@@ -35,10 +35,10 @@ public class ToolFeedback : MonoBehaviour
 
     [Header("État : Sélectionné (Selected - En main)")]
     [SerializeField] private Color selectedSilhouetteColor = Color.black; // #000000
-    [SerializeField] private Vector2 selectedShadowOffset = new Vector2(-0.32f, 0.59f);
-    [SerializeField] private float selectedSilhouetteScale = 1.06f;
+    [SerializeField] private Vector2 selectedShadowOffset = new Vector2(-0.08f, -0.1f);
+    [SerializeField] private float selectedSilhouetteScale = 0.97f;
     [SerializeField] private float selectedScaleMultiplier = 1.22f;
-    [SerializeField] private Vector2 selectedLiftOffset = new Vector2(0f, 0.6f);
+    [SerializeField] private Vector2 selectedLiftOffset = new Vector2(0f, 0.11f);
 
     [Header("Réglages généraux")]
     [SerializeField] private float transitionSpeed = 12f;
@@ -75,7 +75,7 @@ public class ToolFeedback : MonoBehaviour
         var go = new GameObject("Silhouette_Auto", typeof(RectTransform), typeof(Image));
         silRect = (RectTransform)go.transform;
         silRect.SetParent(rect.parent, false);
-        
+
         silRect.SetSiblingIndex(rect.GetSiblingIndex());
 
         silRect.anchorMin = rect.anchorMin;
@@ -150,12 +150,12 @@ public class ToolFeedback : MonoBehaviour
         }
 
         float t = Time.deltaTime * transitionSpeed;
-        
+
         rect.anchoredPosition = Vector2.Lerp(rect.anchoredPosition, targetPos, t);
         rect.localScale = Vector3.Lerp(rect.localScale, targetScale, t);
         rect.localRotation = Quaternion.Slerp(rect.localRotation, targetRot, t);
         toolImage.color = Color.Lerp(toolImage.color, targetToolTint, t);
-        
+
         silImage.enabled = showShadowWhenIdle || currentState != ToolState.None;
 
         Vector2 silTarget = rect.anchoredPosition + targetSilOffset * offsetUnit;
@@ -168,7 +168,7 @@ public class ToolFeedback : MonoBehaviour
         if (runtimeMat != null)
             runtimeMat.SetColor(OutlineColorID, currentSilhouetteColor);
         else
-            silImage.color = currentSilhouetteColor; 
+            silImage.color = currentSilhouetteColor;
     }
 
     public void SetState(ToolState newState) => currentState = newState;
@@ -179,7 +179,7 @@ public class ToolFeedback : MonoBehaviour
     private void OnDestroy()
     {
         if (runtimeMat != null) Destroy(runtimeMat);
-        if (silRect != null) Destroy(silRect.gameObject);   
+        if (silRect != null) Destroy(silRect.gameObject);
     }
 
     [ContextMenu("Test : Repos (None)")]
