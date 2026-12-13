@@ -18,6 +18,7 @@ public class Tool : MonoBehaviour, IPointerDownHandler
     private Sprite normalSprite;
     private float blinkSpeed = 0.3f;
     private Coroutine blinkCor;
+    private ToolFeedback toolFeedback;
 
 
     private bool isTurn;
@@ -43,6 +44,7 @@ public class Tool : MonoBehaviour, IPointerDownHandler
     
     private void Start()
     {
+        toolFeedback = GetComponent<ToolFeedback>();
         _icon = GetComponent<Image>();
         normalSprite = _icon.sprite;
         
@@ -54,29 +56,24 @@ public class Tool : MonoBehaviour, IPointerDownHandler
         if (activeTool != null)
         {
             activeTool._icon.raycastTarget = true;
-            activeTool._icon.sprite = activeTool.normalSprite;
+            activeTool.toolFeedback.SetNormal();
             Controller.Instance.inputManager.onTouchingPos -= activeTool.PlaceAtTouch;
             Controller.Instance.inputManager.onToucheStart -= activeTool.PlayFxAtTouch;
             if(activeTool.isTurn)
-                activeTool.StartBlinking();
+                activeTool.toolFeedback.SetSuggested();
         }
 
         activeTool = this;
 
-        if (isTurn)
-        {
-            if (blinkCor != null)
-            {
-                StopCoroutine(blinkCor);
-                blinkCor = null;
-            }
-
-            _icon.DOKill();
-        }
+        // if (isTurn)
+        // {
+        //     toolFeedback.SetSelected(); 
+        // }
+        
         
         Controller.Instance.SwitchState(_toolsEnum);
         _icon.raycastTarget = false;
-        _icon.sprite = selectedSprite;
+        toolFeedback.SetSelected(); 
 
         Controller.Instance.inputManager.onTouchingPos += PlaceAtTouch;
         Controller.Instance.inputManager.onToucheStart += PlayFxAtTouch;
@@ -128,21 +125,19 @@ public class Tool : MonoBehaviour, IPointerDownHandler
 
     public void StartBlinking()
     {
-        if(blinkCor != null)
-            StopCoroutine(blinkCor);
-
-        blinkCor = StartCoroutine(OnBlink());
+        toolFeedback.SetSuggested();
     }
-    private IEnumerator OnBlink()
-    {
-        while (true)
-        {
-            _icon.sprite = selectedSprite;
-            yield return new WaitForSeconds(blinkSpeed);
-            _icon.sprite = normalSprite;
-            yield return new WaitForSeconds(blinkSpeed);
-        }
-    }
+    
+    // private IEnumerator OnBlink()
+    // {
+    //     while (true)
+    //     {
+    //         _icon.sprite = selectedSprite;
+    //         yield return new WaitForSeconds(blinkSpeed);
+    //         _icon.sprite = normalSprite;
+    //         yield return new WaitForSeconds(blinkSpeed);
+    //     }
+    // }
 
     private void OnDestroy()
     {
