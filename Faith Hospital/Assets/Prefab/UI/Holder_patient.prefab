@@ -1781,6 +1781,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6500017544972553715}
+  - component: {fileID: 158951947226548308}
   m_Layer: 5
   m_Name: Parent
   m_TagString: Untagged
@@ -1809,6 +1810,42 @@ RectTransform:
   m_AnchoredPosition: {x: -1655.7449, y: -292.20752}
   m_SizeDelta: {x: 709.4973, y: 605.1936}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &158951947226548308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8305882763074256562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebf5fa7570506e3469fde770e9cb62a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PatientCardFeedback
+  outlineMaterial: {fileID: 2100000, guid: 7b93ff4856c944b4caf98da37c5fdedf, type: 2}
+  outlineTargets:
+  - {fileID: 1266627597891021496}
+  - {fileID: 5625094124007903985}
+  highlightActive: 1
+  outlineColorA: {r: 1, g: 0.95, b: 0.84, a: 0.95}
+  outlineColorB: {r: 0, g: 0, b: 0, a: 1}
+  hdrGlowMultiplier: 1.5
+  outlineScale: {x: 1.035, y: 1.07}
+  outlineBreathSpeed: 3.2
+  outlineBreathScale: 0.015
+  outlineZOffset: 0.05
+  enableEchoWave: 1
+  echoColor: {r: 1, g: 0.95, b: 0.84, a: 0.75}
+  echoInterval: 1.6
+  echoDuration: 0.7
+  echoExpandAmount: 0.11
+  animateCardTransform: 1
+  hoverScale: 1.04
+  hoverTiltAngle: -1.5
+  hoverOutlineColor: {r: 1, g: 0.98, b: 0.9, a: 1}
+  clickPunchScale: 0.94
+  clickPunchDuration: 0.15
+  transitionSpeed: 12
 --- !u!1 &8762707689676578243
 GameObject:
   m_ObjectHideFlags: 0
