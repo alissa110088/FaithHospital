@@ -181,8 +181,12 @@ public class Trace : State
 
         if (!_canStart && CheckIfInRange(worldPos, pos) && FlatDistance(pos, _points[0]) < ReachThreshold && !inUse)
         {
-            StopCoroutine(flickerCor);
-            flickerCor = null;
+            if (flickerCor != null)
+            {
+                StopCoroutine(flickerCor);
+                flickerCor = null;
+            }
+            predictImage.gameObject.SetActive(false);
             _canStart = true;
             inUse = true;
         }

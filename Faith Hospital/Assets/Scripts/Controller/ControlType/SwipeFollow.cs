@@ -3,17 +3,24 @@ using Debug = UnityEngine.Debug;
 
 public class SwipeFollow : State
 {
-
     private bool _touching = false;
 
     private Vector3 _lastPos;
     private Vector3 _pos;
     private float _currentDistance;
-    
+
     private SwipeSettings _swipeSettings;
 
-    public Vector3 pos { get => _pos; set { _lastPos = _pos; _pos = value; } }
-    
+    public Vector3 pos
+    {
+        get => _pos;
+        set
+        {
+            _lastPos = _pos;
+            _pos = value;
+        }
+    }
+
     protected override void OnEnable()
     {
         base.OnEnable();
@@ -40,32 +47,32 @@ public class SwipeFollow : State
     {
         base.Start();
         Controller.OnInputValidate += DisableImage;
-        
+
         _swipeSettings = _inputSettings as SwipeSettings;
     }
 
     protected override void OnStart(InputManager pInputManager, ToolsEnum pTool)
     {
         base.OnStart(pInputManager, pTool);
-        
+
         if (_patternValidated)
         {
             DisableImage(false, this);
         }
+
         if (pTool == _tool || pTool == ToolsEnum.all && !_patternValidated)
         {
-            
             if (inputManager != null)
             {
                 return;
             }
-            
-            
+
+
             if (_drawShape._groupped)
             {
                 _countGrouped++;
             }
-            
+
             inputManager = pInputManager;
             inputManager.onToucheStart += TouchStarted;
             inputManager.onToucheEnd += TouchEnded;
@@ -76,7 +83,6 @@ public class SwipeFollow : State
                 _points = _drawShape.points;
                 CalculateTotalDistance();
             }
-                
 
 
             TouchStarted();
@@ -97,7 +103,7 @@ public class SwipeFollow : State
         _totalDistance = 0f;
         _currentDistance = 0f;
         for (int i = 1; i < _points.Count; i++)
-            _totalDistance +=  Vector3.Distance( Flat(_points[i - 1]),  Flat(_points[i]));
+            _totalDistance += Vector3.Distance(Flat(_points[i - 1]), Flat(_points[i]));
     }
 
     public void TouchStarted()
@@ -114,7 +120,7 @@ public class SwipeFollow : State
     {
         if (!_drawShape.isActiveAndEnabled)
             return;
-        
+
         _touching = false;
         _canStart = false;
         _currentPoint = _points[0];
@@ -161,33 +167,39 @@ public class SwipeFollow : State
 
         if (!_canStart && CheckIfInRange(worldPos3, _points[0]))
         {
-            StopCoroutine(flickerCor);
-            flickerCor = null;
+            if (flickerCor != null)
+            {
+                StopCoroutine(flickerCor);
+                flickerCor = null;
+            }
+
+            predictImage.gameObject.SetActive(false);
             _canStart = true;
             _pos = _lastPos = worldPos3;
             _currentErrorMargin = 0;
         }
-        
+
         else if (!_canStart)
             return;
 
-        if(Flat(worldPos3 - _pos).sqrMagnitude < 0.001f)
+        if (Flat(worldPos3 - _pos).sqrMagnitude < 0.001f)
             return;
-        
+
         pos = worldPos3;
         Vector3 dir = Flat(_lastPos - pos).normalized;
         Vector3 dirPoints = Flat(_points[_points.IndexOf(_currentPoint) + 1] - _currentPoint).normalized;
 
         dir = new Vector3(Mathf.Abs(dir.x), 0f, Mathf.Abs(dir.z));
         dirPoints = new Vector3(Mathf.Abs(dirPoints.x), 0f, Mathf.Abs(dirPoints.z));
-        
+
         float dot = Vector3.Dot(dir, dirPoints);
         bool sameDirection = dot > _swipeSettings.DirectionRange;
         float distancePointToSegment =
             DistancePointToSegment(Flat(_points[_points.IndexOf(_currentPoint) + 1]), Flat(_currentPoint), Flat(pos));
 
         //Checks if went to first point
-        if (sameDirection && (Flat(worldPos3) - Flat(_points[_points.IndexOf(_currentPoint) + 1])).magnitude < _swipeSettings.MaxDistanceFromPoint &&
+        if (sameDirection && (Flat(worldPos3) - Flat(_points[_points.IndexOf(_currentPoint) + 1])).magnitude <
+            _swipeSettings.MaxDistanceFromPoint &&
             distancePointToSegment < _swipeSettings.howFarFromSegmentMax)
         {
             if (_currentPoint == _points[^2])
@@ -199,6 +211,7 @@ public class SwipeFollow : State
                     _patternValidated = true;
                     return;
                 }
+
                 if (_drawShape._groupped)
                 {
                     _countGrouped--;
@@ -226,7 +239,6 @@ public class SwipeFollow : State
         }
         else if (sameDirection && distancePointToSegment < _swipeSettings.howFarFromSegmentMax)
         {
-
             float progress = CalculateDistance(worldPos3, _currentDistance);
             Controller.OnInputStepFinished?.Invoke(this, Vector3.zero, progress);
             return;
@@ -251,7 +263,7 @@ public class SwipeFollow : State
     {
         if (state != this)
             return;
-    
+
         foreach (SpriteRenderer i in _drawShape.visualFeedBack)
         {
             if (i != null)
