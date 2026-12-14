@@ -409,6 +409,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SwipeAffliction
   _canvasGroup: {fileID: 1675849517}
   _affliction: {fileID: 214693976}
+  failedInputFeedback: {fileID: 0}
 --- !u!114 &214693979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1008,7 +1009,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2169370042291639105, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 358
+      value: 331
       objectReference: {fileID: 0}
     - target: {fileID: 3587228954536115075, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_IsActive
