@@ -67,7 +67,6 @@ public class Grab : State
             StopCoroutine(flickerCor);
             flickerCor = null;
         }
-        predictImage.gameObject.SetActive(false);
     }
 
     private void TouchEnded()
