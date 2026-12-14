@@ -52,11 +52,12 @@ public class Skin : Organs
             }
         }
 
-        Debug.Log(_stitchGroupped.Length);
-        if (_stitchGroupped.Length > 0)
+        if (_stitchGroupped.Length > 0 || _stitchGroupped == null)
         {
             foreach (DrawShape stitch in _stitchGroupped)
             {
+                if (stitch._state == null)
+                    return;
                 _animsStep[stitch._state] = StitchSkinPart;
                 _anims[stitch._state] = () => EndStitchSkinPart(stitch._state);
             }
