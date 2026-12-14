@@ -26,7 +26,10 @@ public abstract class State : MonoBehaviour
 
     protected Vector3 _currentPoint;
     protected Vector3 _nextPoint;
+
+    private float zFeedback = 4f;
     protected float _totalDistance;
+    private float positionFeedback = -0.45f;
     
     public List<Vector3> _points;
 
@@ -34,7 +37,7 @@ public abstract class State : MonoBehaviour
     
     protected InputSettings _inputSettings;
 
-    private SpriteRenderer predictImage;
+    protected SpriteRenderer predictImage;
 
     protected Coroutine flickerCor;
 
@@ -42,12 +45,6 @@ public abstract class State : MonoBehaviour
     
     protected virtual void Start()
     {
-        GameObject image = new GameObject("FeedbackPrevisualisation");
-        predictImage = image.AddComponent<SpriteRenderer>();
-        predictImage.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
-        predictImage.transform.localScale = new Vector3(0.2f, 0.2f, 0.2f);
-        predictImage.gameObject.SetActive(false);
-        
         if (_drawShape != null)
         {
             _tool = _drawShape._toolUsed;
@@ -59,6 +56,13 @@ public abstract class State : MonoBehaviour
     //TODO jsp
     protected virtual void OnEnable()
     {
+        GameObject image = new GameObject("FeedbackPrevisualisation");
+        predictImage = image.AddComponent<SpriteRenderer>();
+        predictImage.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+        predictImage.transform.localScale = new Vector3(0.2f, 0.2f, 0.2f);
+        predictImage.gameObject.SetActive(false);
+        predictImage.transform.SetParent(gameObject.transform);
+        
         if (_drawShape == null)
             return;
 
@@ -77,7 +81,7 @@ public abstract class State : MonoBehaviour
     public void ShowPredict()
     {
         
-        Debug.Log("ShowPredict");
+        Debug.Log(predictImage + gameObject.name);
         if (predictImage.sprite == null)
         {
             predictImage.sprite = toolImage;
@@ -85,9 +89,11 @@ public abstract class State : MonoBehaviour
         
         Vector3 point = _drawShape.points[0];
         predictImage.transform.position = point;
+        predictImage.transform.position = new Vector3(transform.position.x - Vector3.right.x * positionFeedback, zFeedback, transform.position.z);
 
         if (flickerCor != null)
         {
+            predictImage.gameObject.SetActive(false);
             StopCoroutine(flickerCor);
             flickerCor = null;
         }
@@ -99,9 +105,10 @@ public abstract class State : MonoBehaviour
 
     private IEnumerator Flicker()
     {
-        predictImage.DOColor(new Color(255, 255, 255, 0), .5f);
+        predictImage.DOColor(new Color(1, 1, 1, 0), 0.5f);
         yield return new WaitForSeconds(0.5f);
-        predictImage.DOColor(new Color(255, 255, 255, 255), .5f);
+        predictImage.DOColor(new Color(1, 1, 1, 1), 0.5f);
+        yield return new WaitForSeconds(0.5f);
         flickerCor = null;
         flickerCor = StartCoroutine(Flicker());
     }
