@@ -57,7 +57,7 @@ public class IrisTransition : MonoBehaviour
     private Material runtimeMaterial;
     private Coroutine activeRoutine;
     private int noisePropID;
-
+    private bool isClosed = false;
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -85,8 +85,24 @@ public class IrisTransition : MonoBehaviour
 
         SetInstantState(irisOpenScale, horizontalAngle, hautExitY, basExitY, noiseHiddenValue);
         if (eyePivot != null) eyePivot.gameObject.SetActive(false);
+        
+        InitializeEyesClosed();
     }
 
+    public void InitializeEyesClosed()
+    {
+        isClosed = true;
+
+        SetInstantState(
+            irisFramedScale,
+            verticalAngle,
+            hautClosedY,
+            basClosedY,
+            noiseVisibleValue
+        );
+
+        eyePivot.gameObject.SetActive(true);
+    }
     public IEnumerator TransitionToOperation()
     {
         yield return StartCoroutine(StartTransition(horizontalAngle, verticalAngle, null));
@@ -112,7 +128,12 @@ public class IrisTransition : MonoBehaviour
     private IEnumerator StartTransition(float startAngle, float endAngle, Func<AsyncOperation> midAction)
     {
         if (activeRoutine != null) yield break;
-        yield return activeRoutine = StartCoroutine(TransitionRoutine(startAngle, endAngle, midAction));
+
+        activeRoutine = StartCoroutine(TransitionRoutine(startAngle, endAngle, midAction));
+
+        yield return activeRoutine;
+
+        activeRoutine = null;
     }
 
     private IEnumerator TransitionRoutine(float startAngle, float endAngle, Func<AsyncOperation> midAction = null)
@@ -146,19 +167,31 @@ public class IrisTransition : MonoBehaviour
 
         if (pauseAfterRotate > 0f)
             yield return new WaitForSecondsRealtime(pauseAfterRotate);
+
+        isClosed = true;  
     }
 
     public IEnumerator OpenEyes(bool toOperation)
     {
-        // 4. OUVERTURE : Les paupières s'ouvrent sur le nouvel angle
+        while (activeRoutine != null && !isClosed)
+            yield return null;
+
+        if (!isClosed)
+        {
+            activeRoutine = null;
+            if (eyePivot != null) eyePivot.gameObject.SetActive(false);
+            yield break;
+        }
+
         yield return StartCoroutine(AnimateEyelids(hautClosedY, hautOpenY, basClosedY, basOpenY, eyelidOpenDuration));
 
-        // 5. DÉPART : L'œil s'écarte et se dissout dans le bruit d'encre
         yield return StartCoroutine(AnimateExit(irisExitDuration));
 
         float endAngle = toOperation ? verticalAngle : horizontalAngle;
         SetInstantState(irisOpenScale, endAngle, hautExitY, basExitY, noiseHiddenValue);
         eyePivot.gameObject.SetActive(false);
+
+        isClosed = false;      
         activeRoutine = null;
     }
     

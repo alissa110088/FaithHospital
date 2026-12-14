@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class QuotaManager : MonoBehaviour
@@ -27,6 +28,12 @@ public class QuotaManager : MonoBehaviour
         UpdateMoney(money);
     }
 
+    public static void Reset()
+    {
+        quota = 0;
+        money = 0;
+    }
+    
     public bool QuotaMet()
     {
         return (money >= quota ||  quota == 0);   
