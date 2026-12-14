@@ -40,7 +40,6 @@ public class PatientContainer : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log(bloodLevel);
         bloodBar.fillAmount = bloodLevel.currentBloodLevel;
     }
 
