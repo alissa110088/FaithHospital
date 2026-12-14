@@ -54,7 +54,7 @@ public class SwipeFollow : State
     protected override void OnStart(InputManager pInputManager, ToolsEnum pTool)
     {
         base.OnStart(pInputManager, pTool);
-
+        
         if (_patternValidated)
         {
             DisableImage(false, this);
@@ -62,12 +62,16 @@ public class SwipeFollow : State
 
         if (pTool == _tool || pTool == ToolsEnum.all && !_patternValidated)
         {
+            if (pTool == ToolsEnum.all && !_drawShape.isAffliction)
+            {
+                return;
+            }
+            
             if (inputManager != null)
             {
                 return;
             }
-
-
+            
             if (_drawShape._groupped)
             {
                 _countGrouped++;
@@ -157,7 +161,7 @@ public class SwipeFollow : State
     {
         if (!_touching || float.IsInfinity(pPos.x) || float.IsInfinity(pPos.y) || _patternValidated)
             return;
-
+        
         Ray ray = Camera.main.ScreenPointToRay(pPos);
         Plane plane = new Plane(Vector3.up, _drawShape.transform.position);
         if (!plane.Raycast(ray, out float enter))
@@ -165,6 +169,8 @@ public class SwipeFollow : State
 
         Vector3 worldPos3 = ray.GetPoint(enter);
 
+        if (_points == null || _points[0] == null)
+            return;
         if (!_canStart && CheckIfInRange(worldPos3, _points[0]))
         {
             if (flickerCor != null)
@@ -179,8 +185,12 @@ public class SwipeFollow : State
             _currentErrorMargin = 0;
         }
 
+        
         else if (!_canStart)
+        {
+            Debug.Log(_canStart);
             return;
+        }
 
         if (Flat(worldPos3 - _pos).sqrMagnitude < 0.001f)
             return;
@@ -257,6 +267,13 @@ public class SwipeFollow : State
             Controller.OnInputNotValidate?.Invoke();
             _currentErrorMargin++;
         }
+    }
+    
+    public override void ResetState()
+    {
+        base.ResetState();
+        _touching = false;
+        _currentDistance = 0f;
     }
 
     private void DisableImage(bool pBool, State state)

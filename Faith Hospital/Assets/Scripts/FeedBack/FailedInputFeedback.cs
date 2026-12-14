@@ -98,9 +98,11 @@ public class FailedInputFeedback
 
                     affliction._state._errorMargin = 100;
                     State._countGrouped = 0;
+                    affliction._state.ResetState();
                     PatientManager.Instance.AfflictionInterruption(affliction);
                     isInAfflictionStage = true;
                     Controller.Instance.SwitchState(ToolsEnum.all);
+                    break;
                 }
             }
         }

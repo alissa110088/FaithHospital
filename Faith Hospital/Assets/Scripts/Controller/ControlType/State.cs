@@ -18,7 +18,7 @@ public abstract class State : MonoBehaviour
     public DrawShape _drawShape;
 
     protected bool _patternValidated;
-    protected bool _canStart;
+    public bool _canStart;
     private bool _registered;
 
     public int _errorMargin = 25;
@@ -56,13 +56,16 @@ public abstract class State : MonoBehaviour
     //TODO jsp
     protected virtual void OnEnable()
     {
-        GameObject image = new GameObject("FeedbackPrevisualisation");
-        predictImage = image.AddComponent<SpriteRenderer>();
-        predictImage.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
-        predictImage.transform.localScale = new Vector3(0.2f, 0.2f, 0.2f);
-        predictImage.gameObject.SetActive(false);
-        predictImage.transform.SetParent(gameObject.transform);
-        
+        if (predictImage == null)
+        {
+            GameObject image = new GameObject("FeedbackPrevisualisation");
+            predictImage = image.AddComponent<SpriteRenderer>();
+            predictImage.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+            predictImage.transform.localScale = new Vector3(0.2f, 0.2f, 0.2f);
+            predictImage.gameObject.SetActive(false);
+            predictImage.transform.SetParent(gameObject.transform);
+        }
+
         if (_drawShape == null)
             return;
 
@@ -80,8 +83,6 @@ public abstract class State : MonoBehaviour
 
     public void ShowPredict()
     {
-        
-        Debug.Log(predictImage + gameObject.name);
         if (predictImage.sprite == null)
         {
             predictImage.sprite = toolImage;
@@ -139,6 +140,14 @@ public abstract class State : MonoBehaviour
         return false;
     }
 
+    public virtual void ResetState()
+    {
+        _patternValidated = false;
+        _canStart = false;
+        _currentErrorMargin = 0;
+        _points = null;
+    }
+    
     protected float CalculateDistance(Vector3 worldPos3, float _currentDistance)
     {
         float segLen = Vector3.Distance(Flat(_currentPoint),  Flat(_nextPoint));
