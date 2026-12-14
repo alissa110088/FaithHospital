@@ -152,7 +152,7 @@ public class PatientManager : MonoBehaviour
                     }
                     else
                     {
-                        lObject.toolImage = tools[lObject._tool].
+                        // lObject.toolImage = tools[lObject._tool].
                         lObject.enabled = true;
                         toolInUsed = lObject._tool;
                     }
