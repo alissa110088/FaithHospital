@@ -5,9 +5,12 @@ public class SwipeAffliction : MonoBehaviour
 {
     [SerializeField] private CanvasGroup _canvasGroup;
     [SerializeField] private GameObject _affliction;
+    
+    [HideInInspector] public FailedInputFeedback failedInputFeedback;
 
     private void OnEnable()
     {
+        _affliction = gameObject;
         _canvasGroup.alpha = 1;
     }
 
@@ -37,6 +40,7 @@ public class SwipeAffliction : MonoBehaviour
         _affliction.SetActive(false);
         _canvasGroup.alpha = 1f;
     }
+    
 
     private void OnDisable()
     {

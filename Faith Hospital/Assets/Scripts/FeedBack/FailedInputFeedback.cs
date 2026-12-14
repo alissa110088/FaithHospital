@@ -20,7 +20,7 @@ public class FailedInputFeedback
     private CameraShake cam;
     public bool isInAfflictionStage = false;
     private int energyLostFromStart = 0;
-    private PatientBloodLevel currentPatientBlood;
+    public PatientBloodLevel currentPatientBlood;
     private Animator playerAnimator;
     private String[] failTrigger = new[] { "TriggerTwitch", "TriggerSpasm", "triggerFail", "TriggerEasterEgg" };
     private string deathTrigger = "TriggerDeath";
@@ -113,7 +113,6 @@ public class FailedInputFeedback
             isInAfflictionStage = false;
             PatientManager.Instance.RefreshCurrentTool();
 
-            Debug.Log(visualAffliction[afflictionIndex].afflictionsVisual[0]);
             if (visualAffliction[afflictionIndex].afflictionsVisual[0] != null)
             {
                 foreach (GameObject visual in visualAffliction[afflictionIndex].afflictionsVisual)
@@ -149,6 +148,14 @@ public class FailedInputFeedback
         if (bloodLevel == currentPatientBlood)
         {
             playerAnimator.SetTrigger(deathTrigger);
+            if (isInAfflictionStage)
+            {
+                foreach (GameObject visual in visualAffliction[afflictionIndex].afflictionsVisual)
+                {
+                    visual.SetActive(false);
+                }
+                afflictions[afflictionIndex].gameObject.SetActive(false);
+            }
         }
     }
 
