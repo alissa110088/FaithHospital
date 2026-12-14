@@ -1645,6 +1645,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SwipeAffliction
   _canvasGroup: {fileID: 673907883}
   _affliction: {fileID: 798998120}
+  failedInputFeedback: {fileID: 0}
 --- !u!114 &798998123
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2161,7 +2162,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c09c0c6f448b01e4da2e7cbe2896a6a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
-  _toolUsed: 4
+  _toolUsed: 2
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
@@ -3213,7 +3214,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c09c0c6f448b01e4da2e7cbe2896a6a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
-  _toolUsed: 4
+  _toolUsed: 2
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
@@ -3981,7 +3982,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c09c0c6f448b01e4da2e7cbe2896a6a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
-  _toolUsed: 4
+  _toolUsed: 2
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
@@ -4865,7 +4866,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c09c0c6f448b01e4da2e7cbe2896a6a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
-  _toolUsed: 4
+  _toolUsed: 2
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
