@@ -52,6 +52,7 @@ public class Skin : Organs
             }
         }
 
+        Debug.Log(_stitchGroupped.Length);
         if (_stitchGroupped.Length > 0)
         {
             foreach (DrawShape stitch in _stitchGroupped)
