@@ -134,6 +134,7 @@ public class TouchInput : State
             if (flickerCor != null)
             {
                 StopCoroutine(flickerCor);
+                predictImage.gameObject.SetActive(false);
                 flickerCor = null;
             }
             

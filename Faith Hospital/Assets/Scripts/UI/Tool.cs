@@ -15,7 +15,7 @@ public class Tool : MonoBehaviour, IPointerDownHandler
 
     public static Tool activeTool;
     private Image _icon;
-    private Sprite normalSprite;
+    public Sprite normalSprite;
     private float blinkSpeed = 0.3f;
     private Coroutine blinkCor;
     private ToolFeedback toolFeedback;
