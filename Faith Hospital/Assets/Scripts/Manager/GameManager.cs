@@ -229,16 +229,20 @@
 
             if (timeBeforeNext <= 0)
             {
-                OperationsSO patient = operationDay.operationsSettings[MetaManager.currentDay - 1]
-                    .poolOperation[
-                        Random.Range(0,
-                            operationDay.operationsSettings[MetaManager.currentDay - 1].poolOperation.Count - 1)];
+                if (remainingSurgery.Count >= 3)
+                    return;
+                
+                List<OperationsSO> poolOperation = operationDay.operationsSettings[MetaManager.currentDay - 1].poolOperation;
 
-
+                int randomIndex = Random.Range(0, poolOperation.Count);
+                OperationsSO patient = poolOperation[randomIndex];
+                
                 operationDay.operationsSettings[MetaManager.currentDay - 1]
                     .poolOperation.Remove(patient);
                 remainingSurgery.Add(patient);
-
+                
+                Debug.Log(patient.operationsSceneName);
+                
                 PatientBloodLevel patientBloodLevel = new PatientBloodLevel();
                 patientsBloodLevelList.Add(patientBloodLevel);
 
