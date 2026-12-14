@@ -131,6 +131,12 @@ public class TouchInput : State
         {
             if (!CheckIfInRange(worldPos3, _points[i])) continue;
 
+            if (flickerCor != null)
+            {
+                StopCoroutine(flickerCor);
+                flickerCor = null;
+            }
+            
             if (countPoints[i] == 0)
             {
                 hitIndex = i;

@@ -1,6 +1,8 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
+using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -31,9 +33,19 @@ public abstract class State : MonoBehaviour
     protected float _range = 1f;
     
     protected InputSettings _inputSettings;
+
+    private SpriteRenderer predictImage;
+
+    protected Coroutine flickerCor;
+
+    public Sprite toolImage;
     
     protected virtual void Start()
     {
+        GameObject image = new GameObject("FeedbackPrevisualisation");
+        predictImage = image.AddComponent<SpriteRenderer>();
+        predictImage.gameObject.SetActive(false);
+        
         if (_drawShape != null)
         {
             _tool = _drawShape._toolUsed;
@@ -60,6 +72,34 @@ public abstract class State : MonoBehaviour
     {
     }
 
+    protected void ShowPredict()
+    {
+        if (predictImage.sprite == null)
+        {
+            predictImage.sprite = toolImage;
+        }
+        
+        Vector3 point = _drawShape.points[0];
+        predictImage.transform.position = point;
+
+        if (flickerCor != null)
+        {
+            StopCoroutine(flickerCor);
+            flickerCor = null;
+        }
+
+        flickerCor = StartCoroutine(Flicker());
+    }
+
+    private IEnumerator Flicker()
+    {
+        predictImage.DOColor(new Color(255, 255, 255, 0), .5f);
+        yield return new WaitForSeconds(0.5f);
+        predictImage.DOColor(new Color(255, 255, 255, 255), .5f);
+        flickerCor = null;
+        flickerCor = StartCoroutine(Flicker());
+    }
+
     protected bool CheckIfInRange(Vector3 pPosition, Vector3 pPoint)
     {
         if (Mathf.Abs((pPosition.x - pPoint.x)) < _range && Mathf.Abs((pPosition.z - pPoint.z)) < _range)
@@ -79,7 +119,6 @@ public abstract class State : MonoBehaviour
     {
         if (_drawShape.isLast)
         {
-            Debug.Log("Operation Ended");
             StartCoroutine(PatientManager.Instance.OnSurgeryOver());
             return true;
         }
