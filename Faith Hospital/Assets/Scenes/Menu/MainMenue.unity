@@ -1001,9 +1001,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   energyToLoose: 0
-  minSecBetweenPatients: 5
-  maxSecBetweenPatients: 10
-  howLongPerPatient: 20
+  minSecBetweenPatients: 10
+  maxSecBetweenPatients: 20
+  howLongPerPatient: 60
   operationDaySource: {fileID: 11400000, guid: 7602e603076ccbf4db66051d607fc014, type: 2}
   irisTransition: {fileID: 922830687}
   operationDay: {fileID: 0}
