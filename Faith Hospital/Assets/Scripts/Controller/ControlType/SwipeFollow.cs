@@ -188,7 +188,6 @@ public class SwipeFollow : State
         
         else if (!_canStart)
         {
-            Debug.Log(_canStart);
             return;
         }
 

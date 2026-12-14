@@ -47,10 +47,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 5
   _controlState: 0
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
   inputSettings: {fileID: 11400000, guid: 0c77dbabb5afe6a4e95a3be7a81da396, type: 2}
   _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 4455653415971348455}
   points:
@@ -60,7 +61,7 @@ MonoBehaviour:
   - {x: 1.269609, y: 3.5360005, z: 0.71838444}
   isAffliction: 1
   _groupped: 0
-  _nextLayer: 0
+  _nextLayer: -1
   isLast: 0
 --- !u!1 &4616751113211274991
 GameObject:
