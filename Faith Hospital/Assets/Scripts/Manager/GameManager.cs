@@ -2,6 +2,7 @@
     using System.Collections;
     using System.Collections.Generic;
     using TMPro.SpriteAssetUtilities;
+    using Unity.VisualScripting;
     using UnityEngine;
     using UnityEngine.Rendering;
     using UnityEngine.SceneManagement;
@@ -48,6 +49,15 @@
 
             DebugManager.instance.enableRuntimeUI = false;
             OnTimerEnded += OnTimerDone;
+            StartCoroutine(WaitTransi());
+        }
+
+        private IEnumerator WaitTransi()
+        {
+            clicked = true;
+            yield return new WaitForSeconds(0.3f);
+            yield return StartCoroutine(irisTransition.OpenEyes(false));
+            clicked = false;
         }
 
         public void OnClickStart()
@@ -62,6 +72,8 @@
             yield return StartCoroutine(irisTransition.TransitionToMetaGame());
             yield return StartCoroutine(LoadScene("MetaGame", true));
             yield return StartCoroutine(irisTransition.OpenEyes(false));
+
+            clicked = false;
         }
 
         public void StartGame()
@@ -125,6 +137,33 @@
             yield return StartCoroutine(irisTransition.OpenEyes(false));
             yield return new WaitForSeconds(0.3f);
         }
+        
+        public void RestartRun()
+        {
+            StartCoroutine(RestartRoutine());
+        }
+
+        private IEnumerator RestartRoutine()
+        {
+            Time.timeScale = 1f;
+            State._countGrouped = 0;
+            ResetRunData();  
+            AsyncOperation op = SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex);
+            while (!op.isDone) yield return null;
+            StartGame();
+            
+        }
+
+        private void ResetRunData()
+        {
+            patientsBloodLevelList.Clear();
+            remainingSurgery.Clear();
+            currentPatientBlood = null;
+            QuotaManager.Reset();
+            operationDay = Instantiate(operationDaySource);
+            OnTimerEnded -= OnTimerDone;
+            PatientBloodLevel.onBloodDead -= OnPatientDie;
+        }
 
         public IEnumerator StartLevel(OperationsSO operationDay)
         {
@@ -145,7 +184,6 @@
                 yield return null;
             }
 
-            clicked = false;
             if (pSceneName == "MetaGame" && pFirstLaunch)
             {
                 StartGame();
@@ -177,6 +215,8 @@
             {
                 yield return StartCoroutine(irisTransition.OpenEyes(true));
                 PatientManager.Instance.choicePatient.UpdatePanel(remainingSurgery);
+
+                clicked = false;
             }
         }
 
