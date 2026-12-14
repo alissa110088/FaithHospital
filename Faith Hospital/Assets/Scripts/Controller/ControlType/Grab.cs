@@ -62,6 +62,8 @@ public class Grab : State
     private void TouchStarted()
     {
         _touchStarted = true;
+        StopCoroutine(flickerCor);
+        flickerCor = null;
     }
 
     private void TouchEnded()

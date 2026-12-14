@@ -83,7 +83,6 @@ public class SwipeFollow : State
         }
         else if (inputManager != null)
         {
-            Debug.Log("Here");
             _canStart = false;
             inputManager.onToucheStart -= TouchStarted;
             inputManager.onToucheEnd -= TouchEnded;
@@ -162,6 +161,8 @@ public class SwipeFollow : State
 
         if (!_canStart && CheckIfInRange(worldPos3, _points[0]))
         {
+            StopCoroutine(flickerCor);
+            flickerCor = null;
             _canStart = true;
             _pos = _lastPos = worldPos3;
             _currentErrorMargin = 0;
