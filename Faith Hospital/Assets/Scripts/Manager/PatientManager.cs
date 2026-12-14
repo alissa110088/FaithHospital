@@ -156,6 +156,10 @@ public class PatientManager : MonoBehaviour
                         lObject.enabled = true;
                         toolInUsed = lObject._tool;
                         lObject.ShowPredict();
+                        if (isAfterAffliction)
+                        {
+                            lObject._canStart = false;
+                        }
                     }
                 }
             }
