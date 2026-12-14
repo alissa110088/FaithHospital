@@ -44,6 +44,8 @@ public abstract class State : MonoBehaviour
     {
         GameObject image = new GameObject("FeedbackPrevisualisation");
         predictImage = image.AddComponent<SpriteRenderer>();
+        predictImage.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+        predictImage.transform.localScale = new Vector3(0.2f, 0.2f, 0.2f);
         predictImage.gameObject.SetActive(false);
         
         if (_drawShape != null)
@@ -72,8 +74,10 @@ public abstract class State : MonoBehaviour
     {
     }
 
-    protected void ShowPredict()
+    public void ShowPredict()
     {
+        
+        Debug.Log("ShowPredict");
         if (predictImage.sprite == null)
         {
             predictImage.sprite = toolImage;
@@ -87,6 +91,8 @@ public abstract class State : MonoBehaviour
             StopCoroutine(flickerCor);
             flickerCor = null;
         }
+        
+        predictImage.gameObject.SetActive(true);
 
         flickerCor = StartCoroutine(Flicker());
     }
