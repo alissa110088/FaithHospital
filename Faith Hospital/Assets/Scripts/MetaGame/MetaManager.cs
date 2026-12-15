@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
@@ -83,7 +84,7 @@ public class MetaManager : MonoBehaviour
         if (!quotaManager.QuotaMet())
         {
             yield return OnGameOver();
-            GameManager.Instance.StartGame();
+            StartCoroutine(GameManager.Instance.LoadMainMenuScene());
             yield break;
         }
         

@@ -28,8 +28,9 @@ public class PatientManager : MonoBehaviour
     private CameraSettings _currentCameraSettings;
     private Dictionary<ToolsEnum, Tool> tools = new Dictionary<ToolsEnum, Tool>();
     private ToolsEnum toolInUsed;
+    private float timer;
 
-    public Func<int> OnOperationFinished;
+    public Func<float> OnOperationFinished;
 
     public static PatientManager Instance { get; private set; }
 
@@ -70,6 +71,8 @@ public class PatientManager : MonoBehaviour
 
     private void Update()
     {
+        timer += Time.deltaTime;
+        
         if (!CameraWellPlaced && _currentCameraSettings != null)
         {
             Transform cam = Camera.main.transform;
@@ -248,9 +251,9 @@ public class PatientManager : MonoBehaviour
 
     public IEnumerator OnSurgeryOver()
     {
-        int toLoose = OnOperationFinished.Invoke();
+        float toLoose = OnOperationFinished.Invoke();
         endScreen.gameObject.SetActive(true);
-        yield return endScreen.Open(toLoose);
+        yield return endScreen.Open(toLoose,  Mathf.RoundToInt(timer), GameManager.Instance.GetMoneyWon()) ;
         GameManager.Instance.OpEnded();
     }
 }

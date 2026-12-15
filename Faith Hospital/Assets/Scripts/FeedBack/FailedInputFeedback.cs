@@ -30,19 +30,22 @@ public class FailedInputFeedback
         PatientManager.Instance.OnOperationFinished += OnOperationEnded;
         Controller.OnInputValidate += OnAfflictionFinished;
 
-        for (int i = 0; i < numEventDuringGame; i++)
-        {
-            float num = Random.Range(0, failedSlider.maxValue);
-            afflictionStage.Add(num);
-        }
-
         if (afflictions.Length > 0)
         {
-            foreach (DrawShape affliction in afflictions)
+            for (int i = 0; i < numEventDuringGame; i++)
             {
-                affliction.enabled = false;
+                float num = Random.Range(0, failedSlider.maxValue);
+                afflictionStage.Add(num);
             }
         }
+
+        // if (afflictions.Length > 0)
+        // {
+        //     foreach (DrawShape affliction in afflictions)
+        //     {
+        //         affliction.enabled = false;
+        //     }
+        // }
 
         Controller.OnInputNotValidate += OnFailed;
         cam = Camera.main.GetComponent<CameraShake>();
@@ -98,9 +101,11 @@ public class FailedInputFeedback
 
                     affliction._state._errorMargin = 100;
                     State._countGrouped = 0;
+                    affliction._state.ResetState();
                     PatientManager.Instance.AfflictionInterruption(affliction);
                     isInAfflictionStage = true;
                     Controller.Instance.SwitchState(ToolsEnum.all);
+                    break;
                 }
             }
         }
@@ -159,9 +164,9 @@ public class FailedInputFeedback
         }
     }
 
-    private int OnOperationEnded()
+    private float OnOperationEnded()
     {
         currentPatientBlood.BlockDownfall();
-        return energyLostFromStart;
+        return 1-currentPatientBlood.currentBloodLevel;
     }
 }
