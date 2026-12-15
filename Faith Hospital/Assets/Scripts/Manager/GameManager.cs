@@ -213,7 +213,7 @@
                 debt = 0;
 
                 if (operationDay.operationsSettings[MetaManager.currentDay - 1].poolOperation.Count == 0 &&
-                    remainingSurgery.Count == 0)
+                    remainingSurgery.Count == 0 || metaManager.quotaManager.QuotaMet())
                 {
                     timer.StartTimer();
                     StartCoroutine(metaManager.ChangeDay(remainingSurgery, patientsBloodLevelList));
