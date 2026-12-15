@@ -336,6 +336,7 @@ GameObject:
   - component: {fileID: 76715670}
   - component: {fileID: 76715669}
   - component: {fileID: 76715673}
+  - component: {fileID: 76715674}
   m_Layer: 5
   m_Name: WorldCanvas
   m_TagString: Untagged
@@ -439,9 +440,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a08f9c304d428194fb55c2e05579b255, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChoicePatient
-  patientContainer: {fileID: 124346360909535992, guid: 03a0925a0b0156a4d87f0fc2de053cc7, type: 3}
+  patientContainer: {fileID: 4630193455355020946, guid: e3d45227061fd81428da261ac6ac75ca, type: 3}
   transformParent: {fileID: 1389481613}
   canvasGroup: {fileID: 741136527}
+--- !u!95 &76715674
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76715668}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: edb187d8dddf3d54ea28d7e0dd29c3f7, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &97617780
 GameObject:
   m_ObjectHideFlags: 0
