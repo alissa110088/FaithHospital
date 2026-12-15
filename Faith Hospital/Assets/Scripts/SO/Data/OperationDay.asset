@@ -13,6 +13,25 @@ MonoBehaviour:
   m_Name: OperationDay
   m_EditorClassIdentifier: Assembly-CSharp::OperationDay
   operationsSettings:
+  - day: 0
+    quota: 6
+    poolOperation:
+    - operationsSceneName: Patient_Plaie_1
+      operationsImage: {fileID: 2800000, guid: 270be72d41ddf614ab2455d37fc0fae0, type: 3}
+      operationsText: Patient_Plaie_1
+      moneyWon: 3
+    - operationsSceneName: Patient_Plaie_2
+      operationsImage: {fileID: 2800000, guid: 270be72d41ddf614ab2455d37fc0fae0, type: 3}
+      operationsText: Patient_Plaie_2
+      moneyWon: 3
+    - operationsSceneName: Patient_Plaie_3
+      operationsImage: {fileID: 2800000, guid: 270be72d41ddf614ab2455d37fc0fae0, type: 3}
+      operationsText: Patient_Plaie_3
+      moneyWon: 3
+    - operationsSceneName: Patient_Plaie_4
+      operationsImage: {fileID: 2800000, guid: 270be72d41ddf614ab2455d37fc0fae0, type: 3}
+      operationsText: Patient_Plaie_4
+      moneyWon: 3
   - day: 1
     quota: 20
     poolOperation:
@@ -63,25 +82,6 @@ MonoBehaviour:
     - operationsSceneName: Patient_Bras_Plaie_2
       operationsImage: {fileID: 2800000, guid: 270be72d41ddf614ab2455d37fc0fae0, type: 3}
       operationsText: Patient_Bras_Plaie_2
-      moneyWon: 3
-  - day: 0
-    quota: 6
-    poolOperation:
-    - operationsSceneName: Patient_Plaie_1
-      operationsImage: {fileID: 2800000, guid: 270be72d41ddf614ab2455d37fc0fae0, type: 3}
-      operationsText: Patient_Plaie_1
-      moneyWon: 3
-    - operationsSceneName: Patient_Plaie_2
-      operationsImage: {fileID: 2800000, guid: 270be72d41ddf614ab2455d37fc0fae0, type: 3}
-      operationsText: Patient_Plaie_2
-      moneyWon: 3
-    - operationsSceneName: Patient_Plaie_3
-      operationsImage: {fileID: 2800000, guid: 270be72d41ddf614ab2455d37fc0fae0, type: 3}
-      operationsText: Patient_Plaie_3
-      moneyWon: 3
-    - operationsSceneName: Patient_Plaie_4
-      operationsImage: {fileID: 2800000, guid: 270be72d41ddf614ab2455d37fc0fae0, type: 3}
-      operationsText: Patient_Plaie_4
       moneyWon: 3
   - day: 2
     quota: 30
