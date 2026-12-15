@@ -564,6 +564,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SwipeAffliction
   _canvasGroup: {fileID: 1675849517}
   _affliction: {fileID: 214693976}
+  failedInputFeedback: {fileID: 0}
 --- !u!114 &214693979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1416,7 +1417,7 @@ GameObject:
   - component: {fileID: 665244438}
   m_Layer: 0
   m_Name: Plaie
-  m_TagString: Layer8
+  m_TagString: Layer9
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3282,7 +3283,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c09c0c6f448b01e4da2e7cbe2896a6a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
-  _toolUsed: 4
+  _toolUsed: 2
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
@@ -4397,7 +4398,7 @@ GameObject:
   - component: {fileID: 8639282257875807361}
   m_Layer: 0
   m_Name: Close
-  m_TagString: Layer6
+  m_TagString: Layer7
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4414,7 +4415,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c09c0c6f448b01e4da2e7cbe2896a6a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
-  _toolUsed: 4
+  _toolUsed: 2
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
@@ -4430,7 +4431,7 @@ MonoBehaviour:
   - {x: 0.68771756, y: 4.0000014, z: 1.7217104}
   isAffliction: 0
   _groupped: 0
-  _nextLayer: 7
+  _nextLayer: 8
   isLast: 0
 --- !u!4 &1365677662535179116
 Transform:
@@ -5295,7 +5296,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c09c0c6f448b01e4da2e7cbe2896a6a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
-  _toolUsed: 4
+  _toolUsed: 2
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
@@ -5544,7 +5545,7 @@ MonoBehaviour:
   - {x: -0.116761714, y: 3.6713805, z: 0.97993445}
   isAffliction: 0
   _groupped: 0
-  _nextLayer: 8
+  _nextLayer: 9
   isLast: 0
 --- !u!1 &6208709409264541059
 GameObject:
@@ -5963,6 +5964,7 @@ MonoBehaviour:
   _drawShape: {fileID: 0}
   _errorMargin: 25
   _points: []
+  toolImage: {fileID: 0}
   _organCollector: {fileID: 33473354369882938}
 --- !u!114 &7332325484815506094
 MonoBehaviour:
@@ -6145,7 +6147,7 @@ GameObject:
   - component: {fileID: 6164065889798857444}
   m_Layer: 0
   m_Name: Stitch
-  m_TagString: Layer7
+  m_TagString: Layer8
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
