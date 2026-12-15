@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PatientBloodLevel
@@ -9,9 +10,11 @@ public class PatientBloodLevel
     private float failLoss = 0.1f;
     private bool block = false;
     public static Action<PatientBloodLevel> onBloodDead;
+    private static List<PatientBloodLevel> patientBloodLevels =  new List<PatientBloodLevel>();
     
     public PatientBloodLevel()
     {
+        patientBloodLevels.Add(this);
         currentBlood = GameManager.Instance.howLongPerPatient;
         divider = 1 / GameManager.Instance.howLongPerPatient;          
     }
@@ -37,5 +40,21 @@ public class PatientBloodLevel
     public void BlockDownfall()
     {
         block = true;
+    }
+    
+    public static void BlockAllDownfall()
+    {
+        foreach (PatientBloodLevel pbLevel in patientBloodLevels)
+        {
+            pbLevel.block = true;
+        }
+    }
+    
+    public static void UnblockAllDownfall()
+    {
+        foreach (PatientBloodLevel pbLevel in patientBloodLevels)
+        {
+            pbLevel.block = false;
+        }
     }
 }
