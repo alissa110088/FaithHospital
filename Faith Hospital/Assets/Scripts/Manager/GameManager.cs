@@ -84,6 +84,7 @@
             metaManager.quotaManager.SetQuota(0);
             MetaManager.currentDay = 0;
             timer = metaManager.timer;
+            timer.OnMetaLoaded();
             timer.StartTimer();
             StartCoroutine(metaManager.ChangeDay(remainingSurgery, patientsBloodLevelList));
         }
@@ -207,6 +208,7 @@
             }
             else if (pSceneName == "MetaGame")
             {
+                timer.OnMetaLoaded();
                 metaManager = MetaManager.Instance;
                 
                 metaManager.quotaManager.UpdateMoney(-debt);
@@ -230,9 +232,9 @@
             }
             else
             {
+                timer.OnOperationLoaded();
                 yield return StartCoroutine(irisTransition.OpenEyes(true));
                 PatientManager.Instance.choicePatient.UpdatePanel(remainingSurgery);
-
                 clicked = false;
             }
         }

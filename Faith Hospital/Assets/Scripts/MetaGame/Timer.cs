@@ -10,6 +10,20 @@ public class Timer : MonoBehaviour
     private float degreeToRotate;
     private float _currentTime = 0f;
     private bool _timerStarted = false;
+    private Vector3[] metaPos = {new Vector3(276, 678,0 ), new Vector3(273, 651, 0)};
+    private Vector3[] gamePos =  {new Vector3(293, 100,0 ), new Vector3(290, 73, 0)};
+
+    public void OnMetaLoaded()
+    {
+        transform.localPosition = metaPos[0];
+        imageAiguille.localPosition = metaPos[1];
+    }
+
+    public void OnOperationLoaded()
+    {
+        transform.localPosition = gamePos[0];
+        imageAiguille.localPosition = gamePos[1];
+    }
     
     public void StartTimer()
     {
