@@ -19,12 +19,18 @@ public class EndScreen : MonoBehaviour
         frameSlider.SetActive(false);
         patientContainer.SetActive(false);
         slider.SetActive(false);
+        PatientBloodLevel.BlockAllDownfall();
         GameManager.Instance.HideTimer();
         float amount = MathF.Round(pBlood, 2);
-        labelBlood.text = amount  * 3000 + " ml of blood out of " + 3000;
+        labelBlood.text = amount  * 3000 + " / " + 3000 + "mL";
         labelTime.text = pTime.ToString() + " Seconds";
         labelMoney.text = pMoney.ToString() + " Bullets";
-        yield return new WaitForSeconds(3f);
-        GameManager.Instance.AppearTimer();
+        yield return new WaitForSeconds(0.1f);
+    }
+    
+    public void OnClick()
+    {
+        PatientBloodLevel.UnblockAllDownfall();
+        GameManager.Instance.OpEnded();
     }
 }

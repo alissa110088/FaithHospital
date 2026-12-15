@@ -254,6 +254,5 @@ public class PatientManager : MonoBehaviour
         float toLoose = OnOperationFinished.Invoke();
         endScreen.gameObject.SetActive(true);
         yield return endScreen.Open(toLoose,  Mathf.RoundToInt(timer), GameManager.Instance.GetMoneyWon()) ;
-        GameManager.Instance.OpEnded();
     }
 }

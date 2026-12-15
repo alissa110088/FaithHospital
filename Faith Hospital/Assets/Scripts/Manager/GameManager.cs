@@ -148,6 +148,7 @@
             debt -= currentOperation.moneyWon;
             remainingSurgery.Remove(currentOperation);
             patientsBloodLevelList.Remove(currentPatientBlood);
+            AppearTimer();
             yield return StartCoroutine(irisTransition.TransitionToMetaGame());
             yield return StartCoroutine(LoadScene("MetaGame"));
             yield return StartCoroutine(irisTransition.OpenEyes(false));
