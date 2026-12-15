@@ -5,12 +5,14 @@ using UnityEngine;
 public class QuotaManager : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI TextMoney;
+    [SerializeField] private Animator animator;
     
     private static int money;
     private static int quota;
 
     public void UpdateMoney(int pMoneyWin)
     {
+        animator.SetTrigger("WonMoney");
         money = Mathf.Max(0, money + pMoneyWin);
         RefreshText();
     }
