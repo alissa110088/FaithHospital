@@ -31,9 +31,9 @@ RectTransform:
   - {fileID: 3878461053292319521}
   - {fileID: 8486560112140124984}
   - {fileID: 1975411197230626985}
-  - {fileID: 5548643011788292563}
   - {fileID: 4651020091853390113}
   - {fileID: 1824836355146392837}
+  - {fileID: 5548643011788292563}
   m_Father: {fileID: 5618961630071345794}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -126,7 +126,6 @@ GameObject:
   - component: {fileID: 4491193123072973762}
   - component: {fileID: 6256069991071863634}
   - component: {fileID: 7080184547819157204}
-  - component: {fileID: 3627799993342920325}
   - component: {fileID: 1405488455071880767}
   m_Layer: 5
   m_Name: FondOutils_Front
@@ -205,29 +204,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolsOpening
   marker: {fileID: 0}
---- !u!223 &3627799993342920325
-Canvas:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2740991762160118307}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_RenderMode: 2
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
-  m_PixelPerfect: 0
-  m_ReceivesEvents: 1
-  m_OverrideSorting: 1
-  m_OverridePixelPerfect: 0
-  m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
-  m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 3
-  m_TargetDisplay: 0
 --- !u!114 &1405488455071880767
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -252,7 +228,6 @@ GameObject:
   - component: {fileID: 3878461053292319521}
   - component: {fileID: 8866318247762143435}
   - component: {fileID: 6516071866914670753}
-  - component: {fileID: 9087646875731401431}
   m_Layer: 5
   m_Name: Sigil
   m_TagString: Untagged
@@ -317,29 +292,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!223 &9087646875731401431
-Canvas:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4189933831138652274}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_RenderMode: 2
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
-  m_PixelPerfect: 0
-  m_ReceivesEvents: 1
-  m_OverrideSorting: 1
-  m_OverridePixelPerfect: 0
-  m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
-  m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: -2
-  m_TargetDisplay: 0
 --- !u!1 &5421844764921019258
 GameObject:
   m_ObjectHideFlags: 0
@@ -352,8 +304,6 @@ GameObject:
   - component: {fileID: 3593164710090811246}
   - component: {fileID: 9178170930802000231}
   - component: {fileID: 4080382449089313690}
-  - component: {fileID: 9052574693951102034}
-  - component: {fileID: 923041417364311919}
   m_Layer: 5
   m_Name: FondOutils
   m_TagString: Untagged
@@ -431,42 +381,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolsOpening
   marker: {fileID: 0}
---- !u!223 &9052574693951102034
-Canvas:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5421844764921019258}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_RenderMode: 2
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
-  m_PixelPerfect: 0
-  m_ReceivesEvents: 1
-  m_OverrideSorting: 1
-  m_OverridePixelPerfect: 0
-  m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
-  m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 0
-  m_TargetDisplay: 0
---- !u!114 &923041417364311919
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5421844764921019258}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 550fce20da87bf4458c0fb267636b73e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OrdreOutils
-  fondOutils: {fileID: 1975411197230626985}
 --- !u!1 &5949444360548475494
 GameObject:
   m_ObjectHideFlags: 0
@@ -478,7 +392,6 @@ GameObject:
   - component: {fileID: 4651020091853390113}
   - component: {fileID: 8432974007803301818}
   - component: {fileID: 4237895818257461497}
-  - component: {fileID: 5808935561751045035}
   m_Layer: 5
   m_Name: Front_Book
   m_TagString: Untagged
@@ -543,29 +456,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!223 &5808935561751045035
-Canvas:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5949444360548475494}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_RenderMode: 2
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
-  m_PixelPerfect: 0
-  m_ReceivesEvents: 1
-  m_OverrideSorting: 1
-  m_OverridePixelPerfect: 0
-  m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
-  m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 1
-  m_TargetDisplay: 0
 --- !u!1 &6274658910737437643
 GameObject:
   m_ObjectHideFlags: 0
@@ -577,7 +467,6 @@ GameObject:
   - component: {fileID: 8486560112140124984}
   - component: {fileID: 2807787943874669468}
   - component: {fileID: 8092011924230558090}
-  - component: {fileID: 6464152156926218818}
   m_Layer: 5
   m_Name: Back_Book
   m_TagString: Untagged
@@ -642,29 +531,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!223 &6464152156926218818
-Canvas:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6274658910737437643}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_RenderMode: 2
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
-  m_PixelPerfect: 0
-  m_ReceivesEvents: 1
-  m_OverrideSorting: 1
-  m_OverridePixelPerfect: 0
-  m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
-  m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 0
-  m_TargetDisplay: 0
 --- !u!1 &8330123387960947492
 GameObject:
   m_ObjectHideFlags: 0
@@ -676,7 +542,6 @@ GameObject:
   - component: {fileID: 1824836355146392837}
   - component: {fileID: 458760367063697187}
   - component: {fileID: 754727052489906182}
-  - component: {fileID: 179132953718325771}
   m_Layer: 5
   m_Name: UI
   m_TagString: Untagged
@@ -741,26 +606,3 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!223 &179132953718325771
-Canvas:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8330123387960947492}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_RenderMode: 2
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
-  m_PixelPerfect: 0
-  m_ReceivesEvents: 1
-  m_OverrideSorting: 1
-  m_OverridePixelPerfect: 0
-  m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
-  m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 2
-  m_TargetDisplay: 0

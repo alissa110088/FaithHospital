@@ -11,7 +11,7 @@ public class OrdreOutils : MonoBehaviour
         fondOutils.SetAsLastSibling();
     }
 
-    // Fonction pour le remettre à sa place d'origine (entre Back_Book et Front_Book)
+    // Fonction pour le remettre ï¿½ sa place d'origine (entre Back_Book et Front_Book)
     public void RemettrePositionInitiale()
     {
         fondOutils.SetSiblingIndex(2);
