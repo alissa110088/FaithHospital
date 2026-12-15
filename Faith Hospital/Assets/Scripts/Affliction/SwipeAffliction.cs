@@ -27,7 +27,7 @@ public class SwipeAffliction : MonoBehaviour
     }
     private void Erase(State pState, Vector2 pVector, float pPourcentage)
     {
-        
+        Debug.Log("Erase");
         
         if (1 -pPourcentage > _canvasGroup.alpha)
             return;

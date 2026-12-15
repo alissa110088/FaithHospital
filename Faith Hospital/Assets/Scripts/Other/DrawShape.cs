@@ -40,6 +40,10 @@ public class DrawShape : MonoBehaviour
                 _state._drawShape = this;
                 break;
         }
+
+        if (_nextLayer == -1)
+            _state.enabled = false;
+        
         _state._errorMargin = errorMargin;
         _state._tool = _toolUsed;
         if(isAffliction)
