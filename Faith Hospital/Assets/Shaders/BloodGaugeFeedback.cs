@@ -354,6 +354,11 @@ public class BloodGaugeFeedback : MonoBehaviour
         appearRoutine = StartCoroutine(AppearRiseCoroutine());
     }
 
+    public float GetFillValue()
+    {
+        return realFill;
+    }
+
     public void PlayDamageFeedback()
     {
         flashTimer = flashDuration;
