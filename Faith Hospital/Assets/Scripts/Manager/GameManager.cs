@@ -88,6 +88,21 @@
             StartCoroutine(metaManager.ChangeDay(remainingSurgery, patientsBloodLevelList));
         }
 
+        public int GetMoneyWon()
+        {
+            return currentOperation.moneyWon;
+        }
+
+        public void HideTimer()
+        {
+            timer.gameObject.SetActive(false);
+        }
+        
+        public void AppearTimer()
+        {
+            timer.gameObject.SetActive(true);
+        }
+        
         public void LoadMenuePause()
         {
             SceneManager.LoadScene("PauseMenue", LoadSceneMode.Additive);
@@ -97,6 +112,7 @@
         {
             SceneManager.UnloadSceneAsync("PauseMenue");
         }
+        
 
         public IEnumerator LoadMainMenuScene()
         {

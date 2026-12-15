@@ -164,9 +164,9 @@ public class FailedInputFeedback
         }
     }
 
-    private int OnOperationEnded()
+    private float OnOperationEnded()
     {
         currentPatientBlood.BlockDownfall();
-        return energyLostFromStart;
+        return 1-currentPatientBlood.currentBloodLevel;
     }
 }
