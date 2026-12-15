@@ -169,7 +169,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 3
   _controlState: 0
-  inputSettings: {fileID: 11400000, guid: 0c77dbabb5afe6a4e95a3be7a81da396, type: 2}
+  inputSettings: {fileID: 11400000, guid: 5af89877294a0a54299918a31a40f76f, type: 2}
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
@@ -1327,7 +1327,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 3
   _controlState: 0
-  inputSettings: {fileID: 11400000, guid: 0c77dbabb5afe6a4e95a3be7a81da396, type: 2}
+  inputSettings: {fileID: 11400000, guid: 5af89877294a0a54299918a31a40f76f, type: 2}
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
@@ -2982,7 +2982,7 @@ Transform:
   m_GameObject: {fileID: 5497510862692913717}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -1.89764, y: 13.47998, z: -11.69}
+  m_LocalPosition: {x: -1.89764, y: 10.25, z: -10.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3437,7 +3437,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
   _toolUsed: 3
   _controlState: 0
-  inputSettings: {fileID: 11400000, guid: 0c77dbabb5afe6a4e95a3be7a81da396, type: 2}
+  inputSettings: {fileID: 11400000, guid: 5af89877294a0a54299918a31a40f76f, type: 2}
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
@@ -3450,13 +3450,13 @@ MonoBehaviour:
   - {fileID: 1168902125}
   - {fileID: 336220581}
   points:
-  - {x: -0.6894106, y: 4.3175507, z: 5.6383533}
-  - {x: -1.078046, y: 4.32229, z: 5.732006}
-  - {x: -0.823742, y: 4.3206854, z: 5.4014573}
-  - {x: -1.2612005, y: 4.326031, z: 5.5048933}
-  - {x: -1.0652844, y: 4.3258834, z: 5.054469}
-  - {x: -1.3771719, y: 4.328991, z: 5.254849}
-  - {x: -1.3207173, y: 4.3309536, z: 4.764256}
+  - {x: -0.65942264, y: 4.316918, z: 5.6791797}
+  - {x: -1.0633495, y: 4.321314, z: 5.871811}
+  - {x: -0.84672236, y: 4.321239, z: 5.357824}
+  - {x: -1.2929852, y: 4.3264337, z: 5.509961}
+  - {x: -1.1044236, y: 4.3264923, z: 5.0402327}
+  - {x: -1.3845025, y: 4.3288927, z: 5.290378}
+  - {x: -1.347855, y: 4.3310814, z: 4.8073936}
   isAffliction: 0
   _groupped: 0
   _nextLayer: 2
