@@ -498,6 +498,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuotaManager
   TextMoney: {fileID: 311218871}
+  animator: {fileID: 97617783}
 --- !u!95 &97617783
 Animator:
   serializedVersion: 7
@@ -14544,12 +14545,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5925426278052238960, guid: 6b6542dc529739e4d8d0b7e22087ac32, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 6905174057295786436, guid: 6b6542dc529739e4d8d0b7e22087ac32, type: 3}
       propertyPath: m_Name
       value: Pause
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedComponents:
+    - {fileID: 6243740589276613944, guid: 6b6542dc529739e4d8d0b7e22087ac32, type: 3}
+    - {fileID: 5925426278052238960, guid: 6b6542dc529739e4d8d0b7e22087ac32, type: 3}
+    - {fileID: 5792236924829778405, guid: 6b6542dc529739e4d8d0b7e22087ac32, type: 3}
+    - {fileID: 990920577233340947, guid: 6b6542dc529739e4d8d0b7e22087ac32, type: 3}
+    m_RemovedGameObjects:
+    - {fileID: 4398021641349126822, guid: 6b6542dc529739e4d8d0b7e22087ac32, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6905174057295786436, guid: 6b6542dc529739e4d8d0b7e22087ac32, type: 3}
