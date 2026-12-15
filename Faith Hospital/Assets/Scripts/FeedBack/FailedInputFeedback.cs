@@ -9,7 +9,7 @@ public class FailedInputFeedback
     : MonoBehaviour
 {
     [FormerlySerializedAs("_failedSlider")] [SerializeField]
-    private Slider failedSlider;
+    private BloodGaugeFeedback failedSlider;
 
     [SerializeField] private int numEventDuringGame;
     [SerializeField] private DrawShape[] afflictions;
@@ -29,12 +29,14 @@ public class FailedInputFeedback
     {
         PatientManager.Instance.OnOperationFinished += OnOperationEnded;
         Controller.OnInputValidate += OnAfflictionFinished;
+        
+        failedSlider.PlayAppearAnimation();
 
         if (afflictions.Length > 0)
         {
             for (int i = 0; i < numEventDuringGame; i++)
             {
-                float num = Random.Range(0, failedSlider.maxValue);
+                float num = Random.Range(0, 1);
                 afflictionStage.Add(num);
             }
         }
@@ -74,15 +76,15 @@ public class FailedInputFeedback
     {
         if (currentPatientBlood != null)
         {
-            failedSlider.value = currentPatientBlood.currentBloodLevel;
+            failedSlider.SetBloodNormalized(currentPatientBlood.currentBloodLevel);
 
             if (isInAfflictionStage)
                 return;
 
             for (int i = 0; i < afflictionStage.Count; i++)
             {
-                if (afflictionStage[i] >= failedSlider.value - 0.05f &&
-                    afflictionStage[i] <= failedSlider.value + 0.05f)
+                if (afflictionStage[i] >= failedSlider.GetFillValue() - 0.05f &&
+                    afflictionStage[i] <= failedSlider.GetFillValue() + 0.05f)
                 {
                     afflictionIndex = Random.Range(0, afflictions.Length);
 
@@ -146,6 +148,7 @@ public class FailedInputFeedback
         }
         
         cam.StartShake();
+        failedSlider.PlayDamageFeedback();
     }
 
     private void OnDead(PatientBloodLevel bloodLevel)
