@@ -1,5 +1,6 @@
 using UnityEngine;
-
+using System.Collections;
+using System.Collections.Generic;
 public class TouchInput : State
 {
     private const float RayLength = 100f;
@@ -17,10 +18,30 @@ public class TouchInput : State
     {
         base.OnEnable();
         unlockState += OnStart;
+        StartCoroutine(WaitBeforeShow());
+    }
+    
+    private IEnumerator WaitBeforeShow()
+    {
+        yield return new WaitForSeconds(0.4f);
+        if (!isActiveAndEnabled) yield break;
+        _guide = PatientManager.Instance.hammer;
+
+
+        List<Vector3> pointsTem = new List<Vector3>();
+        foreach (Vector3 point in _drawShape.pointsUI)
+        {
+            pointsTem.Add(new Vector3(point.x, point.z, 0));
+        }
+
+        _guide.SetWaypoints(pointsTem.ToArray());
     }
 
     private void OnDisable()
     {
+        StopAllCoroutines();
+        if (_guide != null)
+        _guide.HideGuide();
         unlockState -= OnStart;
         if (inputManager != null)
         {
@@ -63,7 +84,7 @@ public class TouchInput : State
             if (!_drawShape.isActiveAndEnabled)
                 return;
 
-            _points = _drawShape.points;
+            _points = _drawShape.pointsUI;
 
             if (countPoints == null || countPoints.Length < _points.Count)
                 countPoints = new int[_points.Count];
@@ -114,14 +135,27 @@ public class TouchInput : State
             !_drawShape.isActiveAndEnabled || _points.Count < 1)
             return;
 
-        Camera cam = Camera.main;
-        Ray ray = cam.ScreenPointToRay(pPosition);
+        // Camera cam = Camera.main;
+        // Ray ray = cam.ScreenPointToRay(pPosition);
         
-        Plane plane = new Plane(-cam.transform.forward, _points[0]);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            PatientManager.Instance.canvasOperation.transform as RectTransform,
+            pPosition,
+            null,
+            out Vector2 localPosition
+        );
 
-        plane.Raycast(ray, out float enter);
-
-        Vector3 worldPos3 = ray.GetPoint(enter);
+        Vector3 inputPosition = new Vector3(
+            localPosition.x,
+            0f,
+            localPosition.y
+        );
+        
+        // Plane plane = new Plane(-cam.transform.forward, _points[0]);
+        //
+        // plane.Raycast(ray, out float enter);
+        //
+        // Vector3 worldPos3 = ray.GetPoint(enter);
 
         _firtPos = true;
         
@@ -129,7 +163,7 @@ public class TouchInput : State
         
         for (int i = 0; i < _points.Count; i++)
         {
-            if (!CheckIfInRange(worldPos3, _points[i])) continue;
+            if (!CheckIfInRange(inputPosition, _points[i])) continue;
 
             if (flickerCor != null)
             {
@@ -158,6 +192,7 @@ public class TouchInput : State
 
         if (CheckOperationEnded())
         {
+            _guide.HideGuide();
             _patternValidated = true;
             return;
         }
@@ -171,10 +206,11 @@ public class TouchInput : State
             {
                 Controller.OnInputValidate.Invoke(true, this);
                 _patternValidated = true;
+                _guide.HideGuide();
                 return;
             }
         }
-        
+        _guide.HideGuide();
         Controller.OnInputValidate.Invoke(false, this);
     }
 

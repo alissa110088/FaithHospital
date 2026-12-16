@@ -22,6 +22,7 @@ public class DrawShape : MonoBehaviour
     public int _nextLayer;
     public bool isLast;
     
+    [HideInInspector] public List<Vector3> pointsUI = new List<Vector3>();
     
     private void OnEnable()
     {
@@ -48,6 +49,21 @@ public class DrawShape : MonoBehaviour
         _state._tool = _toolUsed;
         if(isAffliction)
             _nextLayer = -1;
+
+        foreach (Vector3 point in points)
+        {
+            Vector3 screenPosition = Camera.main.WorldToScreenPoint(point);
+
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                 PatientManager.Instance.canvasOperation.transform as RectTransform,
+                screenPosition,
+                null,
+                out Vector2 uiPosition
+            );
+            
+            pointsUI.Add(new Vector3(uiPosition.x, 0f, uiPosition.y));
+
+        }
     }
 
     private void Start()

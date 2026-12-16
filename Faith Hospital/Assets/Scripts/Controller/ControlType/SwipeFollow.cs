@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
@@ -21,14 +23,58 @@ public class SwipeFollow : State
         }
     }
 
+
     protected override void OnEnable()
     {
         base.OnEnable();
         unlockState += OnStart;
+
+        StartCoroutine(WaitBeforeShow());
+    }
+
+    private IEnumerator WaitBeforeShow()
+    {
+        yield return new WaitForSeconds(0.4f);
+        if (!isActiveAndEnabled) yield break;
+        if (_tool == ToolsEnum.scalpel)
+        {
+            for (int i = 0; i < PatientManager.Instance.scalpel.Length; i++)
+            {
+                if (!PatientManager.Instance.scalpel[i].isPlaying)
+                {
+                    _guide = PatientManager.Instance.scalpel[i];
+                    break;
+                }
+            }
+            
+            
+        }
+        else
+        {
+            for (int i = 0; i <  PatientManager.Instance.stitch.Length; i++)
+            {
+                if (!PatientManager.Instance.stitch[i].isPlaying)
+                {
+                    _guide = PatientManager.Instance.stitch[i];
+                    break;
+                }
+            }
+        }
+
+        List<Vector3> pointsTem = new List<Vector3>();
+        foreach (Vector3 point in _drawShape.pointsUI)
+        {
+            pointsTem.Add(new Vector3(point.x, point.z, 0));
+        }
+
+        _guide.SetWaypoints(pointsTem.ToArray());
     }
 
     private void OnDisable()
     {
+        StopAllCoroutines();
+        if (_guide != null)
+            _guide.HideGuide();
         unlockState -= OnStart;
         Controller.OnInputValidate -= DisableImage;
         _canStart = false;
@@ -46,6 +92,7 @@ public class SwipeFollow : State
     protected override void Start()
     {
         base.Start();
+        _range = 200f;
         Controller.OnInputValidate += DisableImage;
 
         _swipeSettings = _inputSettings as SwipeSettings;
@@ -54,7 +101,7 @@ public class SwipeFollow : State
     protected override void OnStart(InputManager pInputManager, ToolsEnum pTool)
     {
         base.OnStart(pInputManager, pTool);
-        
+
         if (_patternValidated)
         {
             DisableImage(false, this);
@@ -66,12 +113,12 @@ public class SwipeFollow : State
             {
                 return;
             }
-            
+
             if (inputManager != null)
             {
                 return;
             }
-            
+
             if (_drawShape._groupped)
             {
                 _countGrouped++;
@@ -84,7 +131,7 @@ public class SwipeFollow : State
 
             if (_drawShape.isActiveAndEnabled)
             {
-                _points = _drawShape.points;
+                _points = _drawShape.pointsUI;
                 CalculateTotalDistance();
             }
 
@@ -161,17 +208,31 @@ public class SwipeFollow : State
     {
         if (!_touching || float.IsInfinity(pPos.x) || float.IsInfinity(pPos.y) || _patternValidated)
             return;
-        
-        Ray ray = Camera.main.ScreenPointToRay(pPos);
-        Plane plane = new Plane(Vector3.up, _drawShape.transform.position);
-        if (!plane.Raycast(ray, out float enter))
-            return;
 
-        Vector3 worldPos3 = ray.GetPoint(enter);
+        // Ray ray = Camera.main.ScreenPointToRay(pPos);
+        // Plane plane = new Plane(Vector3.up, _drawShape.transform.position);
+        // if (!plane.Raycast(ray, out float enter))
+        //     return;
+        //
+        // Vector3 worldPos3 = ray.GetPoint(enter);
+
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            PatientManager.Instance.canvasOperation.transform as RectTransform,
+            pPos,
+            null,
+            out Vector2 localPosition
+        );
+
+        Vector3 inputPosition = new Vector3(
+            localPosition.x,
+            0f,
+            localPosition.y
+        );
 
         if (_points == null || _points[0] == null)
             return;
-        if (!_canStart && CheckIfInRange(worldPos3, _points[0]))
+        
+        if (!_canStart && CheckIfInRange(inputPosition, _points[0]))
         {
             if (flickerCor != null)
             {
@@ -181,25 +242,26 @@ public class SwipeFollow : State
 
             predictImage.gameObject.SetActive(false);
             _canStart = true;
-            _pos = _lastPos = worldPos3;
+            _pos = _lastPos = inputPosition;
             _currentErrorMargin = 0;
         }
 
-        
+
         else if (!_canStart)
         {
             return;
         }
 
-        if (Flat(worldPos3 - _pos).sqrMagnitude < 0.001f)
+        if (Flat(inputPosition - _pos).sqrMagnitude < 0.01f)
             return;
 
-        pos = worldPos3;
+        pos = inputPosition;
         Vector3 dir = Flat(_lastPos - pos).normalized;
         Vector3 dirPoints = Flat(_points[_points.IndexOf(_currentPoint) + 1] - _currentPoint).normalized;
 
         dir = new Vector3(Mathf.Abs(dir.x), 0f, Mathf.Abs(dir.z));
         dirPoints = new Vector3(Mathf.Abs(dirPoints.x), 0f, Mathf.Abs(dirPoints.z));
+
 
         float dot = Vector3.Dot(dir, dirPoints);
         bool sameDirection = dot > _swipeSettings.DirectionRange;
@@ -207,7 +269,7 @@ public class SwipeFollow : State
             DistancePointToSegment(Flat(_points[_points.IndexOf(_currentPoint) + 1]), Flat(_currentPoint), Flat(pos));
 
         //Checks if went to first point
-        if (sameDirection && (Flat(worldPos3) - Flat(_points[_points.IndexOf(_currentPoint) + 1])).magnitude <
+        if (sameDirection && (Flat(inputPosition) - Flat(_points[_points.IndexOf(_currentPoint) + 1])).magnitude <
             _swipeSettings.MaxDistanceFromPoint &&
             distancePointToSegment < _swipeSettings.howFarFromSegmentMax)
         {
@@ -216,6 +278,7 @@ public class SwipeFollow : State
                 if (CheckOperationEnded())
                 {
                     Debug.Log("finished");
+                    _guide.HideGuide();
                     Controller.OnInputValidate?.Invoke(true, this);
                     _patternValidated = true;
                     return;
@@ -226,6 +289,7 @@ public class SwipeFollow : State
                     _countGrouped--;
                     if (_countGrouped > 0)
                     {
+                        _guide.HideGuide();
                         Controller.OnInputValidate.Invoke(true, this);
                         _drawShape.OnFinishPlayParticle();
                         _drawShape.OnFinishStopParticle();
@@ -234,6 +298,7 @@ public class SwipeFollow : State
                     }
                 }
 
+                _guide.HideGuide();
                 _drawShape.OnFinishPlayParticle();
                 _drawShape.OnFinishStopParticle();
                 Controller.OnInputValidate.Invoke(false, this);
@@ -248,7 +313,7 @@ public class SwipeFollow : State
         }
         else if (sameDirection && distancePointToSegment < _swipeSettings.howFarFromSegmentMax)
         {
-            float progress = CalculateDistance(worldPos3, _currentDistance);
+            float progress = CalculateDistance(inputPosition, _currentDistance);
             Controller.OnInputStepFinished?.Invoke(this, Vector3.zero, progress);
             return;
         }
@@ -267,7 +332,7 @@ public class SwipeFollow : State
             _currentErrorMargin++;
         }
     }
-    
+
     public override void ResetState()
     {
         base.ResetState();

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -28,6 +29,14 @@ public class Organs : MonoBehaviour
         {
             _countGrouped++;
         }
+
+        StartCoroutine(Delay());
+    }
+
+    private IEnumerator Delay()
+    {
+        yield return new WaitForSeconds(0.4f);
+        Grab.organs[this] = gameObject.tag;
     }
 
     protected void OnInputFinished(bool pBool = false, State _state = null)
@@ -84,7 +93,7 @@ public class Organs : MonoBehaviour
 
     private void OnDestroy()
     {
-        
+        Grab.organs.Remove(this);
     }
     
     private void OnDisable()
