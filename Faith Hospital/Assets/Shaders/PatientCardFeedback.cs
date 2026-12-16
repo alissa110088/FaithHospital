@@ -20,7 +20,7 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
     [SerializeField] private Vector2 outlineScale = new Vector2(1.035f, 1.07f);
     [SerializeField] private float outlineBreathSpeed = 3.2f;
     [SerializeField] private float outlineBreathScale = 0.015f;
-    [Tooltip("Léger décalage en profondeur (+Z) derrière le visuel d'origine")]
+    [Tooltip("Décalage en profondeur (+Z) uniquement pour les cibles SpriteRenderer")]
     [SerializeField] private float outlineZOffset = 0.05f;
 
     [Header("2. Onde d'appel au clic (Echo)")]
@@ -39,8 +39,14 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
     [SerializeField] private float clickPunchDuration = 0.15f;
     [SerializeField] private float transitionSpeed = 12f;
 
+    [Header("4. Patient Impatient / Mécontent")]
+    [Range(0f, 1f)]
+    [SerializeField] private float impatienceLevel = 0f;
+    [SerializeField] private Color impatientOutlineColor = new Color(0.78f, 0.06f, 0.06f, 1f);
+    [SerializeField] private float impatientBreathSpeedMultiplier = 2.4f;
+    [SerializeField] private float impatientTiltTremor = 2.4f;
+
     private RectTransform cardRect;
-    private RectTransform uiOutlinesRoot;
     private Vector3 initialCardScale;
     private Quaternion initialCardRot;
 
@@ -53,6 +59,7 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
     private bool isHovered;
     private float punchScaleMultiplier = 1f;
     private float echoTimer;
+    private float breathPhase;
     private float breathValue;
     private float echoProgress = -1f;
     private Coroutine punchRoutine;
@@ -67,11 +74,9 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
         public RawImage sourceRawImage;
         public SpriteRenderer sourceSpriteRenderer;
 
-        // Pour cibles SpriteRenderer (rendu natif 2D sans conflit de tri Canvas)
         public SpriteRenderer baseSpriteRenderer;
         public SpriteRenderer echoSpriteRenderer;
 
-        // Pour cibles UI (Image / RawImage)
         public Graphic baseGraphic;
         public RectTransform baseRect;
         public Graphic echoGraphic;
@@ -127,12 +132,13 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
         SpriteRenderer sprRend = obj.GetComponent<SpriteRenderer>();
         if (sprRend != null)
         {
+            float safeZ = Mathf.Max(0.01f, Mathf.Abs(outlineZOffset));
             SilhouettePair sprPair = new SilhouettePair
             {
                 sourceTransform = obj.transform,
                 sourceSpriteRenderer = sprRend,
-                baseSpriteRenderer = CreateChildSpriteRenderer($"{obj.name}_Outline", obj.transform, baseOutlineMat),
-                echoSpriteRenderer = CreateChildSpriteRenderer($"{obj.name}_Echo", obj.transform, echoOutlineMat)
+                baseSpriteRenderer = CreateChildSpriteRenderer($"{obj.name}_Outline", obj.transform, baseOutlineMat, safeZ),
+                echoSpriteRenderer = CreateChildSpriteRenderer($"{obj.name}_Echo", obj.transform, echoOutlineMat, safeZ * 2f)
             };
 
             silhouettes.Add(sprPair);
@@ -144,8 +150,19 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
         if (img == null && rawImg == null)
             return false;
 
-        RectTransform uiRoot = GetOrCreateUiOutlinesRoot();
+        // L'UI standard renvoie -1 (soit 3000) : on force 2998 et 2999 pour passer strictement DERRIÈRE la fiche (3000)
+        Graphic srcGraphic = img != null ? (Graphic)img : rawImg;
+        int rawQueue = srcGraphic.materialForRendering != null ? srcGraphic.materialForRendering.renderQueue : -1;
+        int targetQueue = rawQueue > 0 ? rawQueue : 3000;
+
+        echoOutlineMat.renderQueue = targetQueue - 2; // 2998
+        baseOutlineMat.renderQueue = targetQueue - 1; // 2999
+
+        Transform uiParent = obj.transform.parent != null ? obj.transform.parent : transform;
         bool useRawImage = rawImg != null && img == null;
+
+        Graphic echoGfx = CreateUiGraphicBeforeTarget($"{obj.name}_Echo", uiParent, obj.transform, echoOutlineMat, useRawImage);
+        Graphic baseGfx = CreateUiGraphicBeforeTarget($"{obj.name}_Outline", uiParent, obj.transform, baseOutlineMat, useRawImage);
 
         SilhouettePair uiPair = new SilhouettePair
         {
@@ -153,22 +170,21 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
             sourceRect = obj.GetComponent<RectTransform>(),
             sourceImage = img,
             sourceRawImage = rawImg,
-            echoGraphic = CreateUiGraphic($"{obj.name}_Echo", uiRoot, echoOutlineMat, useRawImage),
-            baseGraphic = CreateUiGraphic($"{obj.name}_Outline", uiRoot, baseOutlineMat, useRawImage)
+            echoGraphic = echoGfx,
+            echoRect = echoGfx.rectTransform,
+            baseGraphic = baseGfx,
+            baseRect = baseGfx.rectTransform
         };
-
-        uiPair.echoRect = uiPair.echoGraphic.rectTransform;
-        uiPair.baseRect = uiPair.baseGraphic.rectTransform;
 
         silhouettes.Add(uiPair);
         return true;
     }
 
-    private SpriteRenderer CreateChildSpriteRenderer(string objName, Transform parent, Material mat)
+    private SpriteRenderer CreateChildSpriteRenderer(string objName, Transform parent, Material mat, float zOffset)
     {
         GameObject obj = new GameObject(objName, typeof(SpriteRenderer));
         obj.transform.SetParent(parent, false);
-        obj.transform.localPosition = new Vector3(0f, 0f, outlineZOffset);
+        obj.transform.localPosition = new Vector3(0f, 0f, zOffset);
         obj.transform.localRotation = Quaternion.identity;
         obj.transform.localScale = Vector3.one;
 
@@ -178,35 +194,20 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
         return sr;
     }
 
-    private RectTransform GetOrCreateUiOutlinesRoot()
-    {
-        if (uiOutlinesRoot != null) return uiOutlinesRoot;
-
-        GameObject outlinesRoot = new GameObject("Outlines_Auto", typeof(RectTransform));
-        uiOutlinesRoot = outlinesRoot.GetComponent<RectTransform>();
-        uiOutlinesRoot.SetParent(transform, false);
-        uiOutlinesRoot.SetSiblingIndex(0);
-        uiOutlinesRoot.anchorMin = Vector2.zero;
-        uiOutlinesRoot.anchorMax = Vector2.one;
-        uiOutlinesRoot.offsetMin = Vector2.zero;
-        uiOutlinesRoot.offsetMax = Vector2.zero;
-        uiOutlinesRoot.localPosition = new Vector3(0f, 0f, outlineZOffset);
-
-        spawnedObjects.Add(outlinesRoot);
-        return uiOutlinesRoot;
-    }
-
-    private Graphic CreateUiGraphic(string objName, Transform parent, Material mat, bool useRawImage)
+    private Graphic CreateUiGraphicBeforeTarget(string objName, Transform parent, Transform target, Material mat, bool useRawImage)
     {
         GameObject obj = useRawImage
             ? new GameObject(objName, typeof(RectTransform), typeof(RawImage))
             : new GameObject(objName, typeof(RectTransform), typeof(Image));
 
         obj.transform.SetParent(parent, false);
+        if (target != null && target.parent == parent)
+            obj.transform.SetSiblingIndex(target.GetSiblingIndex());
 
         Graphic graphic = obj.GetComponent<Graphic>();
         graphic.material = mat;
         graphic.raycastTarget = false;
+        spawnedObjects.Add(obj);
         return graphic;
     }
 
@@ -219,13 +220,23 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
 
     private void Update()
     {
+        float stress = Mathf.Clamp01(impatienceLevel);
+
         if (animateCardTransform)
         {
             float t = Time.unscaledDeltaTime * transitionSpeed;
-            Vector3 targetScale = initialCardScale * (isHovered ? hoverScale : 1f) * punchScaleMultiplier;
-            Quaternion targetRot = isHovered
-                ? initialCardRot * Quaternion.Euler(0f, 0f, hoverTiltAngle)
-                : initialCardRot;
+            float stressPulse = stress > 0.01f
+                ? 1f + Mathf.Sin(Time.unscaledTime * 14f) * (0.018f * stress)
+                : 1f;
+
+            Vector3 targetScale = initialCardScale * (isHovered ? hoverScale : 1f) * punchScaleMultiplier * stressPulse;
+
+            float tremorAngle = stress > 0.01f
+                ? (Mathf.PerlinNoise(Time.unscaledTime * 28f, 3.1f) * 2f - 1f) * impatientTiltTremor * stress
+                : 0f;
+
+            float baseAngle = (isHovered ? hoverTiltAngle : 0f) + tremorAngle;
+            Quaternion targetRot = initialCardRot * Quaternion.Euler(0f, 0f, baseAngle);
 
             Transform targetTr = cardRect != null ? (Transform)cardRect : transform;
             targetTr.localScale = Vector3.Lerp(targetTr.localScale, targetScale, t);
@@ -234,10 +245,14 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
 
         if (silhouettes.Count == 0) return;
 
-        breathValue = (Mathf.Sin(Time.unscaledTime * outlineBreathSpeed) + 1f) * 0.5f;
+        float currentBreathSpeed = outlineBreathSpeed * Mathf.Lerp(1f, impatientBreathSpeedMultiplier, stress);
+        breathPhase += Time.unscaledDeltaTime * currentBreathSpeed;
+        breathValue = (Mathf.Sin(breathPhase) + 1f) * 0.5f;
+
+        Color activeColorA = Color.Lerp(outlineColorA, impatientOutlineColor, stress);
         Color baseCol = isHovered
             ? hoverOutlineColor
-            : Color.Lerp(outlineColorA, outlineColorB, breathValue);
+            : Color.Lerp(activeColorA, outlineColorB, breathValue);
 
         if (baseOutlineMat != null)
             baseOutlineMat.SetColor(OutlineColorID, ApplyHdr(baseCol, hdrGlowMultiplier));
@@ -245,8 +260,9 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
         echoProgress = -1f;
         if (highlightActive && enableEchoWave && !isHovered)
         {
+            float currentEchoInterval = echoInterval * Mathf.Lerp(1f, 0.65f, stress);
             echoTimer += Time.unscaledDeltaTime;
-            if (echoTimer >= echoInterval) echoTimer -= echoInterval;
+            if (echoTimer >= currentEchoInterval) echoTimer -= currentEchoInterval;
 
             if (echoTimer <= echoDuration)
                 echoProgress = echoTimer / Mathf.Max(0.01f, echoDuration);
@@ -254,9 +270,9 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
 
         if (echoOutlineMat != null)
         {
-            Color eCol = echoColor;
-            eCol.a = echoProgress >= 0f ? echoColor.a * (1f - echoProgress) : 0f;
-            echoOutlineMat.SetColor(OutlineColorID, ApplyHdr(eCol, hdrGlowMultiplier));
+            Color activeEchoCol = Color.Lerp(echoColor, impatientOutlineColor, stress);
+            activeEchoCol.a = echoProgress >= 0f ? activeEchoCol.a * (1f - echoProgress) : 0f;
+            echoOutlineMat.SetColor(OutlineColorID, ApplyHdr(activeEchoCol, hdrGlowMultiplier));
         }
     }
 
@@ -268,20 +284,21 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
         float easedEcho = echoProgress >= 0f ? 1f - Mathf.Pow(1f - echoProgress, 2f) : 0f;
         Vector2 currentEchoScale = outlineScale + Vector2.one * (easedEcho * echoExpandAmount);
 
-        bool showBase = highlightActive || isHovered;
+        bool showBase = highlightActive || isHovered || impatienceLevel > 0.01f;
         bool showEcho = highlightActive && enableEchoWave && !isHovered && echoProgress >= 0f;
+        float safeZ = Mathf.Max(0.01f, Mathf.Abs(outlineZOffset));
 
         foreach (SilhouettePair pair in silhouettes)
         {
             if (pair.sourceSpriteRenderer != null)
             {
-                SyncSpriteSilhouette(pair.sourceSpriteRenderer, pair.baseSpriteRenderer, currentBaseScale, -1, outlineZOffset, showBase);
-                SyncSpriteSilhouette(pair.sourceSpriteRenderer, pair.echoSpriteRenderer, currentEchoScale, -2, outlineZOffset * 2f, showEcho);
+                SyncSpriteSilhouette(pair.sourceSpriteRenderer, pair.baseSpriteRenderer, currentBaseScale, -1, safeZ, showBase);
+                SyncSpriteSilhouette(pair.sourceSpriteRenderer, pair.echoSpriteRenderer, currentEchoScale, -2, safeZ * 2f, showEcho);
             }
             else
             {
-                SyncUiSilhouette(pair, pair.baseGraphic, pair.baseRect, currentBaseScale, 0f, showBase);
-                SyncUiSilhouette(pair, pair.echoGraphic, pair.echoRect, currentEchoScale, outlineZOffset, showEcho);
+                SyncUiSilhouette(pair, pair.baseGraphic, pair.baseRect, currentBaseScale, showBase);
+                SyncUiSilhouette(pair, pair.echoGraphic, pair.echoRect, currentEchoScale, showEcho);
             }
         }
     }
@@ -316,7 +333,6 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
         Graphic dstGraphic,
         RectTransform dstRect,
         Vector2 extraScale,
-        float extraZ,
         bool visible)
     {
         if (pair.sourceImage != null)
@@ -328,7 +344,7 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
             dstImg.sprite = pair.sourceImage.sprite;
             dstImg.preserveAspect = pair.sourceImage.preserveAspect;
             dstImg.type = pair.sourceImage.type;
-            CopyRectTransform(pair.sourceRect, dstRect, extraScale, extraZ);
+            CopyRectTransform(pair.sourceRect, dstRect, extraScale);
         }
         else if (pair.sourceRawImage != null)
         {
@@ -338,17 +354,17 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
 
             dstRaw.texture = pair.sourceRawImage.texture;
             dstRaw.uvRect = pair.sourceRawImage.uvRect;
-            CopyRectTransform(pair.sourceRect, dstRect, extraScale, extraZ);
+            CopyRectTransform(pair.sourceRect, dstRect, extraScale);
         }
     }
 
-    private static void CopyRectTransform(RectTransform src, RectTransform dst, Vector2 extraScale, float extraZ)
+    private static void CopyRectTransform(RectTransform src, RectTransform dst, Vector2 extraScale)
     {
         dst.anchorMin = src.anchorMin;
         dst.anchorMax = src.anchorMax;
         dst.pivot = src.pivot;
         dst.sizeDelta = src.sizeDelta;
-        dst.anchoredPosition3D = src.anchoredPosition3D + new Vector3(0f, 0f, extraZ);
+        dst.anchoredPosition3D = src.anchoredPosition3D;
         dst.localRotation = src.localRotation;
         dst.localScale = new Vector3(src.localScale.x * extraScale.x, src.localScale.y * extraScale.y, src.localScale.z);
     }
@@ -361,6 +377,7 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
     public void OnPointerEnter(PointerEventData eventData) => isHovered = true;
     public void OnPointerExit(PointerEventData eventData) => isHovered = false;
     public void SetHighlightActive(bool active) => highlightActive = active;
+    public void SetImpatience(float normalized01) => impatienceLevel = Mathf.Clamp01(normalized01);
 
     public void PlayClickPunch()
     {
@@ -410,4 +427,10 @@ public class PatientCardFeedback : MonoBehaviour, IPointerEnterHandler, IPointer
 
     [ContextMenu("Test : Simuler un clic")]
     private void TestClick() => PlayClickPunch();
+
+    [ContextMenu("Test : Patient impatient (100%)")]
+    private void TestImpatientMax() => SetImpatience(1f);
+
+    [ContextMenu("Test : Patient calme (0%)")]
+    private void TestImpatientReset() => SetImpatience(0f);
 }
