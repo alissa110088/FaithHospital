@@ -795,6 +795,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 560102070}
   points:
@@ -1511,6 +1512,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 1271803875}
   - {fileID: 1097430806}
@@ -2140,6 +2142,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 340622509}
   - {fileID: 2096385857}
@@ -3654,12 +3657,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c09c0c6f448b01e4da2e7cbe2896a6a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrawShape
-  _toolUsed: 4
+  _toolUsed: 2
   _controlState: 1
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 8374411084673117015}
   points:
@@ -3789,6 +3793,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack: []
   points:
   - {x: 2.970136, y: 3.6713796, z: 4.678915}
@@ -4034,6 +4039,7 @@ MonoBehaviour:
   _organCollector: {fileID: 33473354369882938}
   _layerCount: 15
   endScreen: {fileID: 0}
+  playerAnimator: {fileID: 0}
   choicePatient: {fileID: 0}
 --- !u!114 &6756702910139173761
 MonoBehaviour:
@@ -4053,6 +4059,7 @@ MonoBehaviour:
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
+  errorMargin: 25
   visualFeedBack:
   - {fileID: 1896137035147972064}
   - {fileID: 7855685777892144647}
@@ -4158,6 +4165,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Grab
   _tool: 5
   _drawShape: {fileID: 0}
+  _canStart: 0
+  _errorMargin: 25
+  _points: []
+  toolImage: {fileID: 0}
   _organCollector: {fileID: 33473354369882938}
 --- !u!114 &7332325484815506094
 MonoBehaviour:
