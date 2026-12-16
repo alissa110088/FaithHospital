@@ -5,63 +5,71 @@ using UnityEngine.UI;
 [RequireComponent(typeof(RectTransform))]
 public class SurgicalGestureGuide : MonoBehaviour
 {
-    [Header("Modules actifs (Cocher / Décocher selon le geste)")]
-    [SerializeField] private bool enableGhostTool = true;
+    [Header("Modules actifs (Cocher / Décocher selon le geste)")] [SerializeField]
+    private bool enableGhostTool = true;
+
     [SerializeField] private bool enableDashedLine = true;
     [SerializeField] private bool enableApproachRing = true;
     [SerializeField] private bool enableEndTarget = true;
 
-    [Header("1. Trajet dans le Canvas (2 points A -> B, ou plusieurs pour une courbe)")]
-    [SerializeField] private RectTransform[] waypoints;
+    [Header("1. Trajet dans le Canvas (2 points A -> B, ou plusieurs pour une courbe)")] [SerializeField]
+    private Vector3[] waypoints;
+
     [SerializeField] private bool playOnEnable = true;
     [SerializeField] private float cycleDuration = 1.6f;
     [SerializeField] private float pauseBetweenLoops = 0.35f;
 
-    [Header("2. RawImage Fantôme (Outil / Main / Flèche de A vers B)")]
-    [SerializeField] private RawImage ghostRawImage;
+    [Header("2. RawImage Fantôme (Outil / Main / Flèche de A vers B)")] [SerializeField]
+    private RawImage ghostRawImage;
+
     [SerializeField] private Color ghostColor = new Color(1.00f, 0.95f, 0.84f, 0.85f); // Parchemin #FFF2D6
-    [Range(0f, 1f)]
-    [SerializeField] private float ghostOpacity = 1f;
+    [Range(0f, 1f)] [SerializeField] private float ghostOpacity = 1f;
     [SerializeField] private bool alignToPath = false;
     [SerializeField] private float rotationOffset = 0f;
     [SerializeField] private float grabPinchScale = 0.82f; // Effet "je clique/attrape" en A
     [SerializeField] private float travelLiftScale = 1.08f; // Légère élévation pendant le glissement
 
-    [Header("3. Chemin en pointillés (RawImage ou Texture directe)")]
-    [SerializeField] private RawImage pathLineTemplate;
+    [Header("3. Chemin en pointillés (RawImage ou Texture directe)")] [SerializeField]
+    private RawImage pathLineTemplate;
+
     [Tooltip("Optionnel : glisser directement la texture de pointillés si Path Line Template est vide")]
-    [SerializeField] private Texture dashedLineTexture;
+    [SerializeField]
+    private Texture dashedLineTexture;
+
     [SerializeField] private Color dashedLineColor = Color.white;
-    [Range(0f, 1f)]
-    [SerializeField] private float dashedLineOpacity = 1f;
+    [Range(0f, 1f)] [SerializeField] private float dashedLineOpacity = 1f;
     [SerializeField] private float lineThickness = 18f;
-    [Tooltip("Largeur en unités UI d'une répétition de motif pointillé")]
-    [SerializeField] private float dashTileLength = 40f;
+
+    [Tooltip("Largeur en unités UI d'une répétition de motif pointillé")] [SerializeField]
+    private float dashTileLength = 40f;
+
     [SerializeField] private bool scrollDashedTexture = true;
     [SerializeField] private float dashScrollSpeed = -1.8f;
-    [Tooltip("Dessine le trait progressivement en même temps que le curseur avance")]
-    [SerializeField] private bool progressiveLineDraw = true;
-    [Range(2, 24)]
-    [SerializeField] private int curveSubdivisions = 12;
 
-    [Header("4. Cercles Osu! (RawImage Départ A & Cible B)")]
-    [SerializeField] private RawImage startApproachRing; // Anneau qui rétrécit sur A
+    [Tooltip("Dessine le trait progressivement en même temps que le curseur avance")] [SerializeField]
+    private bool progressiveLineDraw = true;
+
+    [Range(2, 24)] [SerializeField] private int curveSubdivisions = 12;
+
+    [Header("4. Cercles Osu! (RawImage Départ A & Cible B)")] [SerializeField]
+    private RawImage startApproachRing; // Anneau qui rétrécit sur A
+
     [SerializeField] private Color approachRingColor = new Color(1.00f, 0.95f, 0.84f, 1.00f);
-    [Range(0f, 1f)]
-    [SerializeField] private float approachRingOpacity = 1f;
+    [Range(0f, 1f)] [SerializeField] private float approachRingOpacity = 1f;
     [SerializeField] private float approachStartScale = 2.2f;
     [SerializeField] private float approachEndScale = 0.85f;
-    [SerializeField] private RawImage endTargetMarker;   // Cible qui pulse en B
+    [SerializeField] private RawImage endTargetMarker; // Cible qui pulse en B
     [SerializeField] private Color endTargetColor = new Color(1.00f, 0.95f, 0.84f, 1.00f);
-    [Range(0f, 1f)]
-    [SerializeField] private float endTargetOpacity = 1f;
+    [Range(0f, 1f)] [SerializeField] private float endTargetOpacity = 1f;
     [SerializeField] private float targetPulseScale = 1.25f;
 
-    [Header("5. Apparition, Fondu & Opacité globale")]
-    [Range(0f, 1f)]
-    [SerializeField] private float masterOpacity = 1f;
+    [Header("5. Apparition, Fondu & Opacité globale")] [Range(0f, 1f)] [SerializeField]
+    private float masterOpacity = 1f;
+
     [Tooltip("Délai en secondes avant d'afficher l'aide (0 = immédiat, ex: 3 = aide après hésitation)")]
-    [SerializeField] private float delayBeforeShow = 0f;
+    [SerializeField]
+    private float delayBeforeShow = 0f;
+
     [SerializeField] private float fadeDuration = 0.22f;
 
     private RectTransform guideRootRect;
@@ -80,7 +88,9 @@ public class SurgicalGestureGuide : MonoBehaviour
     private float delayTimer;
     private float currentAlpha;
     private float targetAlpha;
-    private bool isPlaying;
+    public bool isPlaying;
+
+    private RectTransform canvasRect;
 
     private static readonly int ColorPropID = Shader.PropertyToID("_Color");
     private static readonly int BaseColorPropID = Shader.PropertyToID("_BaseColor");
@@ -88,11 +98,14 @@ public class SurgicalGestureGuide : MonoBehaviour
     private void Awake()
     {
         guideRootRect = GetComponent<RectTransform>();
+        canvasRect = GetComponentInParent<Canvas>().rootCanvas.transform as RectTransform;
+
         EnsureCanvasGroup();
         CaptureInitialScales();
         DisableRaycasts();
         InitPathSegments();
         ApplyInitialColors();
+        HideBeginning();
     }
 
     private void EnsureCanvasGroup()
@@ -204,7 +217,9 @@ public class SurgicalGestureGuide : MonoBehaviour
     private void Update()
     {
         if (!isPlaying || waypoints == null || waypoints.Length < 2)
+        {
             return;
+        }
 
         // 1. Gestion du délai avant apparition (si delayBeforeShow > 0)
         if (targetAlpha > 0f && delayTimer > 0f)
@@ -215,6 +230,7 @@ public class SurgicalGestureGuide : MonoBehaviour
                 if (canvasGroup != null) canvasGroup.alpha = 0f;
                 return;
             }
+
             loopTimer = 0f;
             SetElementsVisible(true);
         }
@@ -272,12 +288,10 @@ public class SurgicalGestureGuide : MonoBehaviour
         List<Vector3> validPts = new List<Vector3>();
         for (int i = 0; i < waypoints.Length; i++)
         {
-            if (waypoints[i] != null)
-            {
-                Vector3 lp = guideRootRect.InverseTransformPoint(waypoints[i].position);
-                lp.z = 0f;
-                validPts.Add(lp);
-            }
+            Vector3 world = canvasRect.TransformPoint(waypoints[i]);
+            Vector3 lp = guideRootRect.InverseTransformPoint(world);
+            lp.z = 0f;
+            validPts.Add(lp);
         }
 
         if (validPts.Count < 2) return;
@@ -333,8 +347,10 @@ public class SurgicalGestureGuide : MonoBehaviour
         float scaleMult = Mathf.Lerp(approachStartScale, approachEndScale, 1f - Mathf.Pow(1f - ringT, 2f));
         ringRect.localScale = initialRingScale * scaleMult;
 
-        float fadeAlpha = inPause ? 0f : (ringT < 0.85f ? Mathf.Clamp01(ringT * 3f) : Mathf.InverseLerp(1f, 0.85f, ringT));
-        float externalAlpha = startApproachRing.transform.IsChildOf(guideRootRect) ? 1f : (currentAlpha * masterOpacity);
+        float fadeAlpha =
+            inPause ? 0f : (ringT < 0.85f ? Mathf.Clamp01(ringT * 3f) : Mathf.InverseLerp(1f, 0.85f, ringT));
+        float externalAlpha =
+            startApproachRing.transform.IsChildOf(guideRootRect) ? 1f : (currentAlpha * masterOpacity);
         Color c = approachRingColor;
         c.a = approachRingColor.a * approachRingOpacity * fadeAlpha * externalAlpha;
         startApproachRing.color = c;
@@ -387,6 +403,7 @@ public class SurgicalGestureGuide : MonoBehaviour
             float releaseT = (actionT - 0.85f) / 0.15f;
             scaleMult = Mathf.Lerp(grabPinchScale, 1.05f, releaseT);
         }
+
         ghostRect.localScale = initialGhostScale * scaleMult;
 
         float fadeIn = Mathf.Clamp01(actionT / 0.12f);
@@ -405,6 +422,7 @@ public class SurgicalGestureGuide : MonoBehaviour
             {
                 if (lineSegments[i] != null) lineSegments[i].enabled = false;
             }
+
             return;
         }
 
@@ -418,6 +436,7 @@ public class SurgicalGestureGuide : MonoBehaviour
             {
                 if (lineSegments[i] != null) lineSegments[i].enabled = false;
             }
+
             return;
         }
 
@@ -504,7 +523,8 @@ public class SurgicalGestureGuide : MonoBehaviour
             }
             else
             {
-                GameObject segObj = new GameObject($"PathLine_Seg_{lineSegments.Count}", typeof(RectTransform), typeof(RawImage));
+                GameObject segObj = new GameObject($"PathLine_Seg_{lineSegments.Count}", typeof(RectTransform),
+                    typeof(RawImage));
                 segObj.transform.SetParent(guideRootRect, false);
                 segObj.transform.SetSiblingIndex(0);
                 clone = segObj.GetComponent<RawImage>();
@@ -556,6 +576,7 @@ public class SurgicalGestureGuide : MonoBehaviour
             tangent = (localPoints[1] - localPoints[0]).normalized;
             return localPoints[0];
         }
+
         if (t01 >= 1f)
         {
             tangent = (localPoints[lastIdx] - localPoints[lastIdx - 1]).normalized;
@@ -580,6 +601,7 @@ public class SurgicalGestureGuide : MonoBehaviour
                 tangent = (localPoints[i + 1] - localPoints[i]).normalized;
                 return Vector3.Lerp(localPoints[i], localPoints[i + 1], localT);
             }
+
             accumulated += segLen;
         }
 
@@ -611,6 +633,16 @@ public class SurgicalGestureGuide : MonoBehaviour
                 canvasGroup.alpha = masterOpacity;
             }
         }
+    }
+
+    private void HideBeginning()
+    {
+        targetAlpha = 0f;
+        delayTimer = 0f;
+        isPlaying = false;
+        currentAlpha = 0f;
+        if (canvasGroup != null) canvasGroup.alpha = 0f;
+        SetElementsVisible(false);
     }
 
     public void HideGuide()
@@ -652,13 +684,13 @@ public class SurgicalGestureGuide : MonoBehaviour
         enableEndTarget = endTarget;
     }
 
-    public void SetWaypoints(RectTransform pointA, RectTransform pointB)
+    public void SetWaypoints(Vector3 pointA, Vector3 pointB)
     {
         waypoints = new[] { pointA, pointB };
         ShowGuide();
     }
 
-    public void SetWaypoints(RectTransform[] newWaypoints)
+    public void SetWaypoints(Vector3[] newWaypoints)
     {
         waypoints = newWaypoints;
         ShowGuide();
@@ -704,9 +736,9 @@ public class SurgicalGestureGuide : MonoBehaviour
         for (int i = 0; i < waypoints.Length; i++)
         {
             if (waypoints[i] == null) continue;
-            Gizmos.DrawWireSphere(waypoints[i].position, 0.03f);
+            Gizmos.DrawWireSphere(waypoints[i], 0.03f);
             if (i < waypoints.Length - 1 && waypoints[i + 1] != null)
-                Gizmos.DrawLine(waypoints[i].position, waypoints[i + 1].position);
+                Gizmos.DrawLine(waypoints[i], waypoints[i + 1]);
         }
     }
 }

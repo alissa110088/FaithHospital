@@ -19,6 +19,12 @@ public class PatientManager : MonoBehaviour
     [SerializeField] private int _layerCount = 7;
     [SerializeField] private EndScreen endScreen;
 
+    public SurgicalGestureGuide[] hand;
+    public SurgicalGestureGuide hammer;
+    public SurgicalGestureGuide[] scalpel;
+    public SurgicalGestureGuide[] stitch;
+    public SurgicalGestureGuide chiffon;
+
     [HideInInspector] public Animator playerAnimator;
     public ChoicePatient choicePatient;
 
@@ -29,6 +35,7 @@ public class PatientManager : MonoBehaviour
     private Dictionary<ToolsEnum, Tool> tools = new Dictionary<ToolsEnum, Tool>();
     private ToolsEnum toolInUsed;
     private float timer;
+    public Canvas canvasOperation;
 
     public Func<float> OnOperationFinished;
 
@@ -141,6 +148,7 @@ public class PatientManager : MonoBehaviour
             if (_layers[i].Count == 0 && i == _currentLayer - 1)
             {
                 toolInUsed = ToolsEnum.touch;
+                Grab.AppearVisual("Layer"+_currentLayer);
             }
             else
             {
@@ -158,7 +166,6 @@ public class PatientManager : MonoBehaviour
                         lObject.toolImage = tools[lObject._tool].normalSprite;
                         lObject.enabled = true;
                         toolInUsed = lObject._tool;
-                        lObject.ShowPredict();
                     }
                 }
             }

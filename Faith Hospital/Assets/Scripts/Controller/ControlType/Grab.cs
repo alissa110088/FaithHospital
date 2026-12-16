@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Grab : State
@@ -9,11 +11,47 @@ public class Grab : State
     private GameObject _grabbed;
     private Rigidbody _rb;
     private Vector3 _targetPos;
-    
+    private static SurgicalGestureGuide currentGuide;
+    public static Dictionary<Organs, string> organs = new Dictionary<Organs, string>();
+
     private void OnEnable()
     {
         unlockState += OnStart;
     }
+
+    public static void AppearVisual(string currentLayer)
+    {
+        foreach (KeyValuePair<Organs, string> kvp in organs)
+        {
+            if (kvp.Value == currentLayer)
+            {
+                Vector3 screenPosition = Camera.main.WorldToScreenPoint(kvp.Key.transform.position);
+
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                    PatientManager.Instance.canvasOperation.transform as RectTransform,
+                    screenPosition,
+                    null,
+                    out Vector2 uiPosition
+                );
+
+                Vector3[] points = new Vector3[2];
+                points[0] = uiPosition;
+                points[1] = uiPosition;
+
+
+                for (int i = 0; i < PatientManager.Instance.hand.Length; i++)
+                {
+                    if (!PatientManager.Instance.hand[i].isPlaying)
+                    {
+                        currentGuide = PatientManager.Instance.hand[i];
+                        PatientManager.Instance.hand[i].SetWaypoints(points);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
 
     private void OnDisable()
     {
@@ -86,17 +124,18 @@ public class Grab : State
     {
         if (!_touchStarted || float.IsInfinity(pPosition.x) || float.IsInfinity(pPosition.y))
             return;
-        
+
         if (!_firtPos)
         {
             Ray ray = Camera.main.ScreenPointToRay(pPosition);
-            Debug.DrawRay(ray.origin, ray.direction * 10f,Color.red, 2f);
+            Debug.DrawRay(ray.origin, ray.direction * 10f, Color.red, 2f);
             if (Physics.Raycast(ray, out RaycastHit hit))
             {
                 GameObject clicked = hit.collider.gameObject;
-                
+
                 //hardcoder c moche
-                if (clicked.layer != LayerMask.NameToLayer("Attrapable") || clicked.tag != "Layer" + PatientManager.Instance._currentLayer)
+                if (clicked.layer != LayerMask.NameToLayer("Attrapable") ||
+                    clicked.tag != "Layer" + PatientManager.Instance._currentLayer)
                     return;
 
                 if (_organCollector.isNew)
@@ -107,9 +146,12 @@ public class Grab : State
                 {
                     _organCollector.Appear();
                 }
-                
-                
+
+
                 OrganMagnet.ReleaseOrgan.Invoke(clicked);
+
+                if (currentGuide != null)
+                    currentGuide.HideGuide();
                 _grabbed = clicked;
                 _rb = _grabbed.GetComponent<Rigidbody>();
                 _rb.isKinematic = false;
@@ -130,7 +172,7 @@ public class Grab : State
         Vector3 worldPos3 = planeRay.GetPoint(enter);
 
 
-        _targetPos = new Vector3(worldPos3.x,5f , worldPos3.z);
+        _targetPos = new Vector3(worldPos3.x, 5f, worldPos3.z);
         _rb.MovePosition(Vector3.Lerp(_grabbed.transform.position, _targetPos,
             Time.deltaTime * 5));
     }

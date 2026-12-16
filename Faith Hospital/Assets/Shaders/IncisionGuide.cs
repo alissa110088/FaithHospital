@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEditor;
 using UnityEngine;
 
 [RequireComponent(typeof(LineRenderer))]
@@ -15,10 +16,12 @@ public class IncisionGuide : MonoBehaviour
     [SerializeField] private Color activeColor = new Color(0.85f, 0.12f, 0.12f, 1f);
     [SerializeField] private float normalScrollSpeed = -1.5f;
     [SerializeField] private float activeScrollSpeed = -3.5f;
-    [SerializeField] private float dashDensityPerMeter = 12f;
+    [SerializeField] private float dashDensityPerMeter = 15f;
+    [SerializeField] private Material _material;
 
+    
     [Header("Animation Apparition / Disparition")]
-    [SerializeField] private float revealDuration = 0.45f;
+    public float revealDuration = 2f;
     [SerializeField] private AnimationCurve revealCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
     private LineRenderer lineRenderer;
@@ -29,13 +32,14 @@ public class IncisionGuide : MonoBehaviour
     private static readonly int DashCountID = Shader.PropertyToID("_DashCount");
     private static readonly int ScrollSpeedID = Shader.PropertyToID("_ScrollSpeed");
     private static readonly int RevealProgressID = Shader.PropertyToID("_RevealProgress");
-
+    
     private void Awake()
     {
         lineRenderer = GetComponent<LineRenderer>();
         lineRenderer.useWorldSpace = true;
         lineRenderer.textureMode = LineTextureMode.Stretch;
-
+        lineRenderer.material = AssetDatabase.LoadAssetAtPath<Material>("Assets/Shaders/M_Incision_DottedLine.mat");
+        
         runtimeMat = lineRenderer.material;
         SetHighlighted(false);
     }
@@ -75,7 +79,7 @@ public class IncisionGuide : MonoBehaviour
     /// </summary>
     public void ShowPath(Vector3[] worldPoints)
     {
-        if (worldPoints == null || worldPoints.Length < 2) return;
+        if (worldPoints == null || worldPoints.Length <= 2) return;
 
         lineRenderer.positionCount = worldPoints.Length;
         lineRenderer.SetPositions(worldPoints);

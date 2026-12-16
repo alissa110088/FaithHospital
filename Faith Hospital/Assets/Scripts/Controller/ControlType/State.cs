@@ -34,6 +34,7 @@ public abstract class State : MonoBehaviour
     public List<Vector3> _points;
 
     protected float _range = 1f;
+    protected SurgicalGestureGuide _guide;
     
     protected InputSettings _inputSettings;
 
@@ -83,25 +84,25 @@ public abstract class State : MonoBehaviour
 
     public void ShowPredict()
     {
-        if (predictImage.sprite == null)
-        {
-            predictImage.sprite = toolImage;
-        }
-        
-        Vector3 point = _drawShape.points[0];
-        predictImage.transform.position = point;
-        predictImage.transform.position = new Vector3(transform.position.x - Vector3.right.x * positionFeedback, zFeedback, transform.position.z);
-
-        if (flickerCor != null)
-        {
-            predictImage.gameObject.SetActive(false);
-            StopCoroutine(flickerCor);
-            flickerCor = null;
-        }
-        
-        predictImage.gameObject.SetActive(true);
-
-        flickerCor = StartCoroutine(Flicker());
+        // if (predictImage.sprite == null)
+        // {
+        //     predictImage.sprite = toolImage;
+        // }
+        //
+        // Vector3 point = _drawShape.points[0];
+        // predictImage.transform.position = point;
+        // predictImage.transform.position = new Vector3(transform.position.x - Vector3.right.x * positionFeedback, zFeedback, transform.position.z);
+        //
+        // if (flickerCor != null)
+        // {
+        //     predictImage.gameObject.SetActive(false);
+        //     StopCoroutine(flickerCor);
+        //     flickerCor = null;
+        // }
+        //
+        // predictImage.gameObject.SetActive(true);
+        //
+        // flickerCor = StartCoroutine(Flicker());
     }
 
     private IEnumerator Flicker()

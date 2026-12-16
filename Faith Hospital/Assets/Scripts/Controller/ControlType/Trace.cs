@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -31,11 +32,37 @@ public class Trace : State
     {
         base.OnEnable();
         unlockState += OnStart;
+        StartCoroutine(WaitBeforeShow());
     }
 
+    private IEnumerator WaitBeforeShow()
+    {
+        yield return new WaitForSeconds(0.4f);
+        if (!isActiveAndEnabled) yield break;
+        for (int i = 0; i <  PatientManager.Instance.hand.Length; i++)
+        {
+            if (!PatientManager.Instance.hand[i].isPlaying)
+            {
+                _guide = PatientManager.Instance.hand[i];
+                break;
+            }
+        }
+
+        List<Vector3> pointsTem = new List<Vector3>();
+        foreach (Vector3 point in _drawShape.pointsUI)
+        {
+            pointsTem.Add(new Vector3(point.x, point.z, 0));
+        }
+        
+        _guide.SetWaypoints(pointsTem.ToArray());
+    }
 
     private void OnDisable()
     {
+        StopAllCoroutines();
+        if (_guide != null)
+        _guide.HideGuide();
+        
         OnEndTouch();
         DisableImage(false, this);
         unlockState -= OnStart;
@@ -66,7 +93,7 @@ public class Trace : State
         {
             DisableImage(false, this);
         }
-        
+
         if (pTool == _tool && !_patternValidated)
         {
             if (inputManager != null)
@@ -171,7 +198,7 @@ public class Trace : State
     private void FollowPattern(Vector2 pPosition)
     {
         if (_patternValidated || float.IsInfinity(pPosition.x) || float.IsInfinity(pPosition.y) ||
-            !_drawShape.isActiveAndEnabled )
+            !_drawShape.isActiveAndEnabled)
             return;
 
         if (!ScreenToCursorPlane(pPosition, out Vector3 worldPos))
@@ -186,6 +213,7 @@ public class Trace : State
                 StopCoroutine(flickerCor);
                 flickerCor = null;
             }
+
             predictImage.gameObject.SetActive(false);
             _canStart = true;
             inUse = true;
@@ -239,20 +267,24 @@ public class Trace : State
 
         _drawShape.OnFinishPlayParticle();
         _drawShape.OnFinishStopParticle();
-        
+
         if (CheckOperationEnded())
+        {
+            _guide?.HideGuide();
             return;
+        }
 
         if (_drawShape._groupped)
         {
             _countGrouped--;
             if (_countGrouped > 0)
             {
+                _guide?.HideGuide();
                 Controller.OnInputValidate.Invoke(true, this);
                 return;
             }
         }
-
+        _guide?.HideGuide();
         Controller.OnInputValidate.Invoke(false, this);
     }
 
