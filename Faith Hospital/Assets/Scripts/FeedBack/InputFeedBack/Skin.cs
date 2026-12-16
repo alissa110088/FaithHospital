@@ -23,7 +23,8 @@ public class Skin : Organs
     private float toStartValue;
     private float numToAdd;
     private int numOpening;
-
+    private int numFermeture;
+    
     protected override void OnEnable()
     {
         base.OnEnable();
@@ -134,21 +135,53 @@ public class Skin : Organs
 
     private void CloseSkin(State pState, Vector2 pVector, float pPourcentage)
     {
-        numToAdd = 90 / _numFermeture;
+        // numToAdd = 90 / _numFermeture;
+        // if (first)
+        // {
+        //     toStartValue = GetStartValue();
+        //     first = false;
+        // }
+
+        // blendShape.SetBlendShapeWeight(0, toStartValue - pPourcentage * numToAdd);
+        //
+        numToAdd = 90;
         if (first)
         {
             toStartValue = GetStartValue();
             first = false;
         }
 
-        blendShape.SetBlendShapeWeight(0, toStartValue - pPourcentage * numToAdd);
+        if (numFermeture >= 1)
+        {
+            if(hand != null)
+                hand.transform.position += Vector3.right * Time.deltaTime * _speedHand;
+            
+            float w = toStartValue - pPourcentage * numToAdd;
+            blendShape.SetBlendShapeWeight(0, Mathf.Clamp(w, 0f, 100f));
+        }
     }
 
     private void EndCloseSkin(State pState)
     {
+        numFermeture++;
+
+        if (numFermeture == 1)
+        {
+            if(_handPrefab != null)
+                hand = Instantiate(_handPrefab, pState._points[0], Quaternion.identity);
+            return;
+        }
+
+        Destroy(hand);
+
         blendShape.SetBlendShapeWeight(0, toStartValue - numToAdd);
         pState.enabled = false;
         first = true;
+        
+        
+        // blendShape.SetBlendShapeWeight(0, toStartValue - numToAdd);
+        // pState.enabled = false;
+        // first = true;
     }
 
     private void StitchSkinPart(State pState, Vector2 pVector, float pPourcentage)

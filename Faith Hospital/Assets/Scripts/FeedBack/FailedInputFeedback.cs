@@ -22,7 +22,7 @@ public class FailedInputFeedback
     private int energyLostFromStart = 0;
     public PatientBloodLevel currentPatientBlood;
     private Animator playerAnimator;
-    private String[] failTrigger = new[] { "TriggerTwitch", "TriggerSpasm", "triggerFail", "TriggerEasterEgg" };
+    private String[] failTrigger = new[] { "TriggerTwitch", "TriggerSpasm", "TriggerEasterEgg" };
     private string deathTrigger = "TriggerDeath";
 
     private void Start()
@@ -140,10 +140,10 @@ public class FailedInputFeedback
         
         int numRandom =  Random.Range(0, 100);
         if(numRandom == 99)
-            playerAnimator.SetTrigger(failTrigger[3]);
+            playerAnimator.SetTrigger(failTrigger[2]);
         else
         {
-            numRandom = Random.Range(0, 3);
+            numRandom = Random.Range(0, 2);
             playerAnimator.SetTrigger(failTrigger[numRandom]);
         }
         

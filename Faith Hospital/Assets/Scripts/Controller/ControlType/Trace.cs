@@ -110,12 +110,17 @@ public class Trace : State
             inputManager.onToucheStart += OnTouchedScreen;
             inputManager.onToucheEnd += OnEndTouch;
 
+            if (_drawShape == null) return;   
+
+            _points = _drawShape.points;
+            CalculateTotalDistance();
+            
+            
             if (!_drawShape.isActiveAndEnabled)
             {
                 return;
             }
-
-            CalculateTotalDistance();
+            
             ResetToStart();
         }
         else if (inputManager != null)

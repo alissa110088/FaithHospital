@@ -1262,6 +1262,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7899682486916423558}
+  - component: {fileID: 7538370799005716440}
   m_Layer: 0
   m_Name: Guide
   m_TagString: Untagged
@@ -1294,6 +1295,32 @@ Transform:
   - {fileID: 3032959990455673426}
   m_Father: {fileID: 4129279694293142448}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7538370799005716440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1415266098600500860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ba9c843c46ee87419fe3a579de784d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Guide
+  hand:
+  - {fileID: 6089831964015737513}
+  - {fileID: 1930986960367006806}
+  - {fileID: 8997243743252842748}
+  hammer: {fileID: 8760080633683734927}
+  scalpel:
+  - {fileID: 737111736599107623}
+  - {fileID: 3705662304745643532}
+  stitch:
+  - {fileID: 2778840480742633889}
+  - {fileID: 7984129157149913642}
+  - {fileID: 6717349131273893972}
+  chiffon: {fileID: 842010204065095106}
+  canvas: {fileID: 5430319584942541240}
 --- !u!1 &1505781336397045242
 GameObject:
   m_ObjectHideFlags: 0
@@ -3752,6 +3779,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7b61acb96e26757459f60dafae3576b3, type: 3}
+--- !u!114 &737111736599107623 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 844612645313067299, guid: 7b61acb96e26757459f60dafae3576b3, type: 3}
+  m_PrefabInstance: {fileID: 108672988218581252}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07ec271beac77e4ebf6ba4581e641d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurgicalGestureGuide
 --- !u!224 &5683772632866326623 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5720350641166444891, guid: 7b61acb96e26757459f60dafae3576b3, type: 3}
@@ -4223,6 +4261,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1079126521436385042, guid: d078b5559d000a0489f1ee90a1c326e0, type: 3}
   m_PrefabInstance: {fileID: 2206992640665601475}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6089831964015737513 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5342322468662837098, guid: d078b5559d000a0489f1ee90a1c326e0, type: 3}
+  m_PrefabInstance: {fileID: 2206992640665601475}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07ec271beac77e4ebf6ba4581e641d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurgicalGestureGuide
 --- !u!1001 &2909991178784495197
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4344,6 +4393,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6de4c96c4874a2c40b3478099afbf6a7, type: 3}
+--- !u!114 &2778840480742633889 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1076977405683017724, guid: 6de4c96c4874a2c40b3478099afbf6a7, type: 3}
+  m_PrefabInstance: {fileID: 2909991178784495197}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07ec271beac77e4ebf6ba4581e641d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurgicalGestureGuide
 --- !u!224 &7082476189343064537 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5343625544574236548, guid: 6de4c96c4874a2c40b3478099afbf6a7, type: 3}
@@ -4483,6 +4543,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1079126521436385042, guid: d078b5559d000a0489f1ee90a1c326e0, type: 3}
   m_PrefabInstance: {fileID: 3962917503764363158}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8997243743252842748 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5342322468662837098, guid: d078b5559d000a0489f1ee90a1c326e0, type: 3}
+  m_PrefabInstance: {fileID: 3962917503764363158}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07ec271beac77e4ebf6ba4581e641d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurgicalGestureGuide
 --- !u!1001 &4095322932284974895
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4604,6 +4675,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7b61acb96e26757459f60dafae3576b3, type: 3}
+--- !u!114 &3705662304745643532 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 844612645313067299, guid: 7b61acb96e26757459f60dafae3576b3, type: 3}
+  m_PrefabInstance: {fileID: 4095322932284974895}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07ec271beac77e4ebf6ba4581e641d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurgicalGestureGuide
 --- !u!224 &8626440697294884468 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5720350641166444891, guid: 7b61acb96e26757459f60dafae3576b3, type: 3}
@@ -4730,6 +4812,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f0e73bb332a805049a87573fabc2334b, type: 3}
+--- !u!114 &842010204065095106 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5585633442237158310, guid: f0e73bb332a805049a87573fabc2334b, type: 3}
+  m_PrefabInstance: {fileID: 5056209585885105764}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07ec271beac77e4ebf6ba4581e641d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurgicalGestureGuide
 --- !u!224 &5725489036791549370 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 675054123170776030, guid: f0e73bb332a805049a87573fabc2334b, type: 3}
@@ -4864,6 +4957,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d078b5559d000a0489f1ee90a1c326e0, type: 3}
+--- !u!114 &1930986960367006806 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5342322468662837098, guid: d078b5559d000a0489f1ee90a1c326e0, type: 3}
+  m_PrefabInstance: {fileID: 5832024706138131260}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07ec271beac77e4ebf6ba4581e641d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurgicalGestureGuide
 --- !u!224 &6779694562228134958 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1079126521436385042, guid: d078b5559d000a0489f1ee90a1c326e0, type: 3}
@@ -4995,6 +5099,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5343625544574236548, guid: 6de4c96c4874a2c40b3478099afbf6a7, type: 3}
   m_PrefabInstance: {fileID: 6037884882246459304}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6717349131273893972 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1076977405683017724, guid: 6de4c96c4874a2c40b3478099afbf6a7, type: 3}
+  m_PrefabInstance: {fileID: 6037884882246459304}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07ec271beac77e4ebf6ba4581e641d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurgicalGestureGuide
 --- !u!1001 &6935369790221047254
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5121,6 +5236,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5343625544574236548, guid: 6de4c96c4874a2c40b3478099afbf6a7, type: 3}
   m_PrefabInstance: {fileID: 6935369790221047254}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7984129157149913642 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1076977405683017724, guid: 6de4c96c4874a2c40b3478099afbf6a7, type: 3}
+  m_PrefabInstance: {fileID: 6935369790221047254}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07ec271beac77e4ebf6ba4581e641d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurgicalGestureGuide
 --- !u!1001 &7030677444905251335
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5334,6 +5460,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6009930082982901644, guid: b1ac316ceb79cee4e8c89e538e664d73, type: 3}
   m_PrefabInstance: {fileID: 7939827852978493051}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8760080633683734927 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1710771587637471220, guid: b1ac316ceb79cee4e8c89e538e664d73, type: 3}
+  m_PrefabInstance: {fileID: 7939827852978493051}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07ec271beac77e4ebf6ba4581e641d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurgicalGestureGuide
 --- !u!1001 &9184836463791692002
 PrefabInstance:
   m_ObjectHideFlags: 0
