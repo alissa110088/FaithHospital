@@ -5358,6 +5358,7 @@ GameObject:
   - component: {fileID: 422054700609452612}
   - component: {fileID: 8420023629394415708}
   - component: {fileID: 6478398031910508577}
+  - component: {fileID: 3351214483492927334}
   m_Layer: 0
   m_Name: Healt_Micro
   m_TagString: Untagged
@@ -5372,7 +5373,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4402085413709035805}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 2.4652205, y: 0.7889939, z: 7.5}
   m_ConstrainProportionsScale: 0
@@ -5437,7 +5438,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4402085413709035805}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 43cf01c6471a9154997af857cc7ec569, type: 3}
   m_Name: 
@@ -5466,6 +5467,46 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3351214483492927334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4402085413709035805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebf5fa7570506e3469fde770e9cb62a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PatientCardFeedback
+  enableHighlight: 1
+  enableEchoWave: 1
+  enableHoverAndClick: 1
+  enableImpatience: 0
+  outlineTargets:
+  - {fileID: 4402085413709035805}
+  - {fileID: 2143050200671528388}
+  outlineColorA: {r: 0, g: 0, b: 0, a: 1}
+  outlineColorB: {r: 0, g: 0, b: 0, a: 1}
+  outlineScale: {x: 1.035, y: 1.07}
+  outlineBreathSpeed: 3.2
+  outlineBreathScale: 0.015
+  echoColor: {r: 0, g: 0, b: 0, a: 0.8}
+  echoInterval: 1.6
+  echoDuration: 0.7
+  echoExpandAmount: 0.11
+  animateCardTransform: 1
+  hoverScale: 1.04
+  hoverTiltAngle: -1.5
+  hoverOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+  clickPunchScale: 0.94
+  clickPunchDuration: 0.15
+  transitionSpeed: 12
+  impatienceLevel: 0
+  impatientOutlineColor: {r: 0.86, g: 0.08, b: 0.08, a: 1}
+  impatientBreathSpeedMultiplier: 2.4
+  impatientTiltTremor: 2.4
+  impatientScalePulse: 0.018
 --- !u!1 &5893381050410267939
 GameObject:
   m_ObjectHideFlags: 0
@@ -5765,7 +5806,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7847540103587644767}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 43cf01c6471a9154997af857cc7ec569, type: 3}
   m_Name: 
