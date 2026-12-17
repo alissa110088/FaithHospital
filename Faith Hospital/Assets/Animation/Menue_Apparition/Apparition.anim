@@ -47,7 +47,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -81,7 +81,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: Canvas/Parent/PatientUblo
+    path: PF_Holder_patient
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -106,7 +106,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: Canvas/Parent/PatientUblo/Blood
+    path: PF_Holder_patient
   m_PositionCurves: []
   m_ScaleCurves:
   - curve:
@@ -178,7 +178,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -351,7 +351,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalPosition.x
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -399,7 +399,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalPosition.y
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -447,7 +447,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalPosition.z
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -495,7 +495,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1119,7 +1119,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: dissolveAmount
-    path: Canvas/Parent/PatientContainer/Image_ui
+    path: PF_Holder_patient/Image_ui
     classID: 114
     script: {fileID: 11500000, guid: 43cf01c6471a9154997af857cc7ec569, type: 3}
     flags: 0
@@ -1845,7 +1845,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalPosition.x
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1893,7 +1893,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalPosition.y
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1941,7 +1941,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalPosition.z
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -1980,7 +1980,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.x
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -2019,7 +2019,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.y
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -2058,7 +2058,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: localEulerAnglesRaw.z
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 16
@@ -2133,7 +2133,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.x
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -2208,7 +2208,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.y
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -2283,7 +2283,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.z
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -2331,7 +2331,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_AnchoredPosition.y
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3252,7 +3252,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: dissolveAmount
-    path: Canvas/Parent/PatientContainer/Image_ui
+    path: PF_Holder_patient/Image_ui
     classID: 114
     script: {fileID: 11500000, guid: 43cf01c6471a9154997af857cc7ec569, type: 3}
     flags: 0
@@ -3931,7 +3931,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.z
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3943,7 +3943,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.y
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 0
@@ -3955,7 +3955,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalEulerAngles.x
-    path: Canvas/Parent/PatientContainer
+    path: PF_Holder_patient
     classID: 224
     script: {fileID: 0}
     flags: 0
