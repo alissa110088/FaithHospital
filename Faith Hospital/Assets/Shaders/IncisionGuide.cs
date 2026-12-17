@@ -1,5 +1,4 @@
 using System.Collections;
-using UnityEditor;
 using UnityEngine;
 
 [RequireComponent(typeof(LineRenderer))]
@@ -38,7 +37,7 @@ public class IncisionGuide : MonoBehaviour
         lineRenderer = GetComponent<LineRenderer>();
         lineRenderer.useWorldSpace = true;
         lineRenderer.textureMode = LineTextureMode.Stretch;
-        lineRenderer.material = AssetDatabase.LoadAssetAtPath<Material>("Assets/Shaders/M_Incision_DottedLine.mat");
+        runtimeMat = new Material(_material);
         
         runtimeMat = lineRenderer.material;
         SetHighlighted(false);

@@ -1957,7 +1957,7 @@ MonoBehaviour:
   labelBlood: {fileID: 582544594162699938}
   labelTime: {fileID: 4826240068243549861}
   labelMoney: {fileID: 4312855651453950923}
-  slider: {fileID: 0}
+  slider: {fileID: 1042457544945791489}
   patientContainer: {fileID: 526912259905718924}
   frameSlider: {fileID: 5272171735698022184}
 --- !u!1 &3526208037865835908
@@ -3806,6 +3806,10 @@ PrefabInstance:
     - target: {fileID: 322603295908733549, guid: 424fa4b97dce362498e376bf3b18cb20, type: 3}
       propertyPath: m_Name
       value: UI barre de sang
+      objectReference: {fileID: 0}
+    - target: {fileID: 322603295908733549, guid: 424fa4b97dce362498e376bf3b18cb20, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2054156302871503472, guid: 424fa4b97dce362498e376bf3b18cb20, type: 3}
       propertyPath: bloodFillDelay

@@ -200,6 +200,7 @@ public class SurgicalGestureGuide : MonoBehaviour
 
     private void OnEnable()
     {
+        Debug.Log($"[Guide] OnEnable playOnEnable={playOnEnable}");
         EnsureCanvasGroup();
         CaptureInitialScales();
         if (playOnEnable)
@@ -208,6 +209,7 @@ public class SurgicalGestureGuide : MonoBehaviour
 
     private void OnDisable()
     {
+        Debug.Log("[Guide] OnDisable");
         isPlaying = false;
         currentAlpha = 0f;
         targetAlpha = 0f;
@@ -221,64 +223,68 @@ public class SurgicalGestureGuide : MonoBehaviour
             return;
         }
 
-        // 1. Gestion du délai avant apparition (si delayBeforeShow > 0)
-        if (targetAlpha > 0f && delayTimer > 0f)
+        try
         {
-            delayTimer -= Time.unscaledDeltaTime;
-            if (delayTimer > 0f)
+            // 1. Gestion du délai avant apparition (si delayBeforeShow > 0)
+            if (targetAlpha > 0f && delayTimer > 0f)
             {
-                if (canvasGroup != null) canvasGroup.alpha = 0f;
-                return;
+                delayTimer -= Time.unscaledDeltaTime;
+                if (delayTimer > 0f)
+                {
+                    if (canvasGroup != null) canvasGroup.alpha = 0f;
+                    return;
+                }
+
+                loopTimer = 0f;
+                SetElementsVisible(true);
             }
 
-            loopTimer = 0f;
-            SetElementsVisible(true);
+            // 2. Fondu doux entrant / sortant + opacité globale via CanvasGroup
+            if (canvasGroup != null)
+            {
+                if (fadeDuration <= 0.001f)
+                {
+                    currentAlpha = targetAlpha;
+                }
+                else
+                {
+                    float step = Time.unscaledDeltaTime / fadeDuration;
+                    currentAlpha = Mathf.MoveTowards(currentAlpha, targetAlpha, step);
+                }
+
+                canvasGroup.alpha = currentAlpha * masterOpacity;
+
+                if (targetAlpha <= 0f && currentAlpha <= 0.001f)
+                {
+                    isPlaying = false;
+                    SetElementsVisible(false);
+                    return;
+                }
+            }
+
+            RebuildLocalPathPoints();
+            if (localPoints.Count < 2) return;
+
+            if (scrollDashedTexture)
+            {
+                uvOffset += dashScrollSpeed * Time.unscaledDeltaTime;
+                if (uvOffset > 100f || uvOffset < -100f) uvOffset %= 1f;
+            }
+
+            float totalCycle = Mathf.Max(0.2f, cycleDuration) + Mathf.Max(0f, pauseBetweenLoops);
+            loopTimer += Time.unscaledDeltaTime;
+            if (loopTimer >= totalCycle)
+                loopTimer -= totalCycle;
+
+            float actionT = Mathf.Clamp01(loopTimer / Mathf.Max(0.2f, cycleDuration));
+            bool inPause = loopTimer > cycleDuration;
+
+            UpdateApproachRing(actionT, inPause);
+            UpdateGhostRawImage(actionT, inPause);
+            UpdateDashedPath(actionT, inPause);
+            UpdateEndTarget(actionT, inPause);
         }
-
-        // 2. Fondu doux entrant / sortant + opacité globale via CanvasGroup
-        if (canvasGroup != null)
-        {
-            if (fadeDuration <= 0.001f)
-            {
-                currentAlpha = targetAlpha;
-            }
-            else
-            {
-                float step = Time.unscaledDeltaTime / fadeDuration;
-                currentAlpha = Mathf.MoveTowards(currentAlpha, targetAlpha, step);
-            }
-
-            canvasGroup.alpha = currentAlpha * masterOpacity;
-
-            if (targetAlpha <= 0f && currentAlpha <= 0.001f)
-            {
-                isPlaying = false;
-                SetElementsVisible(false);
-                return;
-            }
-        }
-
-        RebuildLocalPathPoints();
-        if (localPoints.Count < 2) return;
-
-        if (scrollDashedTexture)
-        {
-            uvOffset += dashScrollSpeed * Time.unscaledDeltaTime;
-            if (uvOffset > 100f || uvOffset < -100f) uvOffset %= 1f;
-        }
-
-        float totalCycle = Mathf.Max(0.2f, cycleDuration) + Mathf.Max(0f, pauseBetweenLoops);
-        loopTimer += Time.unscaledDeltaTime;
-        if (loopTimer >= totalCycle)
-            loopTimer -= totalCycle;
-
-        float actionT = Mathf.Clamp01(loopTimer / Mathf.Max(0.2f, cycleDuration));
-        bool inPause = loopTimer > cycleDuration;
-
-        UpdateApproachRing(actionT, inPause);
-        UpdateGhostRawImage(actionT, inPause);
-        UpdateDashedPath(actionT, inPause);
-        UpdateEndTarget(actionT, inPause);
+        catch (System.Exception e) { Debug.LogException(e, this); isPlaying = false; }
     }
 
     private void RebuildLocalPathPoints()
@@ -612,6 +618,8 @@ public class SurgicalGestureGuide : MonoBehaviour
 
     public void ShowGuide()
     {
+        Debug.Log($"[Guide] ShowGuide active={gameObject.activeInHierarchy} waypoints={(waypoints == null ? -1 : waypoints.Length)}"); 
+        
         EnsureCanvasGroup();
         isPlaying = true;
         loopTimer = 0f;
@@ -647,6 +655,8 @@ public class SurgicalGestureGuide : MonoBehaviour
 
     public void HideGuide()
     {
+        
+        Debug.Log("[Guide] HideGuide");
         targetAlpha = 0f;
         delayTimer = 0f;
 
