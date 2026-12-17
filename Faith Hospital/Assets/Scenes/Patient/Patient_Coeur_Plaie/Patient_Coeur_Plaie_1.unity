@@ -769,6 +769,7 @@ MonoBehaviour:
   _groupped: 0
   _nextLayer: 11
   isLast: 1
+  pointsUI: []
 --- !u!1 &98994562
 GameObject:
   m_ObjectHideFlags: 0
@@ -1950,6 +1951,7 @@ MonoBehaviour:
   _groupped: 1
   _nextLayer: 3
   isLast: 0
+  pointsUI: []
 --- !u!1 &916399283
 GameObject:
   m_ObjectHideFlags: 0
@@ -3165,6 +3167,7 @@ MonoBehaviour:
   _groupped: 1
   _nextLayer: 11
   isLast: 0
+  pointsUI: []
 --- !u!1 &1920253728
 GameObject:
   m_ObjectHideFlags: 0
@@ -3833,6 +3836,7 @@ MonoBehaviour:
   _groupped: 1
   _nextLayer: 11
   isLast: 0
+  pointsUI: []
 --- !u!1001 &1027588017270504873
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4514,6 +4518,7 @@ MonoBehaviour:
   _groupped: 1
   _nextLayer: 3
   isLast: 0
+  pointsUI: []
 --- !u!1 &5402356556125540268
 GameObject:
   m_ObjectHideFlags: 0
@@ -4606,6 +4611,7 @@ MonoBehaviour:
   _groupped: 0
   _nextLayer: 12
   isLast: 0
+  pointsUI: []
 --- !u!1 &6239115426637671377
 GameObject:
   m_ObjectHideFlags: 0
@@ -4720,6 +4726,7 @@ MonoBehaviour:
   _groupped: 0
   _nextLayer: 2
   isLast: 0
+  pointsUI: []
 --- !u!20 &6837871177219772802
 Camera:
   m_ObjectHideFlags: 0
@@ -4985,6 +4992,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3764346092247281394, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -374
+      objectReference: {fileID: 0}
     - target: {fileID: 4129279694293142448, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -5065,6 +5076,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5254008368044898706, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 113
+      objectReference: {fileID: 0}
+    - target: {fileID: 5254008368044898706, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -1060
+      objectReference: {fileID: 0}
     - target: {fileID: 6336592654557381152, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -5077,8 +5096,17 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7950686257821235932, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -78
+      objectReference: {fileID: 0}
+    - target: {fileID: 8839587488377365623, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 396
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 9107912576315817308, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
@@ -5343,6 +5371,7 @@ MonoBehaviour:
   _groupped: 0
   _nextLayer: 5
   isLast: 0
+  pointsUI: []
 --- !u!81 &9194523900301642108
 AudioListener:
   m_ObjectHideFlags: 0

@@ -807,6 +807,7 @@ MonoBehaviour:
   _groupped: 0
   _nextLayer: 6
   isLast: 0
+  pointsUI: []
 --- !u!1001 &640307087
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -835,6 +836,10 @@ PrefabInstance:
       propertyPath: 'afflictions.Array.data[0]'
       value: 
       objectReference: {fileID: 1211695908}
+    - target: {fileID: 3764346092247281394, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -358
+      objectReference: {fileID: 0}
     - target: {fileID: 4129279694293142448, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -927,12 +932,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5254008368044898706, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 140
+      objectReference: {fileID: 0}
+    - target: {fileID: 5254008368044898706, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -1020
+      objectReference: {fileID: 0}
     - target: {fileID: 7418578833543702992, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: _affliction
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 7950686257821235932, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -116
+      objectReference: {fileID: 0}
+    - target: {fileID: 8839587488377365623, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 400
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 9107912576315817308, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
@@ -1433,6 +1455,7 @@ MonoBehaviour:
   _groupped: 0
   _nextLayer: 4
   isLast: 0
+  pointsUI: []
 --- !u!1 &1191387637
 GameObject:
   m_ObjectHideFlags: 0
@@ -2131,6 +2154,7 @@ MonoBehaviour:
   _groupped: 0
   _nextLayer: 3
   isLast: 0
+  pointsUI: []
 --- !u!1 &1596130067
 GameObject:
   m_ObjectHideFlags: 0
@@ -3579,6 +3603,7 @@ MonoBehaviour:
   _groupped: 1
   _nextLayer: 5
   isLast: 0
+  pointsUI: []
 --- !u!65 &5351419166541739586
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3710,6 +3735,7 @@ MonoBehaviour:
   _groupped: 0
   _nextLayer: 2
   isLast: 1
+  pointsUI: []
 --- !u!1 &6239115426637671377
 GameObject:
   m_ObjectHideFlags: 0
@@ -3947,8 +3973,14 @@ MonoBehaviour:
   _organCollector: {fileID: 33473354369882938}
   _layerCount: 15
   endScreen: {fileID: 0}
+  hand: []
+  hammer: {fileID: 0}
+  scalpel: []
+  stitch: []
+  chiffon: {fileID: 0}
   playerAnimator: {fileID: 0}
   choicePatient: {fileID: 0}
+  canvasOperation: {fileID: 0}
 --- !u!114 &6756702910139173761
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3978,6 +4010,7 @@ MonoBehaviour:
   _groupped: 0
   _nextLayer: 2
   isLast: 0
+  pointsUI: []
 --- !u!20 &6837871177219772802
 Camera:
   m_ObjectHideFlags: 0

@@ -468,6 +468,7 @@ MonoBehaviour:
   _groupped: 1
   _nextLayer: 3
   isLast: 0
+  pointsUI: []
 --- !u!4 &275418294
 Transform:
   m_ObjectHideFlags: 0
@@ -543,6 +544,7 @@ MonoBehaviour:
   _groupped: 1
   _nextLayer: 14
   isLast: 0
+  pointsUI: []
 --- !u!114 &358257519
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -636,6 +638,7 @@ MonoBehaviour:
   _groupped: 0
   _nextLayer: 9
   isLast: 0
+  pointsUI: []
 --- !u!1 &511306002
 GameObject:
   m_ObjectHideFlags: 0
@@ -696,6 +699,7 @@ MonoBehaviour:
   _groupped: 0
   _nextLayer: 6
   isLast: 0
+  pointsUI: []
 --- !u!1 &620754390
 GameObject:
   m_ObjectHideFlags: 0
@@ -801,6 +805,7 @@ MonoBehaviour:
   _groupped: 1
   _nextLayer: 15
   isLast: 0
+  pointsUI: []
 --- !u!4 &620754393
 Transform:
   m_ObjectHideFlags: 0
@@ -974,6 +979,7 @@ MonoBehaviour:
   _groupped: 1
   _nextLayer: 15
   isLast: 0
+  pointsUI: []
 --- !u!4 &830333837
 Transform:
   m_ObjectHideFlags: 0
@@ -1150,6 +1156,7 @@ MonoBehaviour:
   _groupped: 1
   _nextLayer: 11
   isLast: 0
+  pointsUI: []
 --- !u!114 &906701873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1535,6 +1542,7 @@ MonoBehaviour:
   _groupped: 1
   _nextLayer: 11
   isLast: 0
+  pointsUI: []
 --- !u!1 &1149532068
 GameObject:
   m_ObjectHideFlags: 0
@@ -1749,6 +1757,10 @@ PrefabInstance:
       propertyPath: 'afflictions.Array.data[0]'
       value: 
       objectReference: {fileID: 929880488}
+    - target: {fileID: 3764346092247281394, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -396
+      objectReference: {fileID: 0}
     - target: {fileID: 4129279694293142448, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1841,13 +1853,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5254008368044898706, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 124
+      objectReference: {fileID: 0}
+    - target: {fileID: 5254008368044898706, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -1050
+      objectReference: {fileID: 0}
     - target: {fileID: 7418578833543702992, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: _affliction
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 7950686257821235932, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -98
+      objectReference: {fileID: 0}
+    - target: {fileID: 8839587488377365623, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 386
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 2805208913554634363, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+    - {fileID: 9107912576315817308, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
@@ -2155,6 +2184,7 @@ MonoBehaviour:
   _groupped: 1
   _nextLayer: 3
   isLast: 0
+  pointsUI: []
 --- !u!4 &1377282850
 Transform:
   m_ObjectHideFlags: 0
@@ -2230,6 +2260,7 @@ MonoBehaviour:
   _groupped: 1
   _nextLayer: 14
   isLast: 0
+  pointsUI: []
 --- !u!1001 &1487636707
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5182,6 +5213,7 @@ MonoBehaviour:
   _groupped: 0
   _nextLayer: 2
   isLast: 1
+  pointsUI: []
 --- !u!1 &6208709409264541059
 GameObject:
   m_ObjectHideFlags: 0
@@ -5436,8 +5468,14 @@ MonoBehaviour:
   _organCollector: {fileID: 33473354369882938}
   _layerCount: 20
   endScreen: {fileID: 1250592071}
+  hand: []
+  hammer: {fileID: 0}
+  scalpel: []
+  stitch: []
+  chiffon: {fileID: 0}
   playerAnimator: {fileID: 1487636711}
   choicePatient: {fileID: 1250592070}
+  canvasOperation: {fileID: 0}
 --- !u!23 &6746785802241816372
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -5517,6 +5555,7 @@ MonoBehaviour:
   _groupped: 0
   _nextLayer: 2
   isLast: 0
+  pointsUI: []
 --- !u!20 &6837871177219772802
 Camera:
   m_ObjectHideFlags: 0
@@ -5661,6 +5700,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Grab
   _tool: 2
   _drawShape: {fileID: 0}
+  _canStart: 0
   _errorMargin: 25
   _points: []
   toolImage: {fileID: 0}
@@ -5955,6 +5995,7 @@ MonoBehaviour:
   _groupped: 0
   _nextLayer: 5
   isLast: 0
+  pointsUI: []
 --- !u!81 &9194523900301642108
 AudioListener:
   m_ObjectHideFlags: 0

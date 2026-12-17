@@ -1078,6 +1078,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3764346092247281394, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -351
+      objectReference: {fileID: 0}
     - target: {fileID: 4037142418056173700, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -2017
@@ -1206,6 +1210,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5254008368044898706, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 142
+      objectReference: {fileID: 0}
+    - target: {fileID: 5254008368044898706, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -1055
+      objectReference: {fileID: 0}
     - target: {fileID: 5683772632866326623, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_LocalScale.x
       value: 3
@@ -1270,6 +1282,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7950686257821235932, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -81
+      objectReference: {fileID: 0}
     - target: {fileID: 8154229481847454361, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -1277,6 +1293,10 @@ PrefabInstance:
     - target: {fileID: 8626440697294884468, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -2017
+      objectReference: {fileID: 0}
+    - target: {fileID: 8839587488377365623, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 393
       objectReference: {fileID: 0}
     - target: {fileID: 8901998068116073068, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_Sprite
@@ -1290,6 +1310,7 @@ PrefabInstance:
     - {fileID: 2049423089222926169, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
     - {fileID: 742507983262080197, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
     - {fileID: 1251075448047107999, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+    - {fileID: 9107912576315817308, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4129279694293142448, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       insertIndex: -1
@@ -1927,6 +1948,7 @@ MonoBehaviour:
   _groupped: 1
   _nextLayer: 8
   isLast: 0
+  pointsUI: []
 --- !u!1 &1120055324
 GameObject:
   m_ObjectHideFlags: 0
