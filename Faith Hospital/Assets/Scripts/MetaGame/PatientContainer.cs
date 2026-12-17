@@ -40,6 +40,9 @@ public class PatientContainer : MonoBehaviour
 
     private void Update()
     {
+        if (bloodBar == null || bloodLevel == null)
+            return;
+
         bloodBar.fillAmount = bloodLevel.currentBloodLevel;
     }
 
