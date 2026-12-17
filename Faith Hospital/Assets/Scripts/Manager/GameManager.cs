@@ -50,6 +50,12 @@
             DebugManager.instance.enableRuntimeUI = false;
             OnTimerEnded += OnTimerDone;
             StartCoroutine(WaitTransi());
+            
+            Screen.orientation = ScreenOrientation.Portrait;
+            Screen.autorotateToPortrait = true;
+            Screen.autorotateToPortraitUpsideDown = false;
+            Screen.autorotateToLandscapeLeft = false;
+            Screen.autorotateToLandscapeRight = false;
         }
 
         private IEnumerator WaitTransi()

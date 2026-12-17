@@ -84,7 +84,7 @@ public class TouchInput : State
             if (!_drawShape.isActiveAndEnabled)
                 return;
 
-            _points = _drawShape.pointsUI;
+            _points = _drawShape.points;
 
             if (countPoints == null || countPoints.Length < _points.Count)
                 countPoints = new int[_points.Count];
@@ -135,27 +135,14 @@ public class TouchInput : State
             !_drawShape.isActiveAndEnabled || _points.Count < 1)
             return;
 
-        // Camera cam = Camera.main;
-        // Ray ray = cam.ScreenPointToRay(pPosition);
+        Camera cam = Camera.main;
+        Ray ray = cam.ScreenPointToRay(pPosition);
         
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            PatientManager.Instance.canvasOperation.transform as RectTransform,
-            pPosition,
-            null,
-            out Vector2 localPosition
-        );
-
-        Vector3 inputPosition = new Vector3(
-            localPosition.x,
-            0f,
-            localPosition.y
-        );
+        Plane plane = new Plane(-cam.transform.forward, _points[0]);
         
-        // Plane plane = new Plane(-cam.transform.forward, _points[0]);
-        //
-        // plane.Raycast(ray, out float enter);
-        //
-        // Vector3 worldPos3 = ray.GetPoint(enter);
+        plane.Raycast(ray, out float enter);
+        
+        Vector3 worldPos3 = ray.GetPoint(enter);
 
         _firtPos = true;
         
@@ -163,7 +150,7 @@ public class TouchInput : State
         
         for (int i = 0; i < _points.Count; i++)
         {
-            if (!CheckIfInRange(inputPosition, _points[i])) continue;
+            if (!CheckIfInRange(worldPos3, _points[i])) continue;
 
             if (flickerCor != null)
             {

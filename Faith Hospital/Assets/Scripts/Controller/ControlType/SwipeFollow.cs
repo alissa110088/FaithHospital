@@ -35,6 +35,7 @@ public class SwipeFollow : State
     private IEnumerator WaitBeforeShow()
     {
         yield return new WaitForSeconds(0.4f);
+        if (!_drawShape.RebuildPointsUI()) yield break;
         if (!isActiveAndEnabled) yield break;
         if (_tool == ToolsEnum.scalpel)
         {
@@ -131,7 +132,7 @@ public class SwipeFollow : State
 
             if (_drawShape.isActiveAndEnabled)
             {
-                _points = _drawShape.pointsUI;
+                _points = _drawShape.points;
                 CalculateTotalDistance();
             }
 
@@ -209,30 +210,17 @@ public class SwipeFollow : State
         if (!_touching || float.IsInfinity(pPos.x) || float.IsInfinity(pPos.y) || _patternValidated)
             return;
 
-        // Ray ray = Camera.main.ScreenPointToRay(pPos);
-        // Plane plane = new Plane(Vector3.up, _drawShape.transform.position);
-        // if (!plane.Raycast(ray, out float enter))
-        //     return;
-        //
-        // Vector3 worldPos3 = ray.GetPoint(enter);
-
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            PatientManager.Instance.canvasOperation.transform as RectTransform,
-            pPos,
-            null,
-            out Vector2 localPosition
-        );
-
-        Vector3 inputPosition = new Vector3(
-            localPosition.x,
-            0f,
-            localPosition.y
-        );
+        Ray ray = Camera.main.ScreenPointToRay(pPos);
+        Plane plane = new Plane(Vector3.up, _drawShape.transform.position);
+        if (!plane.Raycast(ray, out float enter))
+            return;
+        
+        Vector3 worldPos3 = ray.GetPoint(enter);
 
         if (_points == null || _points[0] == null)
             return;
         
-        if (!_canStart && CheckIfInRange(inputPosition, _points[0]))
+        if (!_canStart && CheckIfInRange(worldPos3, _points[0]))
         {
             if (flickerCor != null)
             {
@@ -242,7 +230,7 @@ public class SwipeFollow : State
 
             predictImage.gameObject.SetActive(false);
             _canStart = true;
-            _pos = _lastPos = inputPosition;
+            _pos = _lastPos = worldPos3;
             _currentErrorMargin = 0;
         }
 
@@ -252,10 +240,10 @@ public class SwipeFollow : State
             return;
         }
 
-        if (Flat(inputPosition - _pos).sqrMagnitude < 0.01f)
+        if (Flat(worldPos3 - _pos).sqrMagnitude < 0.01f)
             return;
 
-        pos = inputPosition;
+        pos = worldPos3;
         Vector3 dir = Flat(_lastPos - pos).normalized;
         Vector3 dirPoints = Flat(_points[_points.IndexOf(_currentPoint) + 1] - _currentPoint).normalized;
 
@@ -269,7 +257,7 @@ public class SwipeFollow : State
             DistancePointToSegment(Flat(_points[_points.IndexOf(_currentPoint) + 1]), Flat(_currentPoint), Flat(pos));
 
         //Checks if went to first point
-        if (sameDirection && (Flat(inputPosition) - Flat(_points[_points.IndexOf(_currentPoint) + 1])).magnitude <
+        if (sameDirection && (Flat(worldPos3) - Flat(_points[_points.IndexOf(_currentPoint) + 1])).magnitude <
             _swipeSettings.MaxDistanceFromPoint &&
             distancePointToSegment < _swipeSettings.howFarFromSegmentMax)
         {
@@ -313,7 +301,7 @@ public class SwipeFollow : State
         }
         else if (sameDirection && distancePointToSegment < _swipeSettings.howFarFromSegmentMax)
         {
-            float progress = CalculateDistance(inputPosition, _currentDistance);
+            float progress = CalculateDistance(worldPos3, _currentDistance);
             Controller.OnInputStepFinished?.Invoke(this, Vector3.zero, progress);
             return;
         }

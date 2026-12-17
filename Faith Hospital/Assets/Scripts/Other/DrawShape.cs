@@ -26,44 +26,46 @@ public class DrawShape : MonoBehaviour
     
     private void OnEnable()
     {
-        switch (_controlState)
+        // Ne crée l'état qu'une seule fois
+        if (_state == null)
         {
-            case ControlState.SwipeFollow:
-                _state = gameObject.AddComponent<SwipeFollow>();
-                _state._drawShape = this;
-                break;
-            case ControlState.trace:
-                _state = gameObject.AddComponent<Trace>();
-                _state._drawShape = this;
-                break;
-            case ControlState.touch:
-                _state = gameObject.AddComponent<TouchInput>();
-                _state._drawShape = this;
-                break;
+            switch (_controlState)
+            {
+                case ControlState.SwipeFollow: _state = gameObject.AddComponent<SwipeFollow>(); break;
+                case ControlState.trace:       _state = gameObject.AddComponent<Trace>(); break;
+                case ControlState.touch:       _state = gameObject.AddComponent<TouchInput>(); break;
+            }
+            _state._drawShape = this;
+
+            if (_nextLayer == -1)
+                _state.enabled = false;
         }
 
-        if (_nextLayer == -1)
-            _state.enabled = false;
-        
         _state._errorMargin = errorMargin;
         _state._tool = _toolUsed;
-        if(isAffliction)
+        if (isAffliction)
             _nextLayer = -1;
+    }
+
+    public bool RebuildPointsUI()
+    {
+        pointsUI.Clear();
+
+        Camera cam = Camera.main;
+        RectTransform canvasRect = PatientManager.Instance.canvasOperation.transform as RectTransform;
+        if (cam == null || canvasRect == null || points.Count < 2)
+        {
+            Debug.LogWarning($"[DrawShape] RebuildPointsUI impossible sur {name} : cam={cam != null} points={points.Count}", this);
+            return false;
+        }
 
         foreach (Vector3 point in points)
         {
-            Vector3 screenPosition = Camera.main.WorldToScreenPoint(point);
-
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                 PatientManager.Instance.canvasOperation.transform as RectTransform,
-                screenPosition,
-                null,
-                out Vector2 uiPosition
-            );
-            
+            Vector3 screenPosition = cam.WorldToScreenPoint(point);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPosition, null, out Vector2 uiPosition);
             pointsUI.Add(new Vector3(uiPosition.x, 0f, uiPosition.y));
-
         }
+        return true;
     }
 
     private void Start()
