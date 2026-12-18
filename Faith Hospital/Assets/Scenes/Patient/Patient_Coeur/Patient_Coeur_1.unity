@@ -2116,7 +2116,8 @@ MonoBehaviour:
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
   particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
+  particleToStopWhenEnd:
+  - {fileID: 529310121}
   errorMargin: 25
   visualFeedBack:
   - {fileID: 8639282257875807361}
