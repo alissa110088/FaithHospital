@@ -582,7 +582,8 @@ MonoBehaviour:
   _controlState: 2
   inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
   _state: {fileID: 0}
-  particleToPlayWhenEnd: []
+  particleToPlayWhenEnd:
+  - {fileID: 1147506539}
   particleToStopWhenEnd: []
   errorMargin: 25
   visualFeedBack:
@@ -594,6 +595,63 @@ MonoBehaviour:
   _nextLayer: 6
   isLast: 0
   pointsUI: []
+--- !u!1001 &600519438
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4198981845846325495, guid: 92f5a7bd1ee54c54d9fbe64363bf94fc, type: 3}
+      propertyPath: m_Name
+      value: marteausang
+      objectReference: {fileID: 0}
+    - target: {fileID: 7270880698094507361, guid: 92f5a7bd1ee54c54d9fbe64363bf94fc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.5204077
+      objectReference: {fileID: 0}
+    - target: {fileID: 7270880698094507361, guid: 92f5a7bd1ee54c54d9fbe64363bf94fc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.2403698
+      objectReference: {fileID: 0}
+    - target: {fileID: 7270880698094507361, guid: 92f5a7bd1ee54c54d9fbe64363bf94fc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4.806585
+      objectReference: {fileID: 0}
+    - target: {fileID: 7270880698094507361, guid: 92f5a7bd1ee54c54d9fbe64363bf94fc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7270880698094507361, guid: 92f5a7bd1ee54c54d9fbe64363bf94fc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7270880698094507361, guid: 92f5a7bd1ee54c54d9fbe64363bf94fc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7270880698094507361, guid: 92f5a7bd1ee54c54d9fbe64363bf94fc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7270880698094507361, guid: 92f5a7bd1ee54c54d9fbe64363bf94fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7270880698094507361, guid: 92f5a7bd1ee54c54d9fbe64363bf94fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7270880698094507361, guid: 92f5a7bd1ee54c54d9fbe64363bf94fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 92f5a7bd1ee54c54d9fbe64363bf94fc, type: 3}
 --- !u!1001 &640307087
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1009,6 +1067,11 @@ MonoBehaviour:
   _nextLayer: 4
   isLast: 0
   pointsUI: []
+--- !u!198 &1147506539 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 5352133667848125641, guid: 92f5a7bd1ee54c54d9fbe64363bf94fc, type: 3}
+  m_PrefabInstance: {fileID: 600519438}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1211695907
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1781,7 +1844,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3295759171013270960, guid: 25bb5f58a5e1b084ca1045eb93ffb2c8, type: 3}
       propertyPath: m_Name
-      value: VFX_Blood_Stream
+      value: aaa
       objectReference: {fileID: 0}
     - target: {fileID: 3295759171013270960, guid: 25bb5f58a5e1b084ca1045eb93ffb2c8, type: 3}
       propertyPath: m_IsActive
@@ -2865,7 +2928,7 @@ MonoBehaviour:
   particleToPlayWhenEnd:
   - {fileID: 0}
   particleToStopWhenEnd:
-  - {fileID: 7459534399648092318, guid: 25bb5f58a5e1b084ca1045eb93ffb2c8, type: 3}
+  - {fileID: 982325011}
   errorMargin: 25
   visualFeedBack:
   - {fileID: 6439910033039647936}
@@ -3504,3 +3567,4 @@ SceneRoots:
   - {fileID: 640307087}
   - {fileID: 1211695907}
   - {fileID: 1899818753}
+  - {fileID: 600519438}
