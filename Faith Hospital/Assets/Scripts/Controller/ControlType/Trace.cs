@@ -38,8 +38,10 @@ public class Trace : State
     private IEnumerator WaitBeforeShow()
     {
         yield return new WaitForSeconds(0.4f);
+        if (!_drawShape.RebuildPointsUI()) yield break;
         if (!isActiveAndEnabled) yield break;
-        for (int i = 0; i <  PatientManager.Instance.hand.Length; i++)
+
+        for (int i = 0; i < PatientManager.Instance.hand.Length; i++)
         {
             if (!PatientManager.Instance.hand[i].isPlaying)
             {
@@ -48,12 +50,13 @@ public class Trace : State
             }
         }
 
+
         List<Vector3> pointsTem = new List<Vector3>();
         foreach (Vector3 point in _drawShape.pointsUI)
         {
             pointsTem.Add(new Vector3(point.x, point.z, 0));
         }
-        
+
         _guide.SetWaypoints(pointsTem.ToArray());
     }
 
@@ -61,8 +64,8 @@ public class Trace : State
     {
         StopAllCoroutines();
         if (_guide != null)
-        _guide.HideGuide();
-        
+            _guide.HideGuide();
+
         OnEndTouch();
         DisableImage(false, this);
         unlockState -= OnStart;
@@ -110,17 +113,17 @@ public class Trace : State
             inputManager.onToucheStart += OnTouchedScreen;
             inputManager.onToucheEnd += OnEndTouch;
 
-            if (_drawShape == null) return;   
+            if (_drawShape == null) return;
 
             _points = _drawShape.points;
             CalculateTotalDistance();
-            
-            
+
+
             if (!_drawShape.isActiveAndEnabled)
             {
                 return;
             }
-            
+
             ResetToStart();
         }
         else if (inputManager != null)
@@ -289,6 +292,7 @@ public class Trace : State
                 return;
             }
         }
+
         _guide?.HideGuide();
         Controller.OnInputValidate.Invoke(false, this);
     }
