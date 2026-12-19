@@ -1719,6 +1719,7 @@ MonoBehaviour:
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 1792991922}
   - {fileID: 1778018886}
@@ -1741,38 +1742,6 @@ MonoBehaviour:
   _nextLayer: 2
   isLast: 1
   pointsUI: []
---- !u!114 &691087878
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1250860324}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Skin
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
-  groupped: 0
-  nextLayer: 0
-  newOrgan: 0
-  blendShape: {fileID: 1250860325}
-  _stitchGroupped: []
-  _swipeFollow: {fileID: 6756702910139173761}
-  _Close:
-  - {fileID: 994300293933691263}
-  _trace:
-  - {fileID: 4871093608565321439}
-  - {fileID: 1638864809}
-  _Stitch: {fileID: 6164065889798857444}
-  _numOuverture: 2
-  _numFermeture: 1
-  _numFermetureStitch: 0
-  _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
-  _handPlacement: {fileID: 0}
-  _speedHand: 0.7
 --- !u!1 &701068752
 GameObject:
   m_ObjectHideFlags: 0
@@ -2025,38 +1994,6 @@ ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 2497382072518510394, guid: bd4c61594eb9804448f06fa76d577e34, type: 3}
   m_PrefabInstance: {fileID: 825811164}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &886293373
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1250860322}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Skin
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
-  groupped: 0
-  nextLayer: 0
-  newOrgan: 0
-  blendShape: {fileID: 1250860323}
-  _stitchGroupped: []
-  _swipeFollow: {fileID: 6756702910139173761}
-  _Close:
-  - {fileID: 994300293933691263}
-  _trace:
-  - {fileID: 4871093608565321439}
-  - {fileID: 1638864809}
-  _Stitch: {fileID: 6164065889798857444}
-  _numOuverture: 2
-  _numFermeture: 1
-  _numFermetureStitch: 0
-  _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
-  _handPlacement: {fileID: 0}
-  _speedHand: 0.7
 --- !u!1 &916399283
 GameObject:
   m_ObjectHideFlags: 0
@@ -2300,6 +2237,7 @@ MonoBehaviour:
   - {fileID: 148932956}
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 1412186278}
   points:
@@ -2873,25 +2811,25 @@ PrefabInstance:
       addedObject: {fileID: 1250860335}
     - targetCorrespondingSourceObject: {fileID: 5733627179344339147, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1250860333}
+      addedObject: {fileID: 1250860339}
     - targetCorrespondingSourceObject: {fileID: 1040106712090189205, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 691087878}
+      addedObject: {fileID: 1754460234}
     - targetCorrespondingSourceObject: {fileID: 5190671744716586944, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 886293373}
+      addedObject: {fileID: 1922478816}
     - targetCorrespondingSourceObject: {fileID: 4687090489180891655, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1940939621}
+      addedObject: {fileID: 1940939623}
     - targetCorrespondingSourceObject: {fileID: 253454696930092921, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1889722378}
+      addedObject: {fileID: 1889722380}
     - targetCorrespondingSourceObject: {fileID: 8465319783892091838, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2042402916}
+      addedObject: {fileID: 2042402918}
     - targetCorrespondingSourceObject: {fileID: 178976884814331965, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2130127461}
+      addedObject: {fileID: 2130127463}
   m_SourcePrefab: {fileID: 100100000, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
 --- !u!1 &1250860314 stripped
 GameObject:
@@ -2983,38 +2921,6 @@ SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 2415542642211088906, guid: 31fa6d6bb2d429645bf3d06463322a0f, type: 3}
   m_PrefabInstance: {fileID: 1250860313}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1250860333
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1250860326}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Skin
-  particleToPlayWhenEnd: []
-  particleToStopWhenEnd: []
-  groupped: 0
-  nextLayer: 0
-  newOrgan: 0
-  blendShape: {fileID: 1250860327}
-  _stitchGroupped: []
-  _swipeFollow: {fileID: 6756702910139173761}
-  _Close:
-  - {fileID: 994300293933691263}
-  _trace:
-  - {fileID: 4871093608565321439}
-  - {fileID: 1638864809}
-  _Stitch: {fileID: 6164065889798857444}
-  _numOuverture: 2
-  _numFermeture: 1
-  _numFermetureStitch: 0
-  _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
-  _handPlacement: {fileID: 0}
-  _speedHand: 0.7
 --- !u!114 &1250860335
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3037,12 +2943,13 @@ MonoBehaviour:
   _swipeFollow: {fileID: 6756702910139173761}
   _Close:
   - {fileID: 994300293933691263}
+  - {fileID: 1962260111}
   _trace:
   - {fileID: 4871093608565321439}
   - {fileID: 1638864809}
   _Stitch: {fileID: 6164065889798857444}
   _numOuverture: 2
-  _numFermeture: 1
+  _numFermeture: 2
   _numFermetureStitch: 0
   _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
   _handPlacement: {fileID: 0}
@@ -3075,6 +2982,39 @@ MonoBehaviour:
   _Stitch: {fileID: 6164065889798857444}
   _numOuverture: 2
   _numFermeture: 1
+  _numFermetureStitch: 0
+  _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
+--- !u!114 &1250860339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1250860326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skin
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
+  groupped: 0
+  nextLayer: 0
+  newOrgan: 0
+  blendShape: {fileID: 1250860327}
+  _stitchGroupped: []
+  _swipeFollow: {fileID: 6756702910139173761}
+  _Close:
+  - {fileID: 994300293933691263}
+  - {fileID: 1962260111}
+  _trace:
+  - {fileID: 4871093608565321439}
+  - {fileID: 1638864809}
+  _Stitch: {fileID: 6164065889798857444}
+  _numOuverture: 2
+  _numFermeture: 2
   _numFermetureStitch: 0
   _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
   _handPlacement: {fileID: 0}
@@ -3132,6 +3072,7 @@ MonoBehaviour:
   - {fileID: 1654949156}
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 348796272}
   points:
@@ -3756,6 +3697,7 @@ MonoBehaviour:
   - {fileID: 163495697}
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 1638864808}
   points:
@@ -3945,6 +3887,39 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 9024709366107209131, guid: ad6e580457af242448ca82cea93dc315, type: 3}
   m_PrefabInstance: {fileID: 1670273380}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1754460234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1250860324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skin
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
+  groupped: 0
+  nextLayer: 0
+  newOrgan: 0
+  blendShape: {fileID: 1250860325}
+  _stitchGroupped: []
+  _swipeFollow: {fileID: 6756702910139173761}
+  _Close:
+  - {fileID: 994300293933691263}
+  - {fileID: 1962260111}
+  _trace:
+  - {fileID: 4871093608565321439}
+  - {fileID: 1638864809}
+  _Stitch: {fileID: 6164065889798857444}
+  _numOuverture: 2
+  _numFermeture: 2
+  _numFermetureStitch: 0
+  _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
 --- !u!224 &1757513851 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4129279694293142448, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
@@ -4185,7 +4160,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &1889722378
+--- !u!114 &1889722380
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4207,17 +4182,51 @@ MonoBehaviour:
   _swipeFollow: {fileID: 6756702910139173761}
   _Close:
   - {fileID: 994300293933691263}
+  - {fileID: 1962260111}
   _trace:
   - {fileID: 4871093608565321439}
   - {fileID: 1638864809}
   _Stitch: {fileID: 6164065889798857444}
   _numOuverture: 2
-  _numFermeture: 1
+  _numFermeture: 2
   _numFermetureStitch: 0
   _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
   _handPlacement: {fileID: 0}
   _speedHand: 0.7
---- !u!114 &1940939621
+--- !u!114 &1922478816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1250860322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd1df34e2d4aca746b4ef41bbb4de61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skin
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
+  groupped: 0
+  nextLayer: 0
+  newOrgan: 0
+  blendShape: {fileID: 1250860323}
+  _stitchGroupped: []
+  _swipeFollow: {fileID: 6756702910139173761}
+  _Close:
+  - {fileID: 994300293933691263}
+  - {fileID: 1962260111}
+  _trace:
+  - {fileID: 4871093608565321439}
+  - {fileID: 1638864809}
+  _Stitch: {fileID: 6164065889798857444}
+  _numOuverture: 2
+  _numFermeture: 2
+  _numFermetureStitch: 0
+  _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
+  _handPlacement: {fileID: 0}
+  _speedHand: 0.7
+--- !u!114 &1940939623
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4239,16 +4248,139 @@ MonoBehaviour:
   _swipeFollow: {fileID: 6756702910139173761}
   _Close:
   - {fileID: 994300293933691263}
+  - {fileID: 1962260111}
   _trace:
   - {fileID: 4871093608565321439}
   - {fileID: 1638864809}
   _Stitch: {fileID: 6164065889798857444}
   _numOuverture: 2
-  _numFermeture: 1
+  _numFermeture: 2
   _numFermetureStitch: 0
   _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
   _handPlacement: {fileID: 0}
   _speedHand: 0.7
+--- !u!1 &1962260108
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1962260109}
+  - component: {fileID: 1962260111}
+  - component: {fileID: 1962260110}
+  m_Layer: 0
+  m_Name: Close (1)
+  m_TagString: Layer7
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1962260109
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1962260108}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0.17437005, y: 1.7772205, z: -0.12428284}
+  m_LocalScale: {x: 0.35, y: 0.3499999, z: 0.3499999}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 2102740831}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!212 &1962260110
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1962260108}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: ba3eb8e843e117e44a49732a326459a9, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 0.2, y: 0.2}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+--- !u!114 &1962260111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1962260108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c09c0c6f448b01e4da2e7cbe2896a6a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrawShape
+  _toolUsed: 2
+  _controlState: 1
+  inputSettings: {fileID: 11400000, guid: 80c6f29178545204699e1ddf8ed16289, type: 2}
+  _state: {fileID: 0}
+  particleToPlayWhenEnd: []
+  particleToStopWhenEnd: []
+  errorMargin: 25
+  left: 0
+  visualFeedBack:
+  - {fileID: 1962260110}
+  points:
+  - {x: -0.10934671, y: 4.0000014, z: 2.1878436}
+  - {x: 1.2351272, y: 4.000001, z: 2.1712453}
+  isAffliction: 0
+  _groupped: 1
+  _nextLayer: 8
+  isLast: 0
+  pointsUI: []
 --- !u!1001 &1973998993
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4657,7 +4789,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &2042402916
+--- !u!114 &2042402918
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4679,12 +4811,13 @@ MonoBehaviour:
   _swipeFollow: {fileID: 6756702910139173761}
   _Close:
   - {fileID: 994300293933691263}
+  - {fileID: 1962260111}
   _trace:
   - {fileID: 4871093608565321439}
   - {fileID: 1638864809}
   _Stitch: {fileID: 6164065889798857444}
   _numOuverture: 2
-  _numFermeture: 1
+  _numFermeture: 2
   _numFermetureStitch: 0
   _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
   _handPlacement: {fileID: 0}
@@ -4724,11 +4857,12 @@ Transform:
   - {fileID: 1567577295175271240}
   - {fileID: 665244437}
   - {fileID: 2071006289250891975}
+  - {fileID: 1962260109}
   - {fileID: 1376223059}
   - {fileID: 1068600658}
   m_Father: {fileID: 3671508805851417396}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2130127461
+--- !u!114 &2130127463
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4750,12 +4884,13 @@ MonoBehaviour:
   _swipeFollow: {fileID: 6756702910139173761}
   _Close:
   - {fileID: 994300293933691263}
+  - {fileID: 1962260111}
   _trace:
   - {fileID: 4871093608565321439}
   - {fileID: 1638864809}
   _Stitch: {fileID: 6164065889798857444}
   _numOuverture: 2
-  _numFermeture: 1
+  _numFermeture: 2
   _numFermetureStitch: 0
   _handPrefab: {fileID: 8049211431768245108, guid: 25a6df8c986bc8841a79f40dda3228f9, type: 3}
   _handPlacement: {fileID: 0}
@@ -4951,15 +5086,14 @@ MonoBehaviour:
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 8639282257875807361}
   points:
-  - {x: -0.7333442, y: 4.0000005, z: 4.887264}
-  - {x: 0.7289319, y: 4.000001, z: 3.5978737}
-  - {x: -0.4882269, y: 4.0000014, z: 2.7298927}
-  - {x: 0.68771756, y: 4.0000014, z: 1.7217104}
+  - {x: -0.04295293, y: 4.000001, z: 3.8310893}
+  - {x: -1.3044347, y: 4.0000014, z: 3.7314987}
   isAffliction: 0
-  _groupped: 0
+  _groupped: 1
   _nextLayer: 8
   isLast: 0
   pointsUI: []
@@ -5833,6 +5967,7 @@ MonoBehaviour:
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 8374411084673117015}
   points:
@@ -6071,6 +6206,7 @@ MonoBehaviour:
   - {fileID: 825811165}
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 6439910033039647936}
   - {fileID: 6584902141977105712}
@@ -6364,6 +6500,7 @@ MonoBehaviour:
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 1896137035147972064}
   - {fileID: 7855685777892144647}
@@ -6508,6 +6645,7 @@ MonoBehaviour:
   _errorMargin: 25
   _points: []
   toolImage: {fileID: 0}
+  left: 0
   _organCollector: {fileID: 33473354369882938}
 --- !u!114 &7332325484815506094
 MonoBehaviour:

@@ -200,7 +200,6 @@ public class SurgicalGestureGuide : MonoBehaviour
 
     private void OnEnable()
     {
-        Debug.Log($"[Guide] OnEnable playOnEnable={playOnEnable}");
         EnsureCanvasGroup();
         CaptureInitialScales();
         if (playOnEnable)
@@ -209,7 +208,6 @@ public class SurgicalGestureGuide : MonoBehaviour
 
     private void OnDisable()
     {
-        Debug.Log("[Guide] OnDisable");
         isPlaying = false;
         currentAlpha = 0f;
         targetAlpha = 0f;
@@ -618,7 +616,6 @@ public class SurgicalGestureGuide : MonoBehaviour
 
     public void ShowGuide()
     {
-        Debug.Log($"[Guide] ShowGuide active={gameObject.activeInHierarchy} waypoints={(waypoints == null ? -1 : waypoints.Length)}"); 
         
         EnsureCanvasGroup();
         isPlaying = true;
@@ -656,7 +653,6 @@ public class SurgicalGestureGuide : MonoBehaviour
     public void HideGuide()
     {
         
-        Debug.Log("[Guide] HideGuide");
         targetAlpha = 0f;
         delayTimer = 0f;
 

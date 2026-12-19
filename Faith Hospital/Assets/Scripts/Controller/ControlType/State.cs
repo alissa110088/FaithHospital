@@ -43,6 +43,8 @@ public abstract class State : MonoBehaviour
     protected Coroutine flickerCor;
 
     public Sprite toolImage;
+
+    public bool left;
     
     protected virtual void Start()
     {
