@@ -13,6 +13,7 @@ public class DrawShape : MonoBehaviour
     [SerializeField] private ParticleSystem[] particleToStopWhenEnd;
     [SerializeField] private int errorMargin = 25;
     
+    public bool left;
     public SpriteRenderer[] visualFeedBack;
     
     public List<Vector3> points = new List<Vector3>();
@@ -41,6 +42,7 @@ public class DrawShape : MonoBehaviour
                 _state.enabled = false;
         }
 
+        _state.left = left;
         _state._errorMargin = errorMargin;
         _state._tool = _toolUsed;
         if (isAffliction)
@@ -93,7 +95,7 @@ public class DrawShape : MonoBehaviour
     
     public void OnFinishPlayParticle()
     {
-        if (particleToPlayWhenEnd.Length > 0)
+        if (particleToPlayWhenEnd.Length > 0 && particleToPlayWhenEnd[0] != null)
         {
             foreach (ParticleSystem particle in particleToPlayWhenEnd)
             {
@@ -104,7 +106,7 @@ public class DrawShape : MonoBehaviour
 
     public void OnFinishStopParticle()
     {
-        if (particleToStopWhenEnd.Length > 0)
+        if (particleToStopWhenEnd.Length > 0 && particleToStopWhenEnd[0] != null)
         {
             foreach (ParticleSystem particle in particleToStopWhenEnd)
             {

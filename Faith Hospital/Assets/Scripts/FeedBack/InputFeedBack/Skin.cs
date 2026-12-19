@@ -153,9 +153,15 @@ public class Skin : Organs
 
         if (numFermeture >= 1)
         {
-            if(hand != null)
+            if (hand != null && !pState.left)
+            {
                 hand.transform.position += Vector3.right * Time.deltaTime * _speedHand;
-            
+            }
+            else if (hand != null)
+            {
+                hand.transform.position -= Vector3.right * Time.deltaTime * _speedHand;
+            }
+
             float w = toStartValue - pPourcentage * numToAdd;
             blendShape.SetBlendShapeWeight(0, Mathf.Clamp(w, 0f, 100f));
         }
