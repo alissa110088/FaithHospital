@@ -73,25 +73,11 @@ public class PatientManager : MonoBehaviour
     private IEnumerator WaitBeforeStart()
     {
         yield return new WaitForSeconds(0.5f);
-        UpdateLayers();
+        StartCoroutine(UpdateLayers());
     }
 
     private void Update()
     {
-        timer += Time.deltaTime;
-        
-        if (!CameraWellPlaced && _currentCameraSettings != null)
-        {
-            Transform cam = Camera.main.transform;
-            cam.localPosition = Vector3.MoveTowards(cam.localPosition, _currentCameraSettings.Position, Time.deltaTime * 5);
-
-            if (Vector3.Distance(cam.localPosition, _currentCameraSettings.Position) < 0.01f)
-            {
-                cam.localPosition = _currentCameraSettings.Position;
-                CameraShake.Instance.UpdatePos(cam.transform.position);
-                CameraWellPlaced = true;
-            }
-        }
     }
 
     private void OnDisable()
@@ -141,8 +127,20 @@ public class PatientManager : MonoBehaviour
         Controller.Instance.SwitchState(toolInUsed);
     }
 
-    private void UpdateLayers(bool isAfterAffliction = false)
+    private IEnumerator UpdateLayers(bool isAfterAffliction = false)
     {
+        foreach (CameraSettings camSettings in _cameraSettings)
+        {
+            if (camSettings.layer == _currentLayer)
+            {
+                _currentCameraSettings = camSettings;
+                Camera.main.DOFieldOfView(_currentCameraSettings.fieldOfView, 1f);
+                CameraWellPlaced = false;
+                yield return StartCoroutine(CameraMovement());
+                break;
+            }
+        }
+        
         for (int i = 0; i < _layers.Count; i++)
         {
             if (_layers[i].Count == 0 && i == _currentLayer - 1)
@@ -174,22 +172,10 @@ public class PatientManager : MonoBehaviour
             Controller.Instance.Refresh();
         }
 
-
-        foreach (CameraSettings camSettings in _cameraSettings)
-        {
-            if (camSettings.layer == _currentLayer)
-            {
-                _currentCameraSettings = camSettings;
-                Camera.main.DOFieldOfView(_currentCameraSettings.fieldOfView, 1f);
-                CameraWellPlaced = false;
-                return;
-            }
-        }
-
         _organCollector.isNew = false;
 
         if (_organsToPut.organLayerPairings.Length == 0)
-            return;
+            yield break;
 
         foreach (OrganLayerPairing organs in _organsToPut.organLayerPairings)
         {
@@ -198,17 +184,37 @@ public class PatientManager : MonoBehaviour
                 if (isAfterAffliction)
                 {
                     _organCollector.isNew = true;
-                    return;
+                    yield break;
                 }
 
                 currentLayerPairing = organs;
                 _numToInstantiate = organs.num;
                 _organCollector.InstantiateOrgan(organs.organ, organs.nameOrgan, organs.Nextlayer);
-                return;
+                yield break;
             }
         }
     }
 
+    private IEnumerator CameraMovement()
+    {
+        timer += Time.deltaTime;
+        
+        while (!CameraWellPlaced && _currentCameraSettings != null)
+        {
+            Transform cam = Camera.main.transform;
+            cam.localPosition = Vector3.MoveTowards(cam.localPosition, _currentCameraSettings.Position, Time.deltaTime * 5);
+
+            if (Vector3.Distance(cam.localPosition, _currentCameraSettings.Position) < 0.01f)
+            {
+                cam.localPosition = _currentCameraSettings.Position;
+                CameraShake.Instance.UpdatePos(cam.transform.position);
+                CameraWellPlaced = true;
+            }
+
+            yield return null;
+        }
+    }
+    
     public void AfflictionInterruption(DrawShape drawShape)
     {
         for (int i = 0; i < _layers.Count; i++)
@@ -232,13 +238,13 @@ public class PatientManager : MonoBehaviour
         if (_state._drawShape._nextLayer == -1)
         {
             _state.enabled = false;
-            UpdateLayers(true);
+            StartCoroutine(UpdateLayers(true));
             return;
         }
 
         currentLayerPairing = null;
         _currentLayer = _state._drawShape._nextLayer;
-        UpdateLayers();
+        StartCoroutine(UpdateLayers());
     }
 
     private void UnlockNextLayer(int pNextLayer)
@@ -253,7 +259,7 @@ public class PatientManager : MonoBehaviour
 
         currentLayerPairing = null;
         _currentLayer = pNextLayer;
-        UpdateLayers();
+        StartCoroutine(UpdateLayers());
     }
 
     public IEnumerator OnSurgeryOver()

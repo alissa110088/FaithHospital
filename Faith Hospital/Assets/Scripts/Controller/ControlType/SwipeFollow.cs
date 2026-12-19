@@ -52,13 +52,21 @@ public class SwipeFollow : State
         }
         else
         {
+            bool allPlaying = true;
             for (int i = 0; i <  PatientManager.Instance.stitch.Length; i++)
             {
                 if (!PatientManager.Instance.stitch[i].isPlaying)
                 {
                     _guide = PatientManager.Instance.stitch[i];
+                    allPlaying = false;
                     break;
                 }
+            }
+
+            if (allPlaying)
+            {
+                PatientManager.Instance.stitch[0].HideGuide();
+                _guide = PatientManager.Instance.stitch[0];
             }
         }
 
@@ -265,7 +273,6 @@ public class SwipeFollow : State
             {
                 if (CheckOperationEnded())
                 {
-                    Debug.Log("finished");
                     _guide.HideGuide();
                     Controller.OnInputValidate?.Invoke(true, this);
                     _patternValidated = true;
