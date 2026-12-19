@@ -84,6 +84,7 @@ public class ChoicePatient : MonoBehaviour
     public void PatientChosen(PatientContainer patient)
     {
         int indexOp = patientContainerInstance.IndexOf(patient);
+        Debug.Log("button Clicked");
         StartCoroutine(GameManager.Instance.StartLevel(patientSo[indexOp]));
     }
 
