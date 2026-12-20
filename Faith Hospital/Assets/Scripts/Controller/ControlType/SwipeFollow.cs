@@ -132,7 +132,7 @@ public class SwipeFollow : State
             {
                 _countGrouped++;
             }
-
+            
             inputManager = pInputManager;
             inputManager.onToucheStart += TouchStarted;
             inputManager.onToucheEnd += TouchEnded;
@@ -178,9 +178,18 @@ public class SwipeFollow : State
 
     private void TouchEnded()
     {
+        if (_tool == ToolsEnum.needle)
+        {
+            SoundManager.Instance.StopSFX(SoundManager.Instance.inpt_Aiguille_Process);
+        }
+        else
+        {
+            SoundManager.Instance.StopSFX(SoundManager.Instance.inpt_Scalpelle_Process);
+        }
+        
         if (!_drawShape.isActiveAndEnabled)
             return;
-
+        
         _touching = false;
         _canStart = false;
         _currentPoint = _points[0];
@@ -218,6 +227,15 @@ public class SwipeFollow : State
         if (!_touching || float.IsInfinity(pPos.x) || float.IsInfinity(pPos.y) || _patternValidated)
             return;
 
+        if (_tool == ToolsEnum.needle && !SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Aiguille_Process))
+        {
+            SoundManager.Instance.PlaySFX(SoundManager.Instance.inpt_Aiguille_Process, true);
+        }
+        else if(!SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Scalpelle_Process) && _tool == ToolsEnum.scalpel)
+        {
+            SoundManager.Instance.PlaySFX(SoundManager.Instance.inpt_Scalpelle_Process, true);
+        }
+        
         Ray ray = Camera.main.ScreenPointToRay(pPos);
         Plane plane = new Plane(Vector3.up, _drawShape.transform.position);
         if (!plane.Raycast(ray, out float enter))

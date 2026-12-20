@@ -344,24 +344,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3007bd308ec138642b0a56cd15e94c52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
-  select_Tool_Scalpel: {fileID: 0}
-  inpt_Scalpelle_Process: {fileID: 0}
-  inpt_Scalpelle_Finish: {fileID: 0}
-  select_Tool_Marteau: {fileID: 0}
-  Inpt_Marteau_Smash: {fileID: 0}
-  select_Tool_Aiguille: {fileID: 0}
-  inpt_Aiguille_Process: {fileID: 0}
-  inpt_Aiguille_Finish: {fileID: 0}
-  select_Tool_Mains: {fileID: 0}
-  inpt_Mains: {fileID: 0}
-  slide_Tools_Open: {fileID: 0}
-  slide_Tools_Close: {fileID: 0}
-  Ui_Click: []
-  clock_Ticktack: {fileID: 0}
-  clock_Ding: {fileID: 0}
-  grunt: []
-  scream: []
-  ambient: {fileID: 0}
+  select_Tool_Scalpel: {fileID: 8300000, guid: 8913a68c50eeb3a45bddb2cdd0d3482c, type: 3}
+  inpt_Scalpelle_Process: {fileID: 8300000, guid: e3ef4af4ac8086d459425c198becc2b8, type: 3}
+  inpt_Scalpelle_Finish: {fileID: 8300000, guid: d9d78708cf0dcdd48bc44087212aa4c2, type: 3}
+  select_Tool_Marteau: {fileID: 8300000, guid: 0454703a87dd76740aa268a95a71328d, type: 3}
+  Inpt_Marteau_Smash: {fileID: 8300000, guid: fdf5fd6b787b6ae47ab76ae4b97d1aa2, type: 3}
+  select_Tool_Aiguille: {fileID: 8300000, guid: 1bcfc84e71a6b4546ba42ad523621cae, type: 3}
+  inpt_Aiguille_Process: {fileID: 8300000, guid: b0a546c4a3b30ed4482ecd5efd79bcac, type: 3}
+  inpt_Aiguille_Finish: {fileID: 8300000, guid: 171fb29ed487f334fb01091a95cbfb9a, type: 3}
+  select_Tool_Mains: {fileID: 8300000, guid: 8dddf68d07b32da4e9da078d2a8ecf0e, type: 3}
+  inpt_Mains: {fileID: 8300000, guid: b7c744c76a27a53449bd1f4d72ae6477, type: 3}
+  slide_Tools_Open: {fileID: 8300000, guid: a5bff84b2ec5ef84c9af042336670294, type: 3}
+  slide_Tools_Close: {fileID: 8300000, guid: 3ee49806dabffec4e9f34a378bce4ec0, type: 3}
+  Ui_Click:
+  - {fileID: 8300000, guid: ff00ed7d73f47b4449cc946c678a9559, type: 3}
+  clock_Ticktack: {fileID: 8300000, guid: 745d4b9e1e62c6345a3f8fe9a59d693f, type: 3}
+  clock_Ding: {fileID: 8300000, guid: 216c2b654ddd83f40b748c0d900d6d31, type: 3}
+  grunt:
+  - {fileID: 8300000, guid: 094c3830171a77d498ea3d3ee476adb4, type: 3}
+  - {fileID: 8300000, guid: 4b48a3c38e5a40d4e9c18e3f0e421b8a, type: 3}
+  - {fileID: 8300000, guid: 72789264cc7a5974892dad2371ce2822, type: 3}
+  scream:
+  - {fileID: 8300000, guid: 5909a5f4261588842b3d677d6e8bdc78, type: 3}
+  - {fileID: 8300000, guid: 19a324753758283418aec0e073cf4ad1, type: 3}
+  - {fileID: 8300000, guid: c40ad041da84d924e8f9d1aaa2c7b428, type: 3}
+  ambient: {fileID: 8300000, guid: 5826241f676457e46b2e363507856fca, type: 3}
   music: {fileID: 0}
   audio_source_Music: {fileID: 105892557}
   audio_source_Ambient: {fileID: 105892556}

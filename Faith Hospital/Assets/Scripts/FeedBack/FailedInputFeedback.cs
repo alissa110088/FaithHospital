@@ -24,9 +24,12 @@ public class FailedInputFeedback
     private Animator playerAnimator;
     private String[] failTrigger = new[] { "TriggerTwitch", "TriggerSpasm", "TriggerEasterEgg" };
     private string deathTrigger = "TriggerDeath";
+    private SoundManager soundManager;
+    private float timer;
 
     private void Start()
     {
+        soundManager = SoundManager.Instance;
         PatientManager.Instance.OnOperationFinished += OnOperationEnded;
         Controller.OnInputValidate += OnAfflictionFinished;
         
@@ -76,6 +79,17 @@ public class FailedInputFeedback
     {
         if (currentPatientBlood != null)
         {
+            timer += Time.deltaTime;
+            if (timer >= 5)
+            {
+                timer = 0;
+                int rdm = Random.Range(1, 3);
+                if (rdm == 1)
+                {
+                    soundManager.PlayRandomSFX(soundManager.grunt);
+                }
+            }
+            
             failedSlider.SetBloodNormalized(currentPatientBlood.currentBloodLevel);
 
             if (isInAfflictionStage)
@@ -149,6 +163,16 @@ public class FailedInputFeedback
         
         cam.StartShake();
         failedSlider.PlayDamageFeedback();
+        
+        foreach (AudioClip audio in soundManager.scream)
+        {
+            if (soundManager.IsPlaying(audio))
+            {
+                return;
+            }
+        }
+        
+        soundManager.PlayRandomSFX(soundManager.scream);
     }
 
     private void OnDead(PatientBloodLevel bloodLevel)

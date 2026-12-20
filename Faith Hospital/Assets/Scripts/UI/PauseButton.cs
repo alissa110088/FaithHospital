@@ -10,6 +10,7 @@ public class PauseButton : MonoBehaviour
     }
     public void OnClick()
     {
+        SoundManager.Instance.PlayRandomSFX(SoundManager.Instance.Ui_Click);
         StartCoroutine(WaitButton());
     }
 

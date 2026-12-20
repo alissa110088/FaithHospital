@@ -33,7 +33,7 @@
         private OperationsSO currentOperation;
         private MetaManager metaManager;
         private bool clicked;
-
+        private SoundManager soundManager;
         public static GameManager Instance { get; private set; }
 
         private void Awake()
@@ -51,6 +51,7 @@
             OnTimerEnded += OnTimerDone;
             StartCoroutine(WaitTransi());
             
+            soundManager = SoundManager.Instance;
             Screen.orientation = ScreenOrientation.Portrait;
             Screen.autorotateToPortrait = true;
             Screen.autorotateToPortraitUpsideDown = false;
@@ -92,6 +93,7 @@
             timer = metaManager.timer;
             timer.OnMetaLoaded();
             timer.StartTimer();
+            soundManager.PlayAmbiantLoop(soundManager.ambient);                     
             StartCoroutine(metaManager.ChangeDay(remainingSurgery, patientsBloodLevelList));
         }
 
@@ -338,6 +340,7 @@
 
         private void OnTimerDone()
         {
+            soundManager.StopSFX(soundManager.clock_Ticktack);
             if (SceneManager.GetActiveScene().name == "MetaGame")
             {
                 timer.StartTimer();

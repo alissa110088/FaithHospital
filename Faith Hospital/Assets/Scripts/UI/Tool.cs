@@ -19,7 +19,7 @@ public class Tool : MonoBehaviour, IPointerDownHandler
     private float blinkSpeed = 0.3f;
     private Coroutine blinkCor;
     private ToolFeedback toolFeedback;
-
+    private SoundManager soundManager;
 
     private bool isTurn;
 
@@ -44,6 +44,7 @@ public class Tool : MonoBehaviour, IPointerDownHandler
     
     private void Start()
     {
+        soundManager = SoundManager.Instance;
         toolFeedback = GetComponent<ToolFeedback>();
         _icon = GetComponent<Image>();
         normalSprite = _icon.sprite;
@@ -55,6 +56,23 @@ public class Tool : MonoBehaviour, IPointerDownHandler
     {
         if (activeTool != null)
         {
+            if (activeTool._toolsEnum == ToolsEnum.scalpel)
+            {
+                soundManager.PlaySFX(soundManager.inpt_Scalpelle_Finish);
+            }
+            else if (activeTool._toolsEnum == ToolsEnum.hammer)
+            {
+                soundManager.PlaySFX(soundManager.select_Tool_Marteau);
+            }
+            else if (activeTool._toolsEnum == ToolsEnum.needle)
+            {
+                soundManager.PlaySFX(soundManager.inpt_Aiguille_Finish);
+            }
+            else if (activeTool._toolsEnum == ToolsEnum.touch)
+            {
+                soundManager.PlaySFX(soundManager.select_Tool_Mains);
+            }
+            
             activeTool._icon.raycastTarget = true;
             activeTool.toolFeedback.SetNormal();
             Controller.Instance.inputManager.onTouchingPos -= activeTool.PlaceAtTouch;
@@ -69,7 +87,23 @@ public class Tool : MonoBehaviour, IPointerDownHandler
         // {
         //     toolFeedback.SetSelected(); 
         // }
-        
+
+        if (_toolsEnum == ToolsEnum.scalpel)
+        {
+            soundManager.PlaySFX(soundManager.select_Tool_Scalpel);
+        }
+        else if (_toolsEnum == ToolsEnum.hammer)
+        {
+            soundManager.PlaySFX(soundManager.select_Tool_Marteau);
+        }
+        else if (_toolsEnum == ToolsEnum.needle)
+        {
+            soundManager.PlaySFX(soundManager.select_Tool_Aiguille);
+        }
+        else if (_toolsEnum == ToolsEnum.touch)
+        {
+            soundManager.PlaySFX(soundManager.select_Tool_Mains);
+        }
         
         Controller.Instance.SwitchState(_toolsEnum);
         _icon.raycastTarget = false;

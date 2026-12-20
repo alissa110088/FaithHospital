@@ -135,6 +135,11 @@ public class TouchInput : State
             !_drawShape.isActiveAndEnabled || _points.Count < 1)
             return;
 
+        if(!SoundManager.Instance.IsPlaying(SoundManager.Instance.Inpt_Marteau_Smash))
+        {
+            SoundManager.Instance.PlaySFX(SoundManager.Instance.Inpt_Marteau_Smash);
+        }
+        
         Camera cam = Camera.main;
         Ray ray = cam.ScreenPointToRay(pPosition);
         
