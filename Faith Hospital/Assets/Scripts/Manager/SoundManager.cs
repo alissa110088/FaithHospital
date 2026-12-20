@@ -1,48 +1,51 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class SoundManager : MonoBehaviour
 {
     [Header("Scalpel")]
-    [SerializeField] private AudioClip select_Tool_Scalpel;
-    [SerializeField] private AudioClip inpt_Scalpelle_Process;
-    [SerializeField] private AudioClip inpt_Scalpelle_Finish;
-    
+    public AudioClip select_Tool_Scalpel;
+    public AudioClip inpt_Scalpelle_Process;
+    public AudioClip inpt_Scalpelle_Finish;
+
     [Header("Hammer")]
-    [SerializeField] private AudioClip select_Tool_Marteau;
-    [SerializeField] private AudioClip Inpt_Marteau_Smash;
-    
+    public AudioClip select_Tool_Marteau;
+    public AudioClip Inpt_Marteau_Smash;
+
     [Header("Needle")]
-    [SerializeField] private AudioClip select_Tool_Aiguille;
-    [SerializeField] private AudioClip inpt_Aiguille_Process;
-    [SerializeField] private AudioClip inpt_Aiguille_Finish;
-    
+    public AudioClip select_Tool_Aiguille;
+    public AudioClip inpt_Aiguille_Process;
+    public AudioClip inpt_Aiguille_Finish;
+
     [Header("Hand")]
-    [SerializeField] private AudioClip select_Tool_Mains;
-    [SerializeField] private AudioClip inpt_Mains;
-    
+    public AudioClip select_Tool_Mains;
+    public AudioClip inpt_Mains;
+
     [Header("Tool box")]
-    [SerializeField] private AudioClip slide_Tools_Open;
-    [SerializeField] private AudioClip slide_Tools_Close;
-    
+    public AudioClip slide_Tools_Open;
+    public AudioClip slide_Tools_Close;
+
     [Header("UI")]
-    [SerializeField] private AudioClip[] Ui_Click;
-    
+    public AudioClip[] Ui_Click;
+
     [Header("Clock")]
-    [SerializeField] private AudioClip clock_Ticktack;
-    [SerializeField] private AudioClip clock_Ding;
-    
+    public AudioClip clock_Ticktack;
+    public AudioClip clock_Ding;
+
     [Header("Patient")]
-    [SerializeField] private AudioClip[] grunt;
-    [SerializeField] private AudioClip[] scream;
-    
+    public AudioClip[] grunt;
+    public AudioClip[] scream;
+
     [Header("Ambient")]
-    [SerializeField] private AudioClip ambient;
-    
+    public AudioClip ambient;
+
     [Header("Music")]
-    [SerializeField] private AudioClip music;
+    public AudioClip music;
     
+    [SerializeField] private AudioMixerGroup master;
+
     [Header("Audio Source")]
     [SerializeField] private AudioSource audio_source_Music;
     [SerializeField] private AudioSource audio_source_Ambient;
@@ -73,6 +76,7 @@ public class SoundManager : MonoBehaviour
         {
             AudioSource source = gameObject.AddComponent<AudioSource>();
             audio_source_SFX.Add(source);
+            source.outputAudioMixerGroup = master;
             source.enabled = false;
         }
     }
@@ -94,9 +98,16 @@ public class SoundManager : MonoBehaviour
         AudioSource source = gameObject.AddComponent<AudioSource>();
         audio_source_SFX.Add(source);
         source.loop = isLoop;
+        source.outputAudioMixerGroup = master;
         source.clip = clip;
         source.Play();
         StartCoroutine(StartSFX(source));
+    }
+
+    public void PlayRandomSFX(AudioClip[] clip)
+    {
+        AudioClip audio = clip[Random.Range(0, clip.Length)];
+        PlaySFX(audio);
     }
 
     public void StopSFX(AudioClip clip)
@@ -148,6 +159,17 @@ public class SoundManager : MonoBehaviour
     {
         audio_source_Ambient.clip = clip;
         audio_source_Ambient.Play();
+    }
+
+    public bool IsPlaying(AudioClip clip)
+    {
+        foreach (AudioSource audio in audio_source_SFX)
+        {
+            if (audio.clip == clip && audio.isPlaying)
+                return true;
+        }
+
+        return false;
     }
     
     private IEnumerator StartSFX(AudioSource source)

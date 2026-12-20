@@ -112,6 +112,11 @@ public class Grab : State
         _touchStarted = false;
         _firtPos = false;
         _grabbed = null;
+        if(SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Mains))
+        {
+            SoundManager.Instance.StopSFX(SoundManager.Instance.inpt_Mains);
+        }
+        
         if (_rb != null)
         {
             _rb.useGravity = true;
@@ -125,6 +130,11 @@ public class Grab : State
         if (!_touchStarted || float.IsInfinity(pPosition.x) || float.IsInfinity(pPosition.y))
             return;
 
+        if(!SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Mains))
+        {
+            SoundManager.Instance.PlaySFX(SoundManager.Instance.inpt_Mains, true);
+        }
+        
         if (!_firtPos)
         {
             Ray ray = Camera.main.ScreenPointToRay(pPosition);

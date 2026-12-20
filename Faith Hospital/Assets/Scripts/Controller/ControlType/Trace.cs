@@ -173,6 +173,11 @@ public class Trace : State
 
     private void OnEndTouch()
     {
+        
+        if(SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Mains))
+        {
+            SoundManager.Instance.StopSFX(SoundManager.Instance.inpt_Mains);
+        }
         inUse = false;
         _start = false;
         _canStart = false;
@@ -211,6 +216,11 @@ public class Trace : State
 
         if (!ScreenToCursorPlane(pPosition, out Vector3 worldPos))
             return;
+        
+        if(!SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Mains))
+        {
+            SoundManager.Instance.PlaySFX(SoundManager.Instance.inpt_Mains, true);
+        }
 
         Vector3 pos = transform.position;
 

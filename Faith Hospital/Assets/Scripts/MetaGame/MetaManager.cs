@@ -96,6 +96,7 @@ public class MetaManager : MonoBehaviour
         quotaManager.SetQuota( gameManager.operationDay.operationsSettings[currentDay - 1].quota);
         ResetCam();
         daySystem.FinishShowDay();
+        SoundManager.Instance.PlaySFX(SoundManager.Instance.clock_Ticktack, true);
     }
 
     private IEnumerator OnGameOver()

@@ -30,6 +30,7 @@ public class EndScreen : MonoBehaviour
     
     public void OnClick()
     {
+        SoundManager.Instance.PlayRandomSFX(SoundManager.Instance.Ui_Click);
         PatientBloodLevel.UnblockAllDownfall();
         GameManager.Instance.OpEnded();
     }
