@@ -45,7 +45,7 @@
             }
 
             Instance = this;
-            DontDestroyOnLoad(gameObject);
+            DontDestroyOnLoad(gameObject);                  
 
             DebugManager.instance.enableRuntimeUI = false;
             OnTimerEnded += OnTimerDone;

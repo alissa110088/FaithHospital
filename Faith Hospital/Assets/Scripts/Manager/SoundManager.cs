@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class SoundManager : MonoBehaviour
 {
@@ -42,6 +43,8 @@ public class SoundManager : MonoBehaviour
 
     [Header("Music")]
     public AudioClip music;
+    
+    [SerializeField] private AudioMixerGroup master;
 
     [Header("Audio Source")]
     [SerializeField] private AudioSource audio_source_Music;
@@ -73,6 +76,7 @@ public class SoundManager : MonoBehaviour
         {
             AudioSource source = gameObject.AddComponent<AudioSource>();
             audio_source_SFX.Add(source);
+            source.outputAudioMixerGroup = master;
             source.enabled = false;
         }
     }
@@ -94,6 +98,7 @@ public class SoundManager : MonoBehaviour
         AudioSource source = gameObject.AddComponent<AudioSource>();
         audio_source_SFX.Add(source);
         source.loop = isLoop;
+        source.outputAudioMixerGroup = master;
         source.clip = clip;
         source.Play();
         StartCoroutine(StartSFX(source));
