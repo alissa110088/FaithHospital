@@ -3091,6 +3091,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4524857896288888583, guid: 0825284ee2a0ba149ae18ad7bbec8b6c, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 5934867436111037313, guid: 0825284ee2a0ba149ae18ad7bbec8b6c, type: 3}
       propertyPath: m_LocalScale.x
       value: 454.70508
@@ -5844,6 +5848,7 @@ MonoBehaviour:
   _errorMargin: 25
   _points: []
   toolImage: {fileID: 0}
+  left: 0
   _organCollector: {fileID: 33473354369882938}
 --- !u!114 &7332325484815506094
 MonoBehaviour:

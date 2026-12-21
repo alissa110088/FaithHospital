@@ -39,6 +39,7 @@ public class PatientBloodLevel
 
     public void BlockDownfall()
     {
+        Debug.Log("blocked");
         block = true;
     }
     
@@ -46,6 +47,7 @@ public class PatientBloodLevel
     {
         foreach (PatientBloodLevel pbLevel in patientBloodLevels)
         {
+            Debug.Log("all blocked");
             pbLevel.block = true;
         }
     }

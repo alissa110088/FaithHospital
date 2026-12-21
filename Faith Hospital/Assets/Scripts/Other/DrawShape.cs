@@ -22,11 +22,13 @@ public class DrawShape : MonoBehaviour
     public bool _groupped;
     public int _nextLayer;
     public bool isLast;
-    
+    private Camera cam;
     [HideInInspector] public List<Vector3> pointsUI = new List<Vector3>();
     
     private void OnEnable()
     {
+        cam = VirtualCamera.Instance.GetComponent<Camera>();
+        
         // Ne crée l'état qu'une seule fois
         if (_state == null)
         {
@@ -53,7 +55,7 @@ public class DrawShape : MonoBehaviour
     {
         pointsUI.Clear();
 
-        Camera cam = Camera.main;
+        
         RectTransform canvasRect = PatientManager.Instance.canvasOperation.transform as RectTransform;
         if (cam == null || canvasRect == null || points.Count < 2)
         {

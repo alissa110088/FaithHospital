@@ -254,10 +254,8 @@
                 timeBeforeNext -= Time.deltaTime;
             }
 
-            if (timeBeforeNext <= 0)
+            if (timeBeforeNext <= 0 && remainingSurgery.Count < 3)
             {
-                if (remainingSurgery.Count >= 3)
-                    return;
                 
                 List<OperationsSO> poolOperation = operationDay.operationsSettings[MetaManager.currentDay - 1].poolOperation;
 

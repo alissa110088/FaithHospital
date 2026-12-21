@@ -10,6 +10,7 @@ public class SwipeFollow : State
     private Vector3 _lastPos;
     private Vector3 _pos;
     private float _currentDistance;
+    private bool isAffliction;
 
     private SwipeSettings _swipeSettings;
 
@@ -101,7 +102,6 @@ public class SwipeFollow : State
     protected override void Start()
     {
         base.Start();
-        _range = 200f;
         Controller.OnInputValidate += DisableImage;
 
         _swipeSettings = _inputSettings as SwipeSettings;
@@ -141,6 +141,10 @@ public class SwipeFollow : State
             if (_drawShape.isActiveAndEnabled)
             {
                 _points = _drawShape.points;
+                if (_drawShape.isAffliction)
+                    _points = _drawShape.pointsUI;
+
+                isAffliction = _drawShape.isAffliction;
                 CalculateTotalDistance();
             }
 
@@ -227,21 +231,44 @@ public class SwipeFollow : State
         if (!_touching || float.IsInfinity(pPos.x) || float.IsInfinity(pPos.y) || _patternValidated)
             return;
 
-        if (_tool == ToolsEnum.needle && !SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Aiguille_Process))
+        Vector3 worldPos3;
+
+        if (!isAffliction)
         {
-            SoundManager.Instance.PlaySFX(SoundManager.Instance.inpt_Aiguille_Process, true);
+            if (_tool == ToolsEnum.needle &&
+                !SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Aiguille_Process))
+            {
+                SoundManager.Instance.PlaySFX(SoundManager.Instance.inpt_Aiguille_Process, true);
+            }
+            else if (!SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Scalpelle_Process) &&
+                     _tool == ToolsEnum.scalpel)
+            {
+                SoundManager.Instance.PlaySFX(SoundManager.Instance.inpt_Scalpelle_Process, true);
+            }
+
+            Ray ray = Camera.main.ScreenPointToRay(pPos);
+            Plane plane = new Plane(Vector3.up, _drawShape.transform.position);
+            if (!plane.Raycast(ray, out float enter))
+                return;
+
+            worldPos3 = ray.GetPoint(enter);
         }
-        else if(!SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Scalpelle_Process) && _tool == ToolsEnum.scalpel)
+
+        else
         {
-            SoundManager.Instance.PlaySFX(SoundManager.Instance.inpt_Scalpelle_Process, true);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                PatientManager.Instance.canvasOperation.transform as RectTransform,
+                pPos,
+                null,
+                out Vector2 localPosition
+            );
+
+            worldPos3 = new Vector3(
+                localPosition.x,
+                0f,
+                localPosition.y
+            );
         }
-        
-        Ray ray = Camera.main.ScreenPointToRay(pPos);
-        Plane plane = new Plane(Vector3.up, _drawShape.transform.position);
-        if (!plane.Raycast(ray, out float enter))
-            return;
-        
-        Vector3 worldPos3 = ray.GetPoint(enter);
 
         if (_points == null || _points[0] == null)
             return;

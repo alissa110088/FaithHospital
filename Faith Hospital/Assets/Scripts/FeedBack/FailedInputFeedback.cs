@@ -1,199 +1,200 @@
-using System;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.Serialization;
-using UnityEngine.UI;
-using Random = UnityEngine.Random;
+    using System;
+    using System.Collections.Generic;
+    using UnityEngine;
+    using UnityEngine.Serialization;
+    using UnityEngine.UI;
+    using Random = UnityEngine.Random;
 
-public class FailedInputFeedback
-    : MonoBehaviour
-{
-    [FormerlySerializedAs("_failedSlider")] [SerializeField]
-    private BloodGaugeFeedback failedSlider;
-
-    [SerializeField] private int numEventDuringGame;
-    [SerializeField] private DrawShape[] afflictions;
-    [SerializeField] private List<ListObject> visualAffliction;
-
-    private List<float> afflictionStage = new List<float>();
-    private int afflictionIndex = 0;
-    private CameraShake cam;
-    public bool isInAfflictionStage = false;
-    private int energyLostFromStart = 0;
-    public PatientBloodLevel currentPatientBlood;
-    private Animator playerAnimator;
-    private String[] failTrigger = new[] { "TriggerTwitch", "TriggerSpasm", "TriggerEasterEgg" };
-    private string deathTrigger = "TriggerDeath";
-    private SoundManager soundManager;
-    private float timer;
-
-    private void Start()
+    public class FailedInputFeedback
+        : MonoBehaviour
     {
-        soundManager = SoundManager.Instance;
-        PatientManager.Instance.OnOperationFinished += OnOperationEnded;
-        Controller.OnInputValidate += OnAfflictionFinished;
-        
-        failedSlider.PlayAppearAnimation();
+        [FormerlySerializedAs("_failedSlider")] [SerializeField]
+        private BloodGaugeFeedback failedSlider;
 
-        if (afflictions.Length > 0)
+        [SerializeField] private int numEventDuringGame;
+        [SerializeField] private DrawShape[] afflictions;
+        [SerializeField] private List<ListObject> visualAffliction;
+
+        private List<float> afflictionStage = new List<float>();
+        private int afflictionIndex = 0;
+        private CameraShake cam;
+        public bool isInAfflictionStage = false;
+        private int energyLostFromStart = 0;
+        public PatientBloodLevel currentPatientBlood;
+        private Animator playerAnimator;
+        private String[] failTrigger = new[] { "TriggerTwitch", "TriggerSpasm", "TriggerEasterEgg" };
+        private string deathTrigger = "TriggerDeath";
+        private SoundManager soundManager;
+        private float timer;
+
+        private void Start()
         {
-            for (int i = 0; i < numEventDuringGame; i++)
+            soundManager = SoundManager.Instance;
+            PatientManager.Instance.OnOperationFinished += OnOperationEnded;
+            Controller.OnInputValidate += OnAfflictionFinished;
+            
+            failedSlider.PlayAppearAnimation();
+
+            if (afflictions.Length > 0)
             {
-                float num = Random.Range(0, 1);
-                afflictionStage.Add(num);
+                for (int i = 0; i < numEventDuringGame; i++)
+                {
+                    float num = Random.Range(0.1f, 0.99f); 
+                    afflictionStage.Add(num);
+                }
+            }
+
+            // if (afflictions.Length > 0)
+            // {
+            //     foreach (DrawShape affliction in afflictions)
+            //     {
+            //         affliction.enabled = false;
+            //     }
+            // }
+
+            Controller.OnInputNotValidate += OnFailed;
+            cam = Camera.main.GetComponent<CameraShake>();
+            playerAnimator = PatientManager.Instance.playerAnimator;
+
+            if (GameManager.Instance != null)
+            {
+                currentPatientBlood = GameManager.Instance.currentPatientBlood;
+            }
+            
+            PatientBloodLevel.onBloodDead += OnDead;
+
+            if (cam == null)
+                Debug.Log("NO CAMERE SHAKE FOUND");
+        }
+
+        private void OnDestroy()
+        {
+            PatientManager.Instance.OnOperationFinished -= OnOperationEnded;
+            Controller.OnInputValidate -= OnAfflictionFinished;
+            Controller.OnInputNotValidate -= OnFailed;
+            PatientBloodLevel.onBloodDead -= OnDead;
+        }
+
+        private void Update()
+        {
+            if (currentPatientBlood != null)
+            {
+                timer += Time.deltaTime;
+                if (timer >= 5)
+                {
+                    timer = 0;
+                    int rdm = Random.Range(1, 3);
+                    if (rdm == 1)
+                    {
+                        soundManager.PlayRandomSFX(soundManager.grunt);
+                    }
+                }
+
+                Debug.Log(currentPatientBlood.currentBloodLevel);
+                failedSlider.SetBloodNormalized(currentPatientBlood.currentBloodLevel);
+
+                if (isInAfflictionStage)
+                    return;
+
+                for (int i = 0; i < afflictionStage.Count; i++)
+                {
+                    if (afflictionStage[i] >=  currentPatientBlood.currentBloodLevel - 0.05f &&
+                        afflictionStage[i] <=currentPatientBlood.currentBloodLevel + 0.05f)
+                    {
+                        afflictionIndex = Random.Range(0, afflictions.Length);
+
+                        afflictionStage.RemoveAt(i);
+                        DrawShape affliction = afflictions[afflictionIndex];
+                        affliction.enabled = true;
+                        affliction.gameObject.SetActive(true);
+
+                        if (visualAffliction[afflictionIndex].afflictionsVisual[0] != null)
+                        {
+                            foreach (GameObject visual in visualAffliction[afflictionIndex].afflictionsVisual)
+                            {
+                                visual.SetActive(true);
+                            }
+                        }
+
+                        affliction._state._errorMargin = 100;
+                        State._countGrouped = 0;
+                        affliction._state.ResetState();
+                        PatientManager.Instance.AfflictionInterruption(affliction);
+                        isInAfflictionStage = true;
+                        Controller.Instance.SwitchState(ToolsEnum.all);
+                        break;
+                    }
+                }
             }
         }
 
-        // if (afflictions.Length > 0)
-        // {
-        //     foreach (DrawShape affliction in afflictions)
-        //     {
-        //         affliction.enabled = false;
-        //     }
-        // }
-
-        Controller.OnInputNotValidate += OnFailed;
-        cam = Camera.main.GetComponent<CameraShake>();
-        playerAnimator = PatientManager.Instance.playerAnimator;
-
-        if (GameManager.Instance != null)
+        private void OnAfflictionFinished(bool pIsGrouped, State _state = null)
         {
-            currentPatientBlood = GameManager.Instance.currentPatientBlood;
-        }
-        
-        PatientBloodLevel.onBloodDead += OnDead;
-
-        if (cam == null)
-            Debug.Log("NO CAMERE SHAKE FOUND");
-    }
-
-    private void OnDestroy()
-    {
-        PatientManager.Instance.OnOperationFinished -= OnOperationEnded;
-        Controller.OnInputValidate -= OnAfflictionFinished;
-        Controller.OnInputNotValidate -= OnFailed;
-        PatientBloodLevel.onBloodDead -= OnDead;
-    }
-
-    private void Update()
-    {
-        if (currentPatientBlood != null)
-        {
-            timer += Time.deltaTime;
-            if (timer >= 5)
+            if (_state._drawShape._nextLayer == -1)
             {
-                timer = 0;
-                int rdm = Random.Range(1, 3);
-                if (rdm == 1)
+                isInAfflictionStage = false;
+                PatientManager.Instance.RefreshCurrentTool();
+
+                if (visualAffliction[afflictionIndex].afflictionsVisual[0] != null)
                 {
-                    soundManager.PlayRandomSFX(soundManager.grunt);
+                    foreach (GameObject visual in visualAffliction[afflictionIndex].afflictionsVisual)
+                    {
+                        visual.SetActive(false);
+                    }
+                }
+            }
+        }
+
+        private void OnFailed()
+        {
+            // if (isInAfflictionStage)
+            //     return;
+
+            if (currentPatientBlood != null)
+                currentPatientBlood.OnFail();
+            
+            int numRandom =  Random.Range(0, 100);
+            if(numRandom == 99)
+                playerAnimator.SetTrigger(failTrigger[2]);
+            else
+            {
+                numRandom = Random.Range(0, 2);
+                playerAnimator.SetTrigger(failTrigger[numRandom]);
+            }
+            
+            cam.StartShake();
+            failedSlider.PlayDamageFeedback();
+            
+            foreach (AudioClip audio in soundManager.scream)
+            {
+                if (soundManager.IsPlaying(audio))
+                {
+                    return;
                 }
             }
             
-            failedSlider.SetBloodNormalized(currentPatientBlood.currentBloodLevel);
+            soundManager.PlayRandomSFX(soundManager.scream);
+        }
 
-            if (isInAfflictionStage)
-                return;
-
-            for (int i = 0; i < afflictionStage.Count; i++)
+        private void OnDead(PatientBloodLevel bloodLevel)
+        {
+            if (bloodLevel == currentPatientBlood)
             {
-                if (afflictionStage[i] >= failedSlider.GetFillValue() - 0.05f &&
-                    afflictionStage[i] <= failedSlider.GetFillValue() + 0.05f)
+                playerAnimator.SetTrigger(deathTrigger);
+                if (isInAfflictionStage)
                 {
-                    afflictionIndex = Random.Range(0, afflictions.Length);
-
-                    afflictionStage.RemoveAt(i);
-                    DrawShape affliction = afflictions[afflictionIndex];
-                    affliction.enabled = true;
-                    affliction.gameObject.SetActive(true);
-
-                    if (visualAffliction[afflictionIndex].afflictionsVisual[0] != null)
+                    foreach (GameObject visual in visualAffliction[afflictionIndex].afflictionsVisual)
                     {
-                        foreach (GameObject visual in visualAffliction[afflictionIndex].afflictionsVisual)
-                        {
-                            visual.SetActive(true);
-                        }
+                        visual.SetActive(false);
                     }
-
-                    affliction._state._errorMargin = 100;
-                    State._countGrouped = 0;
-                    affliction._state.ResetState();
-                    PatientManager.Instance.AfflictionInterruption(affliction);
-                    isInAfflictionStage = true;
-                    Controller.Instance.SwitchState(ToolsEnum.all);
-                    break;
+                    afflictions[afflictionIndex].gameObject.SetActive(false);
                 }
             }
         }
-    }
 
-    private void OnAfflictionFinished(bool pIsGrouped, State _state = null)
-    {
-        if (_state._drawShape._nextLayer == -1)
+        private float OnOperationEnded()
         {
-            isInAfflictionStage = false;
-            PatientManager.Instance.RefreshCurrentTool();
-
-            if (visualAffliction[afflictionIndex].afflictionsVisual[0] != null)
-            {
-                foreach (GameObject visual in visualAffliction[afflictionIndex].afflictionsVisual)
-                {
-                    visual.SetActive(false);
-                }
-            }
+            currentPatientBlood.BlockDownfall();
+            return 1-currentPatientBlood.currentBloodLevel;
         }
     }
-
-    private void OnFailed()
-    {
-        // if (isInAfflictionStage)
-        //     return;
-
-        if (currentPatientBlood != null)
-            currentPatientBlood.OnFail();
-        
-        int numRandom =  Random.Range(0, 100);
-        if(numRandom == 99)
-            playerAnimator.SetTrigger(failTrigger[2]);
-        else
-        {
-            numRandom = Random.Range(0, 2);
-            playerAnimator.SetTrigger(failTrigger[numRandom]);
-        }
-        
-        cam.StartShake();
-        failedSlider.PlayDamageFeedback();
-        
-        foreach (AudioClip audio in soundManager.scream)
-        {
-            if (soundManager.IsPlaying(audio))
-            {
-                return;
-            }
-        }
-        
-        soundManager.PlayRandomSFX(soundManager.scream);
-    }
-
-    private void OnDead(PatientBloodLevel bloodLevel)
-    {
-        if (bloodLevel == currentPatientBlood)
-        {
-            playerAnimator.SetTrigger(deathTrigger);
-            if (isInAfflictionStage)
-            {
-                foreach (GameObject visual in visualAffliction[afflictionIndex].afflictionsVisual)
-                {
-                    visual.SetActive(false);
-                }
-                afflictions[afflictionIndex].gameObject.SetActive(false);
-            }
-        }
-    }
-
-    private float OnOperationEnded()
-    {
-        currentPatientBlood.BlockDownfall();
-        return 1-currentPatientBlood.currentBloodLevel;
-    }
-}
