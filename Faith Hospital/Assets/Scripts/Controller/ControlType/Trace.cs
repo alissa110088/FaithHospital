@@ -219,7 +219,7 @@ public class Trace : State
         
         if(!SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Mains))
         {
-            SoundManager.Instance.PlaySFX(SoundManager.Instance.inpt_Mains, true);
+            SoundManager.Instance.PlaySFX(SoundManager.Instance.inpt_Mains);
         }
 
         Vector3 pos = transform.position;

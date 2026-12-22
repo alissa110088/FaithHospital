@@ -132,7 +132,7 @@ public class Grab : State
 
         if(!SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Mains))
         {
-            SoundManager.Instance.PlaySFX(SoundManager.Instance.inpt_Mains, true);
+            SoundManager.Instance.PlaySFX(SoundManager.Instance.inpt_Mains);
         }
         
         if (!_firtPos)
