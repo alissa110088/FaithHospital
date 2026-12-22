@@ -90,7 +90,6 @@
                     }
                 }
 
-                Debug.Log(currentPatientBlood.currentBloodLevel);
                 failedSlider.SetBloodNormalized(currentPatientBlood.currentBloodLevel);
 
                 if (isInAfflictionStage)

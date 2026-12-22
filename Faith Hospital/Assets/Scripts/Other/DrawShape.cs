@@ -54,7 +54,6 @@ public class DrawShape : MonoBehaviour
     public bool RebuildPointsUI()
     {
         pointsUI.Clear();
-
         
         RectTransform canvasRect = PatientManager.Instance.canvasOperation.transform as RectTransform;
         if (cam == null || canvasRect == null || points.Count < 2)
@@ -65,9 +64,20 @@ public class DrawShape : MonoBehaviour
 
         foreach (Vector3 point in points)
         {
-            Vector3 screenPosition = cam.WorldToScreenPoint(point);
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPosition, null, out Vector2 uiPosition);
-            pointsUI.Add(new Vector3(uiPosition.x, 0f, uiPosition.y));
+            if (isAffliction)
+            {
+                Vector3 screenPosition = cam.WorldToScreenPoint(point);
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPosition, null,
+                    out Vector2 uiPosition);
+                pointsUI.Add(new Vector3(uiPosition.x, 0f, uiPosition.y));
+            }
+            else
+            {
+                cam = Camera.main;
+                Vector3 screenPosition = cam.WorldToScreenPoint(point);
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPosition, null, out Vector2 uiPosition);
+                pointsUI.Add(new Vector3(uiPosition.x, 0f, uiPosition.y));
+            }
         }
         return true;
     }
