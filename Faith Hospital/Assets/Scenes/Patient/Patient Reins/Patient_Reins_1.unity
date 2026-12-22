@@ -1197,6 +1197,30 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 925
       objectReference: {fileID: 0}
+    - target: {fileID: 2652522795076787450, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: 'afflictions.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2015161061}
+    - target: {fileID: 2652522795076787450, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: 'visualAffliction.Array.data[0].afflictionsVisual.Array.data[0]'
+      value: 
+      objectReference: {fileID: 214693976}
+    - target: {fileID: 2652522795076787450, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: 'visualAffliction.Array.data[0].afflictionsVisual.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1120055324}
+    - target: {fileID: 2652522795076787450, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: 'visualAffliction.Array.data[0].afflictionsVisual.Array.data[2]'
+      value: 
+      objectReference: {fileID: 639895199}
+    - target: {fileID: 2652522795076787450, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: 'visualAffliction.Array.data[0].afflictionsVisual.Array.data[3]'
+      value: 
+      objectReference: {fileID: 462330155}
+    - target: {fileID: 2652522795076787450, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: 'visualAffliction.Array.data[0].afflictionsVisual.Array.data[4]'
+      value: 
+      objectReference: {fileID: 339435419}
     - target: {fileID: 2937224999237456288, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 390
@@ -1641,17 +1665,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 639895199}
   m_CullTransparentMesh: 1
---- !u!114 &690558954 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 842010204065095106, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
-  m_PrefabInstance: {fileID: 573454713}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f07ec271beac77e4ebf6ba4581e641d4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SurgicalGestureGuide
 --- !u!1001 &838087025
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5678,7 +5691,7 @@ MonoBehaviour:
   - {fileID: 1823674535}
   - {fileID: 1732626529}
   - {fileID: 100981788}
-  chiffon: {fileID: 690558954}
+  chiffon: {fileID: 0}
   playerAnimator: {fileID: 0}
   choicePatient: {fileID: 573454714}
   canvasOperation: {fileID: 1757513854}

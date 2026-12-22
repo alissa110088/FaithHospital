@@ -171,6 +171,7 @@ MonoBehaviour:
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 542086227}
   - {fileID: 0}
@@ -1084,6 +1085,7 @@ MonoBehaviour:
   - {fileID: 23547388}
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 380517376}
   points:
@@ -2455,6 +2457,7 @@ MonoBehaviour:
   - {fileID: 348522646}
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 277748284}
   points:
@@ -2692,6 +2695,10 @@ PrefabInstance:
       value: Canvas
       objectReference: {fileID: 0}
     - target: {fileID: 1043564196858557407, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: 'afflictions.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1253578100}
+    - target: {fileID: 2652522795076787450, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: 'afflictions.Array.data[0]'
       value: 
       objectReference: {fileID: 1253578100}

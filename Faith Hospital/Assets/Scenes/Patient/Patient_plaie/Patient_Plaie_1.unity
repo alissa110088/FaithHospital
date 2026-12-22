@@ -174,6 +174,7 @@ MonoBehaviour:
   - {fileID: 1967641842}
   - {fileID: 1624342986}
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 542086227}
   points:
@@ -808,6 +809,7 @@ MonoBehaviour:
   - {fileID: 1624342986}
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 380517376}
   points:
@@ -2590,6 +2592,7 @@ MonoBehaviour:
   - {fileID: 1967641842}
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 277748284}
   points:
@@ -2831,6 +2834,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1043564196858557407, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: 'afflictions.Array.data[0]'
+      value: 
+      objectReference: {fileID: 485319352}
+    - target: {fileID: 2652522795076787450, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: 'afflictions.Array.data[0]'
       value: 
       objectReference: {fileID: 485319352}

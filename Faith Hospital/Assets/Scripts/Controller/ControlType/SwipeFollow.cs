@@ -43,6 +43,7 @@ public class SwipeFollow : State
         {
             if (PatientManager.Instance.chiffon.isPlaying)
                 PatientManager.Instance.chiffon.HideGuide();
+            
             _guide = PatientManager.Instance.chiffon;
         }
         else if (_tool == ToolsEnum.scalpel)
@@ -174,15 +175,11 @@ public class SwipeFollow : State
     {
         _totalDistance = 0f;
         _currentDistance = 0f;
-        Debug.Log(_points.Count);
         for (int i = 1; i < _points.Count; i++)
         {
             _totalDistance += Vector3.Distance(Flat(_points[i - 1]), Flat(_points[i]));
-            Debug.Log( Vector3.Distance(Flat(_points[i - 1]), Flat(_points[i])));
         }
 
-
-        Debug.Log(_totalDistance + "total distance" + gameObject.name);
     }
 
     public void TouchStarted()
@@ -246,7 +243,6 @@ public class SwipeFollow : State
         if (!_touching || float.IsInfinity(pPos.x) || float.IsInfinity(pPos.y) || _patternValidated)
             return;
 
-        Debug.Log("started");
         Vector3 worldPos3;
 
         if (!isAffliction)
@@ -287,7 +283,6 @@ public class SwipeFollow : State
         }
 
 
-        Debug.Log(_points == null || _points[0] == null);
         if (_points == null || _points[0] == null)
             return;
 
@@ -310,7 +305,6 @@ public class SwipeFollow : State
             return;
         }
 
-        Debug.Log(Flat(worldPos3 - _pos).sqrMagnitude < 0.01f);
         if (Flat(worldPos3 - _pos).sqrMagnitude < 0.01f)
             return;
 
@@ -327,7 +321,6 @@ public class SwipeFollow : State
         float distancePointToSegment =
             DistancePointToSegment(Flat(_points[_points.IndexOf(_currentPoint) + 1]), Flat(_currentPoint), Flat(pos));
 
-        Debug.Log("MATHHH");
         //Checks if went to first point
         if (sameDirection && Mathf.Abs((worldPos3.x - _points[_points.IndexOf(_currentPoint) + 1].x)) < _range &&
             Mathf.Abs((worldPos3.z - _points[_points.IndexOf(_currentPoint) + 1].z)) < _range &&
@@ -335,7 +328,6 @@ public class SwipeFollow : State
         {
             if (_currentPoint == _points[^2])
             {
-                Debug.Log("Finish");
                 if (CheckOperationEnded())
                 {
                     _guide.HideGuide();
@@ -366,7 +358,6 @@ public class SwipeFollow : State
             }
             else
             {
-                Debug.Log("point atteint");
                 _currentDistance += Vector3.Distance(_currentPoint, _points[_points.IndexOf(_currentPoint) + 1]);
                 _currentPoint = _points[_points.IndexOf(_currentPoint) + 1];
                 _nextPoint = _points[_points.IndexOf(_currentPoint) + 1];
@@ -374,10 +365,7 @@ public class SwipeFollow : State
         }
         else if (sameDirection && distancePointToSegment < _swipeSettings.howFarFromSegmentMax)
         {
-            Debug.Log("continue");
-            Debug.Log(_totalDistance);
             float progress = CalculateDistance(worldPos3, _currentDistance);
-            Debug.Log(progress);
 
 
             Controller.OnInputStepFinished?.Invoke(this, Vector3.zero, progress);
@@ -386,7 +374,6 @@ public class SwipeFollow : State
         //Checks if goes to the wrong direction 
         else if (_currentErrorMargin == _errorMargin)
         {
-            Debug.Log("reset");
             Controller.OnInputNotValidate?.Invoke();
             _currentPoint = _points[0];
             _nextPoint = _points[_points.IndexOf(_currentPoint) + 1];
@@ -395,7 +382,6 @@ public class SwipeFollow : State
         }
         else
         {
-            Debug.Log("erreur");
             Controller.OnInputNotValidate?.Invoke();
             _currentErrorMargin++;
         }

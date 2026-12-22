@@ -85,7 +85,6 @@ public class ChoicePatient : MonoBehaviour
     {
         SoundManager.Instance.PlayRandomSFX(SoundManager.Instance.Ui_Click);
         int indexOp = patientContainerInstance.IndexOf(patient);
-        Debug.Log("button Clicked");
         StartCoroutine(GameManager.Instance.StartLevel(patientSo[indexOp]));
     }
 
