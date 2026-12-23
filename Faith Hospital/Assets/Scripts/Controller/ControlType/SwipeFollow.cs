@@ -41,9 +41,6 @@ public class SwipeFollow : State
 
         if (_drawShape.isAffliction)
         {
-            if (PatientManager.Instance.chiffon.isPlaying)
-                PatientManager.Instance.chiffon.HideGuide();
-            
             _guide = PatientManager.Instance.chiffon;
         }
         else if (_tool == ToolsEnum.scalpel)
@@ -52,6 +49,7 @@ public class SwipeFollow : State
             {
                 if (!PatientManager.Instance.scalpel[i].isPlaying)
                 {
+                    _guide.HideGuide();
                     _guide = PatientManager.Instance.scalpel[i];
                     break;
                 }

@@ -27,8 +27,6 @@ public class DrawShape : MonoBehaviour
     
     private void OnEnable()
     {
-        cam = VirtualCamera.Instance.GetComponent<Camera>();
-        
         // Ne crée l'état qu'une seule fois
         if (_state == null)
         {
@@ -54,7 +52,12 @@ public class DrawShape : MonoBehaviour
     public bool RebuildPointsUI()
     {
         pointsUI.Clear();
-        
+
+        if (isAffliction)
+            cam = VirtualCamera.Instance != null ? VirtualCamera.Instance.GetComponent<Camera>() : null;
+        else
+            cam = Camera.main;
+
         RectTransform canvasRect = PatientManager.Instance.canvasOperation.transform as RectTransform;
         if (cam == null || canvasRect == null || points.Count < 2)
         {
@@ -64,20 +67,9 @@ public class DrawShape : MonoBehaviour
 
         foreach (Vector3 point in points)
         {
-            if (isAffliction)
-            {
-                Vector3 screenPosition = cam.WorldToScreenPoint(point);
-                RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPosition, null,
-                    out Vector2 uiPosition);
-                pointsUI.Add(new Vector3(uiPosition.x, 0f, uiPosition.y));
-            }
-            else
-            {
-                cam = Camera.main;
-                Vector3 screenPosition = cam.WorldToScreenPoint(point);
-                RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPosition, null, out Vector2 uiPosition);
-                pointsUI.Add(new Vector3(uiPosition.x, 0f, uiPosition.y));
-            }
+            Vector3 screenPosition = cam.WorldToScreenPoint(point);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPosition, null, out Vector2 uiPosition);
+            pointsUI.Add(new Vector3(uiPosition.x, 0f, uiPosition.y));
         }
         return true;
     }
