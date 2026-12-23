@@ -49,7 +49,6 @@ public class SwipeFollow : State
             {
                 if (!PatientManager.Instance.scalpel[i].isPlaying)
                 {
-                    _guide.HideGuide();
                     _guide = PatientManager.Instance.scalpel[i];
                     break;
                 }
