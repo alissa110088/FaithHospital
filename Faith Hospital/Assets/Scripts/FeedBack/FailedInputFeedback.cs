@@ -101,8 +101,12 @@
                         afflictionStage[i] <=currentPatientBlood.currentBloodLevel + 0.05f)
                     {
                         afflictionIndex = Random.Range(0, afflictions.Length);
-
                         afflictionStage.RemoveAt(i);
+
+                        soundManager.PlayRandomSFX(soundManager.scream);
+                        int numRandom = Random.Range(0, 2);
+                        playerAnimator.SetTrigger(failTrigger[numRandom]);
+                        
                         DrawShape affliction = afflictions[afflictionIndex];
                         affliction.enabled = true;
                         affliction.gameObject.SetActive(true);

@@ -13,6 +13,10 @@ PrefabInstance:
       value: PF_Guide_Chiffon
       objectReference: {fileID: 0}
     - target: {fileID: 3396764043577294483, guid: c419d84e912226847b07d94d359f4caa, type: 3}
+      propertyPath: playOnEnable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3396764043577294483, guid: c419d84e912226847b07d94d359f4caa, type: 3}
       propertyPath: waypoints.Array.size
       value: 4
       objectReference: {fileID: 0}

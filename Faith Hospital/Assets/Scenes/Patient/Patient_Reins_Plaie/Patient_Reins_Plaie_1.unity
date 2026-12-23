@@ -1435,6 +1435,30 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 358
       objectReference: {fileID: 0}
+    - target: {fileID: 2652522795076787450, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: 'afflictions.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2015161061}
+    - target: {fileID: 2652522795076787450, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: 'visualAffliction.Array.data[0].afflictionsVisual.Array.data[0]'
+      value: 
+      objectReference: {fileID: 214693976}
+    - target: {fileID: 2652522795076787450, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: 'visualAffliction.Array.data[0].afflictionsVisual.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1120055324}
+    - target: {fileID: 2652522795076787450, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: 'visualAffliction.Array.data[0].afflictionsVisual.Array.data[2]'
+      value: 
+      objectReference: {fileID: 639895199}
+    - target: {fileID: 2652522795076787450, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: 'visualAffliction.Array.data[0].afflictionsVisual.Array.data[3]'
+      value: 
+      objectReference: {fileID: 462330155}
+    - target: {fileID: 2652522795076787450, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: 'visualAffliction.Array.data[0].afflictionsVisual.Array.data[4]'
+      value: 
+      objectReference: {fileID: 339435419}
     - target: {fileID: 3587228954536115075, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_IsActive
       value: 0

@@ -119,8 +119,6 @@ public abstract class State : MonoBehaviour
 
     protected bool CheckIfInRange(Vector3 pPosition, Vector3 pPoint)
     {
-        Debug.Log(Mathf.Abs((pPosition.x - pPoint.x)) + " max " + _range);
-        Debug.Log(Mathf.Abs((pPosition.z - pPoint.z)) + " max " + _range);
         if (Mathf.Abs((pPosition.x - pPoint.x)) < _range && Mathf.Abs((pPosition.z - pPoint.z)) < _range)
         {
             return true;

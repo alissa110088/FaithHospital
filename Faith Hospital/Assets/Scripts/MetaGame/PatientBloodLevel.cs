@@ -47,7 +47,6 @@ public class PatientBloodLevel
     {
         foreach (PatientBloodLevel pbLevel in patientBloodLevels)
         {
-            Debug.Log("all blocked");
             pbLevel.block = true;
         }
     }
