@@ -56,23 +56,6 @@ public class Tool : MonoBehaviour, IPointerDownHandler
     {
         if (activeTool != null)
         {
-            if (activeTool._toolsEnum == ToolsEnum.scalpel)
-            {
-                soundManager.PlaySFX(soundManager.inpt_Scalpelle_Finish);
-            }
-            else if (activeTool._toolsEnum == ToolsEnum.hammer)
-            {
-                soundManager.PlaySFX(soundManager.select_Tool_Marteau);
-            }
-            else if (activeTool._toolsEnum == ToolsEnum.needle)
-            {
-                soundManager.PlaySFX(soundManager.inpt_Aiguille_Finish);
-            }
-            else if (activeTool._toolsEnum == ToolsEnum.touch)
-            {
-                soundManager.PlaySFX(soundManager.select_Tool_Mains);
-            }
-            
             activeTool._icon.raycastTarget = true;
             activeTool.toolFeedback.SetNormal();
             Controller.Instance.inputManager.onTouchingPos -= activeTool.PlaceAtTouch;
@@ -82,11 +65,6 @@ public class Tool : MonoBehaviour, IPointerDownHandler
         }
 
         activeTool = this;
-
-        // if (isTurn)
-        // {
-        //     toolFeedback.SetSelected(); 
-        // }
 
         if (_toolsEnum == ToolsEnum.scalpel)
         {

@@ -167,6 +167,14 @@ public class SwipeFollow : State
             inputManager = null;
             _points = null;
         }
+        else if(SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Aiguille_Process))
+        {
+            SoundManager.Instance.StopSFX(SoundManager.Instance.inpt_Aiguille_Process);
+        }
+        else if (SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Scalpelle_Process))
+        {
+            SoundManager.Instance.StopSFX(SoundManager.Instance.inpt_Scalpelle_Process);
+        }
     }
 
     private void CalculateTotalDistance()
