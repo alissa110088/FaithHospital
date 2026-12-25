@@ -135,7 +135,7 @@ public class TouchInput : State
             !_drawShape.isActiveAndEnabled || _points.Count < 1)
             return;
 
-        if(!SoundManager.Instance.IsPlaying(SoundManager.Instance.Inpt_Marteau_Smash))
+        if(SoundManager.Instance != null && !SoundManager.Instance.IsPlaying(SoundManager.Instance.Inpt_Marteau_Smash))
         {
             SoundManager.Instance.PlaySFX(SoundManager.Instance.Inpt_Marteau_Smash);
         }

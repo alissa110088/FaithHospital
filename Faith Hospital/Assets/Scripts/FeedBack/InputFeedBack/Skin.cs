@@ -35,7 +35,7 @@ public class Skin : Organs
             _anims[_swipeFollow._state] = () => EndCutSkin(_swipeFollow._state);
         }
 
-        if (_trace.Length > 0)
+        if (_trace.Length > 0 && _trace[0] != null)
         {
             foreach (DrawShape trace in _trace)
             {
@@ -44,7 +44,7 @@ public class Skin : Organs
             }
         }
 
-        if (_Close.Length > 0)
+        if (_Close.Length > 0 && _Close[0] != null)
         {
             foreach (DrawShape close in _Close)
             {

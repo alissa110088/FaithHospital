@@ -37,6 +37,7 @@ public class Trace : State
 
     private IEnumerator WaitBeforeShow()
     {
+        if (_patternValidated) yield break;
         yield return new WaitForSeconds(0.4f);
         if (!_drawShape.RebuildPointsUI()) yield break;
         if (!isActiveAndEnabled) yield break;
@@ -101,12 +102,6 @@ public class Trace : State
         {
             if (inputManager != null)
                 return;
-
-
-            if (_drawShape._groupped)
-            {
-                _countGrouped++;
-            }
 
             inputManager = pInputManager;
             inputManager.onTouchingPos += OnTouchingScreen;
@@ -173,8 +168,7 @@ public class Trace : State
 
     private void OnEndTouch()
     {
-        
-        if(SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Mains))
+        if(SoundManager.Instance != null &&  SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Mains))
         {
             SoundManager.Instance.StopSFX(SoundManager.Instance.inpt_Mains);
         }
@@ -217,7 +211,7 @@ public class Trace : State
         if (!ScreenToCursorPlane(pPosition, out Vector3 worldPos))
             return;
         
-        if(!SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Mains))
+        if( SoundManager.Instance != null &&!SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Mains))
         {
             SoundManager.Instance.PlaySFX(SoundManager.Instance.inpt_Mains);
         }
@@ -292,15 +286,14 @@ public class Trace : State
             return;
         }
 
-        if (_drawShape._groupped)
+        if (_drawShape._groupped && PatientManager.Instance.HasRemainingGrouped(this))
         {
-            _countGrouped--;
-            if (_countGrouped > 0)
-            {
-                _guide?.HideGuide();
-                Controller.OnInputValidate.Invoke(true, this);
-                return;
-            }
+            _guide.HideGuide();
+            _patternValidated = true;
+            Controller.OnInputValidate?.Invoke(true, this);
+            _drawShape.OnFinishPlayParticle();
+            _drawShape.OnFinishStopParticle();
+            return;
         }
 
         _guide?.HideGuide();

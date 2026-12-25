@@ -66,21 +66,21 @@ public class Tool : MonoBehaviour, IPointerDownHandler
 
         activeTool = this;
 
-        if (_toolsEnum == ToolsEnum.scalpel)
+        if (_toolsEnum == ToolsEnum.scalpel )
         {
-            soundManager.PlaySFX(soundManager.select_Tool_Scalpel);
+            soundManager?.PlaySFX(soundManager.select_Tool_Scalpel);
         }
         else if (_toolsEnum == ToolsEnum.hammer)
         {
-            soundManager.PlaySFX(soundManager.select_Tool_Marteau);
+            soundManager?.PlaySFX(soundManager.select_Tool_Marteau);
         }
         else if (_toolsEnum == ToolsEnum.needle)
         {
-            soundManager.PlaySFX(soundManager.select_Tool_Aiguille);
+            soundManager?.PlaySFX(soundManager.select_Tool_Aiguille);
         }
         else if (_toolsEnum == ToolsEnum.touch)
         {
-            soundManager.PlaySFX(soundManager.select_Tool_Mains);
+            soundManager?.PlaySFX(soundManager.select_Tool_Mains);
         }
         
         Controller.Instance.SwitchState(_toolsEnum);

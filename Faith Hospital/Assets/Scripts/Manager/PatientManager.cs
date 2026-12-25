@@ -262,6 +262,16 @@ public class PatientManager : MonoBehaviour
         StartCoroutine(UpdateLayers());
     }
 
+    public bool HasRemainingGrouped(State current)
+    {
+        foreach (State s in _layers[_currentLayer - 1])
+        {
+            if (s != null && s != current && s._drawShape._groupped && !s.IsValidated)
+                return true;
+        }
+        return false;
+    }
+    
     public IEnumerator OnSurgeryOver()
     {
         float toLoose = OnOperationFinished.Invoke();
