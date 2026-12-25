@@ -17,6 +17,7 @@ public abstract class State : MonoBehaviour
     public InputManager inputManager;
     public DrawShape _drawShape;
 
+    public bool IsValidated => _patternValidated;
     protected bool _patternValidated;
     public bool _canStart;
     private bool _registered;
@@ -74,9 +75,13 @@ public abstract class State : MonoBehaviour
 
         _currentErrorMargin = 0;
         _canStart = false;
-        foreach (SpriteRenderer i in _drawShape.visualFeedBack)
+
+        if (_drawShape.visualFeedBack.Length > 0 && _drawShape.visualFeedBack[0] != null)
         {
-            i.enabled = true;
+            foreach (SpriteRenderer i in _drawShape.visualFeedBack)
+            {
+                i.enabled = true;
+            }
         }
     }
     
@@ -119,6 +124,8 @@ public abstract class State : MonoBehaviour
 
     protected bool CheckIfInRange(Vector3 pPosition, Vector3 pPoint)
     {
+        
+        Debug.Log(Mathf.Abs((pPosition.x - pPoint.x)) + "range" + _range);
         if (Mathf.Abs((pPosition.x - pPoint.x)) < _range && Mathf.Abs((pPosition.z - pPoint.z)) < _range)
         {
             return true;

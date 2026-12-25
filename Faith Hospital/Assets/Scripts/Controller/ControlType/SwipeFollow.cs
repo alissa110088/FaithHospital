@@ -35,6 +35,8 @@ public class SwipeFollow : State
 
     private IEnumerator WaitBeforeShow()
     {
+        if (_patternValidated) yield break;
+        
         yield return new WaitForSeconds(0.4f);
 
         if (!_drawShape.RebuildPointsUI()) yield break;
@@ -99,6 +101,7 @@ public class SwipeFollow : State
             inputManager = null;
         }
 
+        StopSwipeSfx();
         DisableImage(false, this);
     }
 
@@ -131,11 +134,6 @@ public class SwipeFollow : State
                 return;
             }
 
-            if (_drawShape._groupped)
-            {
-                _countGrouped++;
-            }
-
             inputManager = pInputManager;
             inputManager.onToucheStart += TouchStarted;
             inputManager.onToucheEnd += TouchEnded;
@@ -166,14 +164,8 @@ public class SwipeFollow : State
             inputManager = null;
             _points = null;
         }
-        else if(SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Aiguille_Process))
-        {
-            SoundManager.Instance.StopSFX(SoundManager.Instance.inpt_Aiguille_Process);
-        }
-        else if (SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Scalpelle_Process))
-        {
-            SoundManager.Instance.StopSFX(SoundManager.Instance.inpt_Scalpelle_Process);
-        }
+
+        StopSwipeSfx();
     }
 
     private void CalculateTotalDistance()
@@ -199,14 +191,7 @@ public class SwipeFollow : State
 
     private void TouchEnded()
     {
-        if (_tool == ToolsEnum.needle)
-        {
-            SoundManager.Instance.StopSFX(SoundManager.Instance.inpt_Aiguille_Process);
-        }
-        else
-        {
-            SoundManager.Instance.StopSFX(SoundManager.Instance.inpt_Scalpelle_Process);
-        }
+        StopSwipeSfx();
 
         if (!_drawShape.isActiveAndEnabled)
             return;
@@ -252,12 +237,12 @@ public class SwipeFollow : State
 
         if (!isAffliction)
         {
-            if (_tool == ToolsEnum.needle &&
+            if (_tool == ToolsEnum.needle && SoundManager.Instance != null &&
                 !SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Aiguille_Process))
             {
                 SoundManager.Instance.PlaySFX(SoundManager.Instance.inpt_Aiguille_Process, true);
             }
-            else if (!SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Scalpelle_Process) &&
+            else if (SoundManager.Instance != null && !SoundManager.Instance.IsPlaying(SoundManager.Instance.inpt_Scalpelle_Process) &&
                      _tool == ToolsEnum.scalpel)
             {
                 SoundManager.Instance.PlaySFX(SoundManager.Instance.inpt_Scalpelle_Process, true);
@@ -290,6 +275,7 @@ public class SwipeFollow : State
 
         if (_points == null || _points[0] == null)
             return;
+        
 
         if (!_canStart && CheckIfInRange(worldPos3, _points[0]))
         {
@@ -309,10 +295,11 @@ public class SwipeFollow : State
         {
             return;
         }
+        
 
         if (Flat(worldPos3 - _pos).sqrMagnitude < 0.01f)
             return;
-
+        
         pos = worldPos3;
         Vector3 dir = Flat(_lastPos - pos).normalized;
         Vector3 dirPoints = Flat(_points[_points.IndexOf(_currentPoint) + 1] - _currentPoint).normalized;
@@ -333,28 +320,28 @@ public class SwipeFollow : State
         {
             if (_currentPoint == _points[^2])
             {
+                
                 if (CheckOperationEnded())
                 {
                     _guide.HideGuide();
                     Controller.OnInputValidate?.Invoke(true, this);
                     _patternValidated = true;
+                    StopSwipeSfx();
                     return;
                 }
 
-                if (_drawShape._groupped)
+                if (_drawShape._groupped && PatientManager.Instance.HasRemainingGrouped(this))
                 {
-                    _countGrouped--;
-                    if (_countGrouped > 0)
-                    {
-                        _guide.HideGuide();
-                        Controller.OnInputValidate.Invoke(true, this);
-                        _drawShape.OnFinishPlayParticle();
-                        _drawShape.OnFinishStopParticle();
-                        _patternValidated = true;
-                        return;
-                    }
+                    _guide.HideGuide();
+                    _patternValidated = true;
+                    StopSwipeSfx();
+                    Controller.OnInputValidate?.Invoke(true, this);
+                    _drawShape.OnFinishPlayParticle();
+                    _drawShape.OnFinishStopParticle();
+                    return;
                 }
 
+                StopSwipeSfx();
                 _guide.HideGuide();
                 _drawShape.OnFinishPlayParticle();
                 _drawShape.OnFinishStopParticle();
@@ -371,7 +358,6 @@ public class SwipeFollow : State
         else if (sameDirection && distancePointToSegment < _swipeSettings.howFarFromSegmentMax)
         {
             float progress = CalculateDistance(worldPos3, _currentDistance);
-
 
             Controller.OnInputStepFinished?.Invoke(this, Vector3.zero, progress);
             return;
@@ -409,5 +395,16 @@ public class SwipeFollow : State
             if (i != null)
                 i.enabled = false;
         }
+    }
+    
+    private void StopSwipeSfx()
+    {
+        var sm = SoundManager.Instance;
+        if (sm == null) return;
+
+        if (_tool == ToolsEnum.needle)
+            sm.StopSFX(sm.inpt_Aiguille_Process);
+        else if (_tool == ToolsEnum.scalpel)
+            sm.StopSFX(sm.inpt_Scalpelle_Process);
     }
 }

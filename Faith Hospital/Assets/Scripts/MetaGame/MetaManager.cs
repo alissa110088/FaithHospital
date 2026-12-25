@@ -75,6 +75,7 @@ public class MetaManager : MonoBehaviour
         //TODO fin du jeu 
         if (currentDay -1 >= maxDay)
         {
+            GameManager.Instance.TheEnd();
             yield break;
         }
         

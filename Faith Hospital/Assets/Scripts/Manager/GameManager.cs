@@ -225,6 +225,7 @@
                 if (operationDay.operationsSettings[MetaManager.currentDay - 1].poolOperation.Count == 0 &&
                     remainingSurgery.Count == 0 || metaManager.quotaManager.QuotaMet())
                 {
+                    soundManager.StopSFX(soundManager.clock_Ticktack);
                     timer.StartTimer();
                     StartCoroutine(metaManager.ChangeDay(remainingSurgery, patientsBloodLevelList));
                 }
@@ -235,8 +236,14 @@
             }
             else if (pSceneName == "MainMenue")
             {
+                soundManager.StopSFX(soundManager.clock_Ticktack);
                 CanvasTImer.instance.DestroyTimer();
                 Destroy(this);
+            }
+            else if (pSceneName == "EndGame")
+            {
+                soundManager.StopSFX(soundManager.clock_Ticktack);
+                yield return StartCoroutine(irisTransition.OpenEyes(false));
             }
             else
             {
@@ -265,8 +272,6 @@
                 operationDay.operationsSettings[MetaManager.currentDay - 1]
                     .poolOperation.Remove(patient);
                 remainingSurgery.Add(patient);
-                
-                Debug.Log(patient.operationsSceneName);
                 
                 PatientBloodLevel patientBloodLevel = new PatientBloodLevel();
                 patientsBloodLevelList.Add(patientBloodLevel);
@@ -372,6 +377,18 @@
             metaManager.choicePatient.UpdatePanel(remainingSurgery);
 
             ChooseTime();
+        }
+
+        public void TheEnd()
+        {
+            enabled = false;          
+            StopAllCoroutines();
+            PatientBloodLevel.onBloodDead -= OnPatientDie;
+            remainingSurgery.Clear();
+            patientsBloodLevelList.Clear();
+            if (CanvasTImer.instance != null) CanvasTImer.instance.DestroyTimer();
+
+            StartCoroutine(LoadScene("EndGame"));
         }
 
         public void ChooseTime()
