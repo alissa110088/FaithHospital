@@ -222,9 +222,14 @@
                 metaManager.quotaManager.UpdateMoney(-debt);
                 debt = 0;
 
-                if (operationDay.operationsSettings[MetaManager.currentDay - 1].poolOperation.Count == 0 &&
-                    remainingSurgery.Count == 0 || metaManager.quotaManager.QuotaMet())
+                Debug.Log(operationDay.operationsSettings[MetaManager.currentDay - 1].poolOperation.Count == 0 );
+                Debug.Log( remainingSurgery.Count == 0);
+                Debug.Log( metaManager.quotaManager.QuotaMet());
+                
+                if ((operationDay.operationsSettings[MetaManager.currentDay - 1].poolOperation.Count == 0 &&
+                    remainingSurgery.Count == 0) || metaManager.quotaManager.QuotaMet())
                 {
+                    Debug.Log("change day");
                     soundManager.StopSFX(soundManager.clock_Ticktack);
                     timer.StartTimer();
                     StartCoroutine(metaManager.ChangeDay(remainingSurgery, patientsBloodLevelList));
@@ -293,8 +298,14 @@
             }
         }
 
-        private void OnPatientDie(PatientBloodLevel patientBloodLevel)
+        public void OnPatientDie(PatientBloodLevel patientBloodLevel = null)
         {
+            bool wait = true;
+            if (patientBloodLevel == null)
+            {
+                patientBloodLevel = currentPatientBlood;
+                wait = false;
+            }
             int index = patientsBloodLevelList.IndexOf(patientBloodLevel);
             patientsBloodLevelList.Remove(patientBloodLevel);
             OperationsSO tem = remainingSurgery[index];
@@ -325,7 +336,7 @@
             {
                 debt = moneyLoss;
                 if (tem == currentOperation)
-                    StartCoroutine(OnDieInOp());
+                    StartCoroutine(OnDieInOp(wait));
                 else
                 {
                     PatientManager.Instance.choicePatient.UpdatePanel(remainingSurgery);
@@ -333,9 +344,10 @@
             }
         }
 
-        private IEnumerator OnDieInOp()
+        private IEnumerator OnDieInOp(bool wait = true)
         {
-            yield return new WaitForSeconds(3f);
+            if(wait)
+                yield return new WaitForSeconds(3f);
             yield return StartCoroutine(irisTransition.TransitionToMetaGame());
             yield return StartCoroutine(LoadScene("MetaGame"));
             yield return StartCoroutine(irisTransition.OpenEyes(false));

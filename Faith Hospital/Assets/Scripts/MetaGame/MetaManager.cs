@@ -67,6 +67,8 @@ public class MetaManager : MonoBehaviour
     
     public IEnumerator ChangeDay(List<OperationsSO> remainingSurgery, List<PatientBloodLevel> patientBloodLevels)
     {
+        Debug.Log("changing");
+        
         if(maxDay == 0)
             maxDay = gameManager.operationDay.operationsSettings.Length;
         
