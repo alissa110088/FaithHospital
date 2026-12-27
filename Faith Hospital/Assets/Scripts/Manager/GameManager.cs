@@ -221,13 +221,9 @@
                 
                 metaManager.quotaManager.UpdateMoney(-debt);
                 debt = 0;
-
-                Debug.Log(operationDay.operationsSettings[MetaManager.currentDay - 1].poolOperation.Count == 0 );
-                Debug.Log( remainingSurgery.Count == 0);
-                Debug.Log( metaManager.quotaManager.QuotaMet());
                 
                 if ((operationDay.operationsSettings[MetaManager.currentDay - 1].poolOperation.Count == 0 &&
-                    remainingSurgery.Count == 0) || metaManager.quotaManager.QuotaMet())
+                    remainingSurgery.Count == 0))
                 {
                     Debug.Log("change day");
                     soundManager.StopSFX(soundManager.clock_Ticktack);

@@ -25,6 +25,7 @@ public class TouchInput : State
     {
         yield return new WaitForSeconds(0.4f);
         if (!isActiveAndEnabled) yield break;
+        if (!_drawShape.RebuildPointsUI()) yield break;
         _guide = PatientManager.Instance.hammer;
 
 
@@ -32,6 +33,11 @@ public class TouchInput : State
         foreach (Vector3 point in _drawShape.pointsUI)
         {
             pointsTem.Add(new Vector3(point.x, point.z, 0));
+        }
+
+        if (pointsTem.Count == 1)
+        {
+            pointsTem.Add(new Vector3(_drawShape.pointsUI[0].x, _drawShape.pointsUI[0].z, 0));
         }
 
         _guide.SetWaypoints(pointsTem.ToArray());
@@ -160,7 +166,6 @@ public class TouchInput : State
             if (flickerCor != null)
             {
                 StopCoroutine(flickerCor);
-                predictImage.gameObject.SetActive(false);
                 flickerCor = null;
             }
             

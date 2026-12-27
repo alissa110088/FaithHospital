@@ -39,6 +39,13 @@ public class SwipeFollow : State
         
         yield return new WaitForSeconds(0.4f);
 
+        if (!_drawShape.isAffliction && PatientManager.Instance.isInAfflction)
+        {
+            enabled = false;
+            yield break;
+        }
+            
+        
         if (!_drawShape.RebuildPointsUI()) yield break;
 
         if (_drawShape.isAffliction)
@@ -71,6 +78,7 @@ public class SwipeFollow : State
 
             if (allPlaying)
             {
+                if (_guide != null) _guide.HideGuide();
                 PatientManager.Instance.stitch[0].HideGuide();
                 _guide = PatientManager.Instance.stitch[0];
             }
@@ -285,7 +293,6 @@ public class SwipeFollow : State
                 flickerCor = null;
             }
 
-            predictImage.gameObject.SetActive(false);
             _canStart = true;
             _pos = _lastPos = worldPos3;
             _currentErrorMargin = 0;
@@ -323,7 +330,7 @@ public class SwipeFollow : State
                 
                 if (CheckOperationEnded())
                 {
-                    _guide.HideGuide();
+                    if (_guide != null) _guide.HideGuide();
                     Controller.OnInputValidate?.Invoke(true, this);
                     _patternValidated = true;
                     StopSwipeSfx();
@@ -332,7 +339,7 @@ public class SwipeFollow : State
 
                 if (_drawShape._groupped && PatientManager.Instance.HasRemainingGrouped(this))
                 {
-                    _guide.HideGuide();
+                    if (_guide != null) _guide.HideGuide();
                     _patternValidated = true;
                     StopSwipeSfx();
                     Controller.OnInputValidate?.Invoke(true, this);
@@ -342,7 +349,7 @@ public class SwipeFollow : State
                 }
 
                 StopSwipeSfx();
-                _guide.HideGuide();
+                if (_guide != null) _guide.HideGuide();
                 _drawShape.OnFinishPlayParticle();
                 _drawShape.OnFinishStopParticle();
                 Controller.OnInputValidate.Invoke(false, this);

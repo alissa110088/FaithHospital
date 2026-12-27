@@ -27,6 +27,7 @@ public class PatientManager : MonoBehaviour
 
     [HideInInspector] public Animator playerAnimator;
     public ChoicePatient choicePatient;
+    public bool isInAfflction;
 
     private OrganLayerPairing currentLayerPairing;
     private int _numToInstantiate;
@@ -124,6 +125,7 @@ public class PatientManager : MonoBehaviour
 
     public void RefreshCurrentTool()
     {
+        isInAfflction = false;
         Controller.Instance.SwitchState(toolInUsed);
     }
 
@@ -227,6 +229,7 @@ public class PatientManager : MonoBehaviour
             }
         }
 
+        isInAfflction = true;
         drawShape._state.enabled = true;
     }
 

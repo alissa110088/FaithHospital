@@ -101,6 +101,8 @@ public class SurgicalGestureGuide : MonoBehaviour
         guideRootRect = GetComponent<RectTransform>();
         canvasRect = GetComponentInParent<Canvas>().rootCanvas.transform as RectTransform;
 
+        transform.localScale = new Vector3(3, 3, 3);
+
         EnsureCanvasGroup();
         CaptureInitialScales();
         DisableRaycasts();
