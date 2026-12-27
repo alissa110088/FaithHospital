@@ -54,6 +54,9 @@ public class Tool : MonoBehaviour, IPointerDownHandler
 
     public void OnPointerDown(PointerEventData eventData)
     {
+        
+        if(PatientManager.Instance.isInAfflction)
+            return;
         if (activeTool != null)
         {
             activeTool._icon.raycastTarget = true;

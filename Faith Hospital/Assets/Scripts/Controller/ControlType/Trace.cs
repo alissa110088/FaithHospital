@@ -226,7 +226,6 @@ public class Trace : State
                 flickerCor = null;
             }
 
-            predictImage.gameObject.SetActive(false);
             _canStart = true;
             inUse = true;
         }

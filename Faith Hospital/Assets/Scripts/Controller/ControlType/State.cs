@@ -39,7 +39,6 @@ public abstract class State : MonoBehaviour
     
     protected InputSettings _inputSettings;
 
-    protected SpriteRenderer predictImage;
 
     protected Coroutine flickerCor;
 
@@ -60,16 +59,6 @@ public abstract class State : MonoBehaviour
     //TODO jsp
     protected virtual void OnEnable()
     {
-        if (predictImage == null)
-        {
-            GameObject image = new GameObject("FeedbackPrevisualisation");
-            predictImage = image.AddComponent<SpriteRenderer>();
-            predictImage.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
-            predictImage.transform.localScale = new Vector3(0.2f, 0.2f, 0.2f);
-            predictImage.gameObject.SetActive(false);
-            predictImage.transform.SetParent(gameObject.transform);
-        }
-
         if (_drawShape == null)
             return;
 
@@ -112,20 +101,9 @@ public abstract class State : MonoBehaviour
         // flickerCor = StartCoroutine(Flicker());
     }
 
-    private IEnumerator Flicker()
-    {
-        predictImage.DOColor(new Color(1, 1, 1, 0), 0.5f);
-        yield return new WaitForSeconds(0.5f);
-        predictImage.DOColor(new Color(1, 1, 1, 1), 0.5f);
-        yield return new WaitForSeconds(0.5f);
-        flickerCor = null;
-        flickerCor = StartCoroutine(Flicker());
-    }
-
     protected bool CheckIfInRange(Vector3 pPosition, Vector3 pPoint)
     {
         
-        Debug.Log(Mathf.Abs((pPosition.x - pPoint.x)) + "range" + _range);
         if (Mathf.Abs((pPosition.x - pPoint.x)) < _range && Mathf.Abs((pPosition.z - pPoint.z)) < _range)
         {
             return true;
