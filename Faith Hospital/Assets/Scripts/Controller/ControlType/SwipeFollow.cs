@@ -129,8 +129,8 @@ public class SwipeFollow : State
         {
             DisableImage(false, this);
         }
-
-        if ((pTool == _tool || (isAffliction) )&& !_patternValidated)
+        
+        if ((_drawShape.isAffliction || pTool == _tool) && !_patternValidated)
         {
             if (pTool == ToolsEnum.all && !_drawShape.isAffliction)
             {
@@ -259,7 +259,10 @@ public class SwipeFollow : State
             Ray ray = Camera.main.ScreenPointToRay(pPos);
             Plane plane = new Plane(Vector3.up, _drawShape.transform.position);
             if (!plane.Raycast(ray, out float enter))
-                return;
+            {
+                 return;
+            }
+               
 
             worldPos3 = ray.GetPoint(enter);
         }
@@ -282,9 +285,11 @@ public class SwipeFollow : State
 
 
         if (_points == null || _points[0] == null)
-            return;
+        {
+             return;
+        }
+           
         
-
         if (!_canStart && CheckIfInRange(worldPos3, _points[0]))
         {
             if (flickerCor != null)
@@ -319,7 +324,7 @@ public class SwipeFollow : State
         bool sameDirection = dot > _swipeSettings.DirectionRange;
         float distancePointToSegment =
             DistancePointToSegment(Flat(_points[_points.IndexOf(_currentPoint) + 1]), Flat(_currentPoint), Flat(pos));
-
+        
         //Checks if went to first point
         if (sameDirection && Mathf.Abs((worldPos3.x - _points[_points.IndexOf(_currentPoint) + 1].x)) < _range &&
             Mathf.Abs((worldPos3.z - _points[_points.IndexOf(_currentPoint) + 1].z)) < _range &&

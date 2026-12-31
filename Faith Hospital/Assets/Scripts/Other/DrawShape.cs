@@ -27,6 +27,9 @@ public class DrawShape : MonoBehaviour
     
     private void OnEnable()
     {
+        
+        if (isAffliction)
+            _nextLayer = -1;
         // Ne crée l'état qu'une seule fois
         if (_state == null)
         {
@@ -45,8 +48,6 @@ public class DrawShape : MonoBehaviour
         _state.left = left;
         _state._errorMargin = errorMargin;
         _state._tool = _toolUsed;
-        if (isAffliction)
-            _nextLayer = -1;
     }
 
     public bool RebuildPointsUI()
@@ -59,7 +60,7 @@ public class DrawShape : MonoBehaviour
             cam = Camera.main;
 
         RectTransform canvasRect = PatientManager.Instance.canvasOperation.transform as RectTransform;
-        if (cam == null || canvasRect == null || points.Count < 2)
+        if (cam == null || canvasRect == null )
         {
             Debug.LogWarning($"[DrawShape] RebuildPointsUI impossible sur {name} : cam={cam != null} points={points.Count}", this);
             return false;

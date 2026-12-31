@@ -95,6 +95,8 @@
                 if (isInAfflictionStage || PatientManager.Instance.IsTransitioning)
                     return;
 
+                if (afflictionStage == null)
+                    return;
                 for (int i = 0; i < afflictionStage.Count; i++)
                 {
                     if (afflictionStage[i] >=  currentPatientBlood.currentBloodLevel - 0.05f &&
@@ -108,6 +110,10 @@
                         playerAnimator.SetTrigger(failTrigger[numRandom]);
                         
                         DrawShape affliction = afflictions[afflictionIndex];
+                        affliction._state._errorMargin = 100;
+                        State._countGrouped = 0;
+                        affliction._state.ResetState();
+
                         affliction.enabled = true;
                         affliction.gameObject.SetActive(true);
 
@@ -121,9 +127,6 @@
                             }
                         }
 
-                        affliction._state._errorMargin = 100;
-                        State._countGrouped = 0;
-                        affliction._state.ResetState();
                         PatientManager.Instance.AfflictionInterruption(affliction);
                         isInAfflictionStage = true;
                         Controller.Instance.SwitchState(ToolsEnum.all);
