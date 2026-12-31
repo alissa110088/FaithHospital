@@ -28,6 +28,7 @@ public class PatientManager : MonoBehaviour
     [HideInInspector] public Animator playerAnimator;
     public ChoicePatient choicePatient;
     public bool isInAfflction;
+    public bool IsTransitioning { get; private set; } = true;
 
     private OrganLayerPairing currentLayerPairing;
     private int _numToInstantiate;
@@ -131,6 +132,7 @@ public class PatientManager : MonoBehaviour
 
     private IEnumerator UpdateLayers(bool isAfterAffliction = false)
     {
+        IsTransitioning = true;
         foreach (CameraSettings camSettings in _cameraSettings)
         {
             if (camSettings.layer == _currentLayer)
@@ -177,7 +179,10 @@ public class PatientManager : MonoBehaviour
         _organCollector.isNew = false;
 
         if (_organsToPut.organLayerPairings.Length == 0)
+        {
+            IsTransitioning = false;
             yield break;
+        }
 
         foreach (OrganLayerPairing organs in _organsToPut.organLayerPairings)
         {
@@ -186,15 +191,19 @@ public class PatientManager : MonoBehaviour
                 if (isAfterAffliction)
                 {
                     _organCollector.isNew = true;
+                    IsTransitioning = false;
                     yield break;
                 }
 
                 currentLayerPairing = organs;
                 _numToInstantiate = organs.num;
                 _organCollector.InstantiateOrgan(organs.organ, organs.nameOrgan, organs.Nextlayer);
+                IsTransitioning = false;
                 yield break;
             }
         }
+        
+        IsTransitioning = false;
     }
 
     private IEnumerator CameraMovement()

@@ -92,7 +92,7 @@
 
                 failedSlider.SetBloodNormalized(currentPatientBlood.currentBloodLevel);
 
-                if (isInAfflictionStage)
+                if (isInAfflictionStage || PatientManager.Instance.IsTransitioning)
                     return;
 
                 for (int i = 0; i < afflictionStage.Count; i++)
@@ -115,6 +115,8 @@
                         {
                             foreach (GameObject visual in visualAffliction[afflictionIndex].afflictionsVisual)
                             {
+                                
+                                Debug.Log(visual.name);
                                 visual.SetActive(true);
                             }
                         }
