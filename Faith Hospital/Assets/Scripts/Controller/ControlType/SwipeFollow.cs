@@ -28,6 +28,7 @@ public class SwipeFollow : State
     protected override void OnEnable()
     {
         base.OnEnable();
+        Controller.OnInputValidate += DisableImage; 
         unlockState += OnStart;
 
         StartCoroutine(WaitBeforeShow());
@@ -116,7 +117,6 @@ public class SwipeFollow : State
     protected override void Start()
     {
         base.Start();
-        Controller.OnInputValidate += DisableImage;
 
         _swipeSettings = _inputSettings as SwipeSettings;
     }
@@ -130,7 +130,7 @@ public class SwipeFollow : State
             DisableImage(false, this);
         }
 
-        if (pTool == _tool || pTool == ToolsEnum.all && !_patternValidated)
+        if ((pTool == _tool || (isAffliction) )&& !_patternValidated)
         {
             if (pTool == ToolsEnum.all && !_drawShape.isAffliction)
             {

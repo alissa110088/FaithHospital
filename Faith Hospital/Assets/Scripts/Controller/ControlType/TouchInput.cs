@@ -24,7 +24,7 @@ public class TouchInput : State
     private IEnumerator WaitBeforeShow()
     {
         yield return new WaitForSeconds(0.4f);
-        if (!isActiveAndEnabled) yield break;
+        if (!isActiveAndEnabled || _patternValidated) yield break;
         if (!_drawShape.RebuildPointsUI()) yield break;
         _guide = PatientManager.Instance.hammer;
 
@@ -138,8 +138,17 @@ public class TouchInput : State
         DrawTouchRay(pPosition);
 
         if (!_touchStarted || _firtPos || float.IsInfinity(pPosition.x) || float.IsInfinity(pPosition.y) ||
-            !_drawShape.isActiveAndEnabled || _points.Count < 1)
+            !_drawShape.isActiveAndEnabled)
             return;
+
+        if (_points == null || _points.Count < 1)
+            _points = _drawShape.points;
+
+        if (_points == null || _points.Count < 1)
+            return;
+
+        if (countPoints == null || countPoints.Length != _points.Count)
+            countPoints = new int[_points.Count];
 
         if(SoundManager.Instance != null && !SoundManager.Instance.IsPlaying(SoundManager.Instance.Inpt_Marteau_Smash))
         {
@@ -189,7 +198,7 @@ public class TouchInput : State
 
         if (CheckOperationEnded())
         {
-            _guide.HideGuide();
+            if (_guide != null) _guide.HideGuide();
             _patternValidated = true;
             return;
         }
@@ -203,11 +212,12 @@ public class TouchInput : State
             {
                 Controller.OnInputValidate.Invoke(true, this);
                 _patternValidated = true;
-                _guide.HideGuide();
+                if (_guide != null) _guide.HideGuide();
                 return;
             }
         }
-        _guide.HideGuide();
+        if (_guide != null) _guide.HideGuide();
+        _patternValidated = true;
         Controller.OnInputValidate.Invoke(false, this);
     }
 

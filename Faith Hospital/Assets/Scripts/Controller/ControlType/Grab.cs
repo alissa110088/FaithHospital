@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Grab : State
@@ -8,6 +9,8 @@ public class Grab : State
 
     private bool _touchStarted;
     private bool _firtPos;
+    public static bool alreadyTouched;
+    
     private GameObject _grabbed;
     private Rigidbody _rb;
     private Vector3 _targetPos;
@@ -21,6 +24,10 @@ public class Grab : State
 
     public static void AppearVisual(string currentLayer)
     {
+        if (alreadyTouched)
+            return;
+
+        alreadyTouched = true;
         foreach (KeyValuePair<Organs, string> kvp in organs)
         {
             if (kvp.Value == currentLayer)
@@ -58,6 +65,9 @@ public class Grab : State
         unlockState -= OnStart;
         if (inputManager != null)
         {
+            
+            if(currentGuide.isPlaying)
+                currentGuide.HideGuide();
             inputManager.onToucheStart -= TouchStarted;
             inputManager.onTouchingPos -= GetFirstPos;
             inputManager.onToucheEnd -= TouchEnded;
@@ -180,7 +190,8 @@ public class Grab : State
             return;
 
         Vector3 worldPos3 = planeRay.GetPoint(enter);
-
+        
+        
 
         _targetPos = new Vector3(worldPos3.x, 5f, worldPos3.z);
         _rb.MovePosition(Vector3.Lerp(_grabbed.transform.position, _targetPos,
