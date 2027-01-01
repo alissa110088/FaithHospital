@@ -16,6 +16,10 @@ MonoBehaviour:
   - day: 1
     quota: 20
     poolOperation:
+    - operationsSceneName: Patient_Plaie_2
+      operationsImage: {fileID: 2800000, guid: 270be72d41ddf614ab2455d37fc0fae0, type: 3}
+      operationsText: Patient_Plaie_2
+      moneyWon: 15
     - operationsSceneName: Patient_Coeur_1
       operationsImage: {fileID: 2800000, guid: 6c8dc7dd99d9ce040a39e634331db5e9, type: 3}
       operationsText: Patient_Coeur_1
@@ -43,10 +47,6 @@ MonoBehaviour:
     - operationsSceneName: Patient_Plaie_1
       operationsImage: {fileID: 2800000, guid: 270be72d41ddf614ab2455d37fc0fae0, type: 3}
       operationsText: Patient_Plaie_1
-      moneyWon: 15
-    - operationsSceneName: Patient_Plaie_2
-      operationsImage: {fileID: 2800000, guid: 270be72d41ddf614ab2455d37fc0fae0, type: 3}
-      operationsText: Patient_Plaie_2
       moneyWon: 15
     - operationsSceneName: Patient_Plaie_3
       operationsImage: {fileID: 2800000, guid: 270be72d41ddf614ab2455d37fc0fae0, type: 3}

@@ -18,17 +18,18 @@ public class Skin : Organs
     [SerializeField] private Transform _handPlacement;
     [SerializeField] private float _speedHand = 0.7f;
 
+    private Vector3 handStart;
     private GameObject hand;
     private bool first = true;
     private float toStartValue;
     private float numToAdd;
     private int numOpening;
     private int numFermeture;
-    
+
     protected override void OnEnable()
     {
         base.OnEnable();
-        
+
         if (_swipeFollow != null)
         {
             _animsStep[_swipeFollow._state] = CutSkin;
@@ -109,8 +110,14 @@ public class Skin : Organs
 
         if (numOpening >= 1)
         {
-            if(hand != null)
-                hand.transform.position -= Vector3.right * Time.deltaTime * _speedHand;
+            if (hand != null)
+            {
+                if (pPourcentage <= 0.1f)
+                    hand.transform.position = handStart;
+                else
+                    hand.transform.position -= Vector3.right * Time.deltaTime * _speedHand;
+            }
+
             blendShape.SetBlendShapeWeight(0, toStartValue + pPourcentage * numToAdd);
         }
     }
@@ -121,9 +128,12 @@ public class Skin : Organs
 
         if (numOpening == 1)
         {
-            if(_handPrefab != null)
-            hand = Instantiate(_handPrefab, pState._points[0], Quaternion.identity);
-            return;
+            if (_handPrefab != null)
+            {
+                hand = Instantiate(_handPrefab, pState._points[0], Quaternion.identity);
+                handStart = pState._points[0];
+                return;
+            }
         }
 
         Destroy(hand);
@@ -153,15 +163,16 @@ public class Skin : Organs
 
         if (numFermeture >= 1)
         {
-            if (hand != null && !pState.left)
+            if (hand != null)
             {
-                hand.transform.position += Vector3.right * Time.deltaTime * _speedHand;
+                if (pPourcentage <= 0.1f)
+                    hand.transform.position = handStart;
+                else
+                {
+                    Vector3 dir = pState.left ? Vector3.left : Vector3.right;
+                    hand.transform.position += dir * Time.deltaTime * _speedHand;
+                }
             }
-            else if (hand != null)
-            {
-                hand.transform.position -= Vector3.right * Time.deltaTime * _speedHand;
-            }
-
             float w = toStartValue - pPourcentage * numToAdd;
             blendShape.SetBlendShapeWeight(0, Mathf.Clamp(w, 0f, 100f));
         }
@@ -173,8 +184,12 @@ public class Skin : Organs
 
         if (numFermeture == 1)
         {
-            if(_handPrefab != null)
-                hand = Instantiate(_handPrefab, pState._points[0], Quaternion.identity);
+            if (_handPrefab != null)
+            {
+                 hand = Instantiate(_handPrefab, pState._points[0], Quaternion.identity);
+                 handStart = pState._points[0];
+            }
+               
             return;
         }
 
@@ -183,8 +198,8 @@ public class Skin : Organs
         blendShape.SetBlendShapeWeight(0, toStartValue - numToAdd);
         pState.enabled = false;
         first = true;
-        
-        
+
+
         // blendShape.SetBlendShapeWeight(0, toStartValue - numToAdd);
         // pState.enabled = false;
         // first = true;

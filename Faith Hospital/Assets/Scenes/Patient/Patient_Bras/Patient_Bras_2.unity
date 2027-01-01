@@ -779,6 +779,7 @@ MonoBehaviour:
   - {fileID: 1526827440}
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 560102070}
   points:
@@ -816,6 +817,10 @@ PrefabInstance:
       propertyPath: 'afflictions.Array.data[0]'
       value: 
       objectReference: {fileID: 1211695908}
+    - target: {fileID: 3764346092247281394, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -370
+      objectReference: {fileID: 0}
     - target: {fileID: 4129279694293142448, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -908,12 +913,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5254008368044898706, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 141
+      objectReference: {fileID: 0}
+    - target: {fileID: 5254008368044898706, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -1043
+      objectReference: {fileID: 0}
     - target: {fileID: 7418578833543702992, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: _affliction
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 7950686257821235932, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -92
+      objectReference: {fileID: 0}
+    - target: {fileID: 8839587488377365623, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 385
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 9107912576315817308, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
@@ -1319,6 +1341,7 @@ MonoBehaviour:
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 1271803875}
   - {fileID: 1097430806}
@@ -1984,6 +2007,7 @@ MonoBehaviour:
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 340622509}
   - {fileID: 2096385857}
@@ -3391,6 +3415,7 @@ MonoBehaviour:
   particleToPlayWhenEnd: []
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 8374411084673117015}
   points:
@@ -3524,6 +3549,7 @@ MonoBehaviour:
   particleToStopWhenEnd:
   - {fileID: 982325011}
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 6439910033039647936}
   - {fileID: 6584902141977105712}
@@ -3779,6 +3805,7 @@ MonoBehaviour:
   chiffon: {fileID: 0}
   playerAnimator: {fileID: 0}
   choicePatient: {fileID: 0}
+  isInAfflction: 0
   canvasOperation: {fileID: 0}
 --- !u!114 &6756702910139173761
 MonoBehaviour:
@@ -3809,6 +3836,7 @@ MonoBehaviour:
   - {fileID: 2100913579}
   particleToStopWhenEnd: []
   errorMargin: 25
+  left: 0
   visualFeedBack:
   - {fileID: 1896137035147972064}
   - {fileID: 7855685777892144647}
@@ -3919,6 +3947,7 @@ MonoBehaviour:
   _errorMargin: 25
   _points: []
   toolImage: {fileID: 0}
+  left: 0
   _organCollector: {fileID: 33473354369882938}
 --- !u!114 &7332325484815506094
 MonoBehaviour:

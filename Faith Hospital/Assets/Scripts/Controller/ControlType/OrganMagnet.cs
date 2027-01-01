@@ -80,6 +80,7 @@ public class OrganMagnet: MonoBehaviour
         if (obj.TryGetComponent(out Organs organ) && organ.newOrgan)
         {
             Controller.OnInputValidateOrgan.Invoke(organ.nextLayer);
+            Grab.alreadyTouched = false;
             organ.newOrgan = false;
         }
 

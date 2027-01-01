@@ -45,6 +45,7 @@ public class OrganCollector : MonoBehaviour
             Rigidbody rb = other.gameObject.GetComponent<Rigidbody>();
             rb.isKinematic = true;
             StartCoroutine(Close(other.transform, _nextLayer));
+            Grab.alreadyTouched = false;
         }
     }
 

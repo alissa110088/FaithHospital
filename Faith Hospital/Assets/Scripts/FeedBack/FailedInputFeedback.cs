@@ -92,9 +92,11 @@
 
                 failedSlider.SetBloodNormalized(currentPatientBlood.currentBloodLevel);
 
-                if (isInAfflictionStage)
+                if (isInAfflictionStage || PatientManager.Instance.IsTransitioning)
                     return;
 
+                if (afflictionStage == null)
+                    return;
                 for (int i = 0; i < afflictionStage.Count; i++)
                 {
                     if (afflictionStage[i] >=  currentPatientBlood.currentBloodLevel - 0.05f &&
@@ -110,18 +112,23 @@
                         DrawShape affliction = afflictions[afflictionIndex];
                         affliction.enabled = true;
                         affliction.gameObject.SetActive(true);
+                        affliction._state._errorMargin = 100;
+                        State._countGrouped = 0;
+                        affliction._state.ResetState();
+
+                        affliction.enabled = true;
+                        affliction.gameObject.SetActive(true);
 
                         if (visualAffliction[afflictionIndex].afflictionsVisual[0] != null)
                         {
                             foreach (GameObject visual in visualAffliction[afflictionIndex].afflictionsVisual)
                             {
+                                
+                                Debug.Log(visual.name);
                                 visual.SetActive(true);
                             }
                         }
 
-                        affliction._state._errorMargin = 100;
-                        State._countGrouped = 0;
-                        affliction._state.ResetState();
                         PatientManager.Instance.AfflictionInterruption(affliction);
                         isInAfflictionStage = true;
                         Controller.Instance.SwitchState(ToolsEnum.all);
