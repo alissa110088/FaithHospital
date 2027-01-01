@@ -1559,6 +1559,14 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5254008368044898706, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -17
+      objectReference: {fileID: 0}
+    - target: {fileID: 5254008368044898706, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -1043
+      objectReference: {fileID: 0}
     - target: {fileID: 7418578833543702992, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       propertyPath: _affliction
       value: 
@@ -1567,6 +1575,14 @@ PrefabInstance:
       propertyPath: chiffon
       value: 
       objectReference: {fileID: 822957114}
+    - target: {fileID: 7950686257821235932, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -201
+      objectReference: {fileID: 0}
+    - target: {fileID: 8839587488377365623, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 235
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 6336592654557381152, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
@@ -1574,6 +1590,7 @@ PrefabInstance:
     - {fileID: 1001740149739223173, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
     - {fileID: 2049423089222926169, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
     - {fileID: 742507983262080197, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
+    - {fileID: 9107912576315817308, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4129279694293142448, guid: 564cd007cdc5223449186c8dde406c36, type: 3}
       insertIndex: -1
@@ -6622,6 +6639,7 @@ MonoBehaviour:
   chiffon: {fileID: 0}
   playerAnimator: {fileID: 1599554869}
   choicePatient: {fileID: 573454714}
+  isInAfflction: 0
   canvasOperation: {fileID: 0}
 --- !u!114 &6756702910139173761
 MonoBehaviour:
