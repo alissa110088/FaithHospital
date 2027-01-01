@@ -165,6 +165,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5232068454440773293}
     m_Modifications:
+    - target: {fileID: 409690001399506529, guid: 6c544fed92c9490478106036c8d478cc, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 195322ad6978aa649910ca6dc13c9682, type: 2}
+    - target: {fileID: 409690001399506529, guid: 6c544fed92c9490478106036c8d478cc, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -4436157641691106678, guid: 195322ad6978aa649910ca6dc13c9682, type: 2}
+    - target: {fileID: 409690001399506529, guid: 6c544fed92c9490478106036c8d478cc, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1038028933745881608, guid: 6c544fed92c9490478106036c8d478cc, type: 3}
       propertyPath: m_Name
       value: PF_Holer_patient
@@ -248,6 +260,22 @@ PrefabInstance:
     - target: {fileID: 2816735527258145097, guid: 6c544fed92c9490478106036c8d478cc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5291031383553750715, guid: 6c544fed92c9490478106036c8d478cc, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 195322ad6978aa649910ca6dc13c9682, type: 2}
+    - target: {fileID: 5291031383553750715, guid: 6c544fed92c9490478106036c8d478cc, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -4436157641691106678, guid: 195322ad6978aa649910ca6dc13c9682, type: 2}
+    - target: {fileID: 5291031383553750715, guid: 6c544fed92c9490478106036c8d478cc, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6966341624207953228, guid: 6c544fed92c9490478106036c8d478cc, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 110.680984
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
