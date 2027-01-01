@@ -110,6 +110,8 @@
                         playerAnimator.SetTrigger(failTrigger[numRandom]);
                         
                         DrawShape affliction = afflictions[afflictionIndex];
+                        affliction.enabled = true;
+                        affliction.gameObject.SetActive(true);
                         affliction._state._errorMargin = 100;
                         State._countGrouped = 0;
                         affliction._state.ResetState();

@@ -80,6 +80,7 @@ public class PatientManager : MonoBehaviour
 
     private void Update()
     {
+        timer += Time.deltaTime;
     }
 
     private void OnDisable()
@@ -208,8 +209,6 @@ public class PatientManager : MonoBehaviour
 
     private IEnumerator CameraMovement()
     {
-        timer += Time.deltaTime;
-        
         while (!CameraWellPlaced && _currentCameraSettings != null)
         {
             Transform cam = Camera.main.transform;
